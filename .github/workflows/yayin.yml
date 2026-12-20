@@ -1,0 +1,50 @@
+name: Yayın
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: yayin
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # AWS'ye saklı anahtar olmadan bağlanmak için
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 26 }
+      - run: npm ci && npm test && npm run build
+        working-directory: chat-ui
+      - run: npm test
+        working-directory: api
+      - name: Paketle
+        run: |
+          mkdir -p paket/chat-ui
+          cp -r chat-ui/dist paket/site
+          cp -r api paket/api
+          cp -r chat-ui/src chat-ui/package.json paket/chat-ui/
+          echo "$GITHUB_SHA" > paket/surum.txt
+          tar czf site.tgz -C paket .
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: eu-north-1
+      - run: aws s3 cp site.tgz "s3://${{ vars.DEPLOY_BUCKET }}/site.tgz" --only-show-errors
+      - name: Yayına girdiğini doğrula
+        run: |
+          url="https://${{ vars.SHOP_DOMAIN }}/api/health"
+          if ! curl -s -o /dev/null -m 10 --retry 2 "https://${{ vars.SHOP_DOMAIN }}/"; then
+            echo "::notice::Makine kapalı (hafta içi). Yeni sürüm, makine hafta sonu açılınca kendiliğinden yayına girecek."
+            exit 0
+          fi
+          for i in $(seq 1 30); do
+            if curl -s -m 10 "$url" | grep -q "$GITHUB_SHA"; then echo "Yayında: $GITHUB_SHA"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::Yeni sürüm 5 dakika içinde yayına girmedi. API açılmıyor olabilir."
+          exit 1

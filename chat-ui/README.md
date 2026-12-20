@@ -1,7 +1,7 @@
 # modaplus: Shopping Agent demo mağazası (yerel)
 
     npm install
-    npm run dev
+    npm run dev   # site ve ../api birlikte
 
 - `/`: mağaza (ana sayfa, kategori + filtre, ürün detayı, arama, favoriler, sepet, kupon, deneme siparişi, hesabım, yardım) ve **Asistana Sor** sohbeti
 - `/admin.html`: Langflow flow URL'si, API anahtarı, asistan başlığı ve karşılama mesajı

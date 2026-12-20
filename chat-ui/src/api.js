@@ -63,11 +63,14 @@ async function sendA2A({ origin, flowId }, key, text, sessionId) {
 }
 
 async function sendRun({ origin, flowId }, key, text, sessionId, onText) {
-  const res = await check(await fetch(`${origin}/api/v1/run/${encodeURIComponent(flowId)}?stream=true`, {
+  return readStream(await check(await fetch(`${origin}/api/v1/run/${encodeURIComponent(flowId)}?stream=true`, {
     method: "POST",
     headers: { "x-api-key": key, "Content-Type": "application/json" },
     body: JSON.stringify({ input_value: text, input_type: "chat", output_type: "chat", session_id: sessionId }),
-  }));
+  })), onText);
+}
+
+async function readStream(res, onText) {
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = "", answer = "", final = "";
 
@@ -94,6 +97,17 @@ async function sendRun({ origin, flowId }, key, text, sessionId, onText) {
   return final || answer;
 }
 
+// Mağazanın kendi API'si: anahtar sunucuda kalır.
+export async function shopApi(path, body) {
+  let res;
+  try {
+    res = await fetch(`/api/${path}`, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch { throw new Error("Sunucuya ulaşılamadı, bağlantınızı kontrol edip yeniden deneyin."); }
+  if (res.ok) return res;
+  throw new Error((await res.json().catch(() => null))?.error ?? "Sunucu şu an yanıt vermiyor, biraz sonra yeniden deneyin.");
+}
+
 export async function send(bot, key, text, sessionId, onText) {
+  if (bot.mode === "shop") return readStream(await shopApi("chat", { text, sessionId }), onText);
   return bot.mode === "a2a" ? sendA2A(bot, key, text, sessionId) : sendRun(bot, key, text, sessionId, onText);
 }

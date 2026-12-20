@@ -1,5 +1,5 @@
 // Sohbet penceresi. Yanıtta ürün kodu (MP12345) ya da ürün adı geçerse altına ürün kartı ekler.
-import { parseBotUrl, detectMode, send } from "./api.js";
+import { parseBotUrl, detectMode, send, shopApi } from "./api.js";
 import { loadConfig } from "./config.js";
 import { money } from "./store.js";
 
@@ -56,9 +56,17 @@ export function startChat(products) {
     $("chat-title").textContent = cfg.title;
     newChat();
     if (!cfg.url || !cfg.apiKey) {
+      // Bu tarayıcıda ayar yoksa mağazanın sunucudaki asistan bağlantısını kullan.
+      const shop = await shopApi("config").then((r) => r.json()).catch(() => ({}));
+      if (shop.chat) {
+        bot = { mode: "shop" };
+        setStatus("Çevrimiçi");
+        $("chips").hidden = false;
+        setEnabled(true);
+        return;
+      }
       setStatus("Ayarlanmadı");
-      const el = addMessage("bot", "Asistan henüz bağlı değil. Langflow adresini ve API anahtarını ");
-      el.append(Object.assign(document.createElement("a"), { href: "/admin.html", textContent: "admin panelinden" }), " girin.");
+      addMessage("bot", "Asistan şu an bağlı değil. Teslimat, iade ve ödeme bilgileri için yardım sayfalarına bakabilirsiniz.");
       return;
     }
     try {

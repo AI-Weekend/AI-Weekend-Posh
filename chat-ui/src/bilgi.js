@@ -15,8 +15,8 @@ export const INFO = {
     ["Taksit", "Kredi kartına 6 aya kadar taksit vardır; en düşük sepet tutarı 1.500 TL'dir."],
     ["Demo notu", "Bu demo mağazada ödeme adımı yoktur, ücret alınmaz."]]],
   gizlilik: ["Gizlilik", [
-    ["Hangi bilgiler tutulur", "Hesap, sepet, favori, sipariş ve stok bildirimi bilgileri yalnızca bu tarayıcıda saklanır; mağaza sunucusuna gönderilmez."],
-    ["Bilgilerimi nasıl silerim", "Hesabım sayfasındaki “Verilerimi sil” düğmesi bu tarayıcıdaki mağaza bilgilerinizi siler."],
+    ["Hangi bilgiler tutulur", "Hesap, sepet ve favoriler yalnızca bu tarayıcıda saklanır. Sipariş verdiğinizde ürünler, adınız, e-postanız ve telefonunuzun son 4 hanesi; stok bildirimi istediğinizde e-postanız mağaza sunucusunda 30 gün tutulur, sonra silinir. Adresiniz sunucuya gönderilmez."],
+    ["Bilgilerimi nasıl silerim", "Hesabım sayfasındaki “Verilerimi sil” düğmesi bu tarayıcıdaki mağaza bilgilerinizi siler. Sunucudaki kayıtlar 30 gün sonra kendiliğinden silinir."],
     ["Asistan", "Asistana yazdığınız mesajlar, cevap üretmek için mağazanın bağladığı asistan sunucusuna gönderilir. Mesajlarda gereksiz kişisel bilgi paylaşmayın."],
     ["Demo notu", "Bu metin demo içindir; KVKK aydınlatma metni yerine geçmez."]]],
   iletisim: ["İletişim", [

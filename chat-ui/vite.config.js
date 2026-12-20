@@ -1,7 +1,19 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
+
+// `npm run dev` sırasında API aynı adreste çalışır; siparişler yalnızca bellekte tutulur.
+const api = {
+  name: "modaplus-api",
+  async configureServer(server) {
+    const { createApi } = await import("../api/app.mjs");
+    const handler = createApi({ products: JSON.parse(readFileSync(resolve(import.meta.dirname, "public/products.json"))) });
+    server.middlewares.use((req, res, next) => (req.url.startsWith("/api/") ? handler(req, res) : next()));
+  },
+};
 
 export default defineConfig({
+  plugins: [api],
   build: {
     target: "es2022",
     rollupOptions: {

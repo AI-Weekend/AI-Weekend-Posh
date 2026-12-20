@@ -2,6 +2,7 @@
 import { CURRENCY, pageEntries, push, toCart, toItem, toProduct } from "./insider.js";
 import { searchProducts } from "./arama.js";
 import { INFO, STEPS, careFor, orderStep, sizeTable } from "./bilgi.js";
+import { shopApi } from "./api.js";
 import { kuponHesapla, normalizeCode } from "./kupon.js";
 
 const $ = (id) => document.getElementById(id);
@@ -182,7 +183,7 @@ const notifyBox = (p) => p.soldOut.length ? `
       <label>Beden<select name="size">${p.soldOut.map((s) => `<option>${esc(s)}</option>`).join("")}</select></label>
       <label>E-posta<input name="email" type="email" required autocomplete="email" value="${esc(user()?.email ?? "")}"></label>
       <button class="btn line">Haber ver</button>
-      <p class="note">Demo: istek bu tarayıcıda saklanır, e-posta gönderilmez.</p>
+      <p class="note">Demo: isteğiniz 30 gün saklanır, e-posta gönderilmez.</p>
     </form></details>` : "";
 
 function detail(p) {
@@ -301,7 +302,7 @@ function checkoutPage() {
         <label>Adres<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
         <label class="check"><input type="checkbox" name="emailOptin" ${u.emailOptin ? "checked" : ""}>Kampanyalardan e-posta ile haberdar olmak istiyorum.</label>
         <label class="check"><input type="checkbox" name="smsOptin" ${u.smsOptin ? "checked" : ""}>Kampanyalardan SMS ile haberdar olmak istiyorum.</label>
-        <p class="note">Deneme siparişi: ödeme alınmaz, ürün gönderilmez. Bilgileriniz bu tarayıcıda saklanır.</p>
+        <p class="note">Deneme siparişi: ödeme alınmaz, ürün gönderilmez. Adınız, e-postanız ve telefonunuzun son 4 hanesi sunucuda 30 gün saklanır; adresiniz kaydedilmez.</p>
         <button class="btn wide">Siparişi onayla</button>
       </form>
       ${checkoutSummary()}
@@ -347,19 +348,53 @@ const infoPage = (key) => `
     <div class="info"><nav aria-label="Yardım">${Object.entries(INFO).map(([k, [t]]) => `<a href="#/bilgi/${k}" ${k === key ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
       <article><h1>${INFO[key][0]}</h1>${INFO[key][1].map(([t, body]) => `<h2>${t}</h2><p>${body}</p>`).join("")}</article></div>`;
 
-function placeOrder(form) {
+// Sunucudan gelen siparişi ekranda ve Insider'da kullanılan biçime çevirir.
+const fromServer = (o, email) => ({ order_id: o.id, createdAt: o.createdAt, email, coupon: o.coupon, discount: o.discount, shipping_cost: o.shipping, total: o.total, tracked: false,
+  items: o.lines.filter((l) => byCode.has(l.code)).map((l) => ({ ...toItem(byCode.get(l.code), l.size, l.qty, ctx), unit_sale_price: l.price })) });
+
+const formError = (form, message) => {
+  form.querySelector(".form-error")?.remove();
+  form.querySelector("button:last-of-type").insertAdjacentHTML("beforebegin", `<p class="form-error" role="alert">${esc(message)}</p>`);
+};
+
+async function placeOrder(form) {
   const f = Object.fromEntries(new FormData(form));
-  const phone = "+90" + f.phone.replace(/\D/g, "").slice(-10);
-  write("shop-user", { name: f.name.trim(), surname: f.surname.trim(), email: f.email.trim(), phone, emailOptin: !!f.emailOptin, smsOptin: !!f.smsOptin });
-  const c = couponState();
-  const order = { createdAt: Date.now(), email: f.email.trim(), coupon: c.indirim ? c.kod : null, discount: c.indirim, order_id: `MPW-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`.toUpperCase(), ...currentCart(), tracked: false };
-  orders = [order, ...orders].slice(0, 20);
-  write("shop-orders", orders);
-  cart = [];
-  write("shop-cart", cart);
-  write("shop-coupon", {});
-  updateCounts();
-  location.hash = `#/siparis/${order.order_id}`;
+  const phone = "+90" + f.phone.replace(/\D/g, "").slice(-10), email = f.email.trim().toLowerCase();
+  const button = form.querySelector("button:last-of-type");
+  button.disabled = true;
+  try {
+    const c = couponState();
+    // Adres sunucuya gönderilmez: demo siparişi kargolanmaz.
+    const res = await shopApi("orders", { name: f.name, email, phone, coupon: c.indirim ? c.kod : null, lines: cartLines().map(({ code, size, qty }) => ({ code, size, qty })) });
+    const order = fromServer(await res.json(), email);
+    write("shop-user", { name: f.name.trim(), surname: f.surname.trim(), email, phone, emailOptin: !!f.emailOptin, smsOptin: !!f.smsOptin });
+    orders = [order, ...orders].slice(0, 20);
+    write("shop-orders", orders);
+    cart = [];
+    write("shop-cart", cart);
+    write("shop-coupon", {});
+    updateCounts();
+    location.hash = `#/siparis/${order.order_id}`;
+  } catch (err) {
+    formError(form, err.message);
+    button.disabled = false;
+  }
+}
+
+const trackOrderPage = () => `
+    <div class="list-head"><h1>Sipariş takibi</h1></div>
+    <form class="checkout narrow" id="track">
+      <label>Sipariş numarası<input name="id" required placeholder="MP-12345678" autocomplete="off"></label>
+      <label>Telefonun son 4 hanesi<input name="phone4" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="4 rakam" autocomplete="off"></label>
+      <button class="btn wide">Siparişi göster</button>
+    </form>`;
+
+async function trackOrder(form, data) {
+  try {
+    const o = fromServer(await (await shopApi("orders/lookup", data)).json());
+    $("view").innerHTML = orderPage(o);
+    scrollTo(0, 0);
+  } catch (err) { formError(form, err.message); }
 }
 
 function render(scroll = true) {
@@ -381,6 +416,7 @@ function render(scroll = true) {
     if (!o.tracked) { o.tracked = true; write("shop-orders", orders); }
   }
   else if (page === "hesabim") { title = "Hesabım"; html = accountPage(); tracked = { type: "other", value: { name: "Account" } }; }
+  else if (page === "siparis-takip") { title = "Sipariş takibi"; html = trackOrderPage(); tracked = { type: "other", value: { name: "Order Tracking" } }; }
   else if (page === "bilgi" && Object.hasOwn(INFO, arg ?? "")) { title = INFO[arg][0]; html = infoPage(arg); tracked = { type: "other", value: { name: "Info" } }; }
   else if (page === "favoriler") {
     title = "Favorilerim";
@@ -446,7 +482,7 @@ export function startStore(list) {
       ${products.filter((p) => inCat(p, k)).slice(0, 3).map((p) => `<a class="mega-img" href="#/urun/${p.code}"><img src="${p.image}" alt="" loading="lazy">${p.name}</a>`).join("")}</div></div>`).join("");
   $("footer-cols").innerHTML = ["kadin", "erkek", "cocuk", "aksesuar"].map((k) =>
     `<div><b>${CATS[k]}</b>${typesOf(k).slice(0, 6).map((t) => `<a href="#/${k}?tip=${encodeURIComponent(t)}">${t}</a>`).join("")}</div>`).join("")
-    + `<div><b>Yardım</b>${Object.entries(INFO).map(([k, [t]]) => `<a href="#/bilgi/${k}">${t}</a>`).join("")}<a href="#/hesabim">Siparişlerim</a></div>`;
+    + `<div><b>Yardım</b>${Object.entries(INFO).map(([k, [t]]) => `<a href="#/bilgi/${k}">${t}</a>`).join("")}<a href="#/siparis-takip">Sipariş takibi</a><a href="#/hesabim">Siparişlerim</a></div>`;
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button");
@@ -488,7 +524,7 @@ export function startStore(list) {
       document.querySelectorAll(".grid .card-info")[first]?.focus({ preventScroll: true });
     } else if (b.id === "logout") { write("shop-user", {}); render(); }
     else if (b.id === "wipe") {
-      ["shop-user", "shop-orders", "shop-alerts", "shop-coupon", "shop-cart", "shop-favs", "shop-consent"].forEach((k) => localStorage.removeItem(k));
+      ["shop-user", "shop-orders", "shop-coupon", "shop-cart", "shop-favs", "shop-consent"].forEach((k) => localStorage.removeItem(k));
       favs = []; cart = []; orders = [];
       updateCounts(); render(); toast("Bu tarayıcıdaki bilgileriniz silindi.");
     }
@@ -511,7 +547,7 @@ export function startStore(list) {
     if (q) location.hash = `#/ara/${encodeURIComponent(q)}`;
   });
   document.addEventListener("submit", (e) => {
-    if (!["checkout", "coupon", "login", "notify"].includes(e.target.id)) return;
+    if (!["checkout", "coupon", "login", "notify", "track"].includes(e.target.id)) return;
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.target));
     if (e.target.id === "login") {
@@ -519,12 +555,14 @@ export function startStore(list) {
       return render();
     }
     if (e.target.id === "notify") {
-      const item = { code: e.target.dataset.code, size: data.size, email: data.email.trim() };
-      write("shop-alerts", [...read("shop-alerts").filter((a) => a.code !== item.code || a.size !== item.size), item]);
-      e.target.innerHTML = `<p role="status">${esc(item.size)} bedeni için isteğiniz kaydedildi. Demo olduğu için e-posta gönderilmez.</p>`;
+      const form = e.target;
+      shopApi("alerts", { code: form.dataset.code, size: data.size, email: data.email })
+        .then(() => { form.innerHTML = `<p role="status">${esc(data.size)} bedeni için isteğiniz kaydedildi. Demo olduğu için e-posta gönderilmez.</p>`; })
+        .catch((err) => formError(form, err.message));
       return;
     }
-    if (e.target.id === "coupon") setCoupon(e.target.elements.code.value.trim());
+    if (e.target.id === "track") trackOrder(e.target, data);
+    else if (e.target.id === "coupon") setCoupon(e.target.elements.code.value.trim());
     else placeOrder(e.target);
   });
   addEventListener("hashchange", () => render());

@@ -194,6 +194,8 @@ details[open] > summary::after { content: "−"; }
 .more { text-align: center; padding: 40px 0 0; }
 .more p { color: var(--muted); margin-bottom: 12px; }
 
+.form-error { color: var(--sale); font-weight: 600; }
+
 /* Çerez tercihi */
 #consent { position: fixed; left: 24px; bottom: 24px; z-index: 55; width: min(400px, calc(100vw - 48px)); background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.16); padding: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
 #consent p { flex: 1 0 100%; }

@@ -1,0 +1,4 @@
+.env
+*.pem
+# katılımcı isimleri / hesap bilgileri içerir, repoya girmez
+docs/aiweekend-gun1-analiz.md

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>modaplus — Asistan Admin Paneli</title>
+</head>
+<body class="admin">
+  <header class="admin-head">
+    <a class="logo" href="/">modaplus</a>
+    <span>Asistan Admin Paneli</span>
+    <a href="/akis.html" class="trace">Akış izleme</a>
+    <a href="/" class="back">← Mağazaya dön</a>
+  </header>
+
+  <main class="admin-main">
+    <form id="cfg" class="panel">
+      <h2>Langflow Bağlantısı</h2>
+      <label>Flow / Bot URL'si
+        <input id="url" required placeholder="https://langflow.aiweekend.net/flow/<flow-id>">
+        <small>/flow/, /playground/, /run/ veya /a2a/ içeren adres. A2A agent ise otomatik algılanır.</small>
+      </label>
+      <label>Langflow API anahtarı
+        <input id="key" type="password" autocomplete="off" placeholder="sk-…">
+        <small id="key-hint"></small>
+      </label>
+
+      <h2>Görünüm</h2>
+      <label>Asistan başlığı <input id="title"></label>
+      <label>Karşılama mesajı <textarea id="welcome" rows="3"></textarea></label>
+
+      <div class="row">
+        <button type="submit">Kaydet ve Test Et</button>
+        <button type="button" id="clear" class="ghost">Ayarları Sil</button>
+      </div>
+      <p id="status" class="status"></p>
+    </form>
+
+    <aside class="panel">
+      <details>
+        <summary>API anahtarım yok, oluştur</summary>
+        <form id="create">
+          <p>Önce soldaki URL'yi girin. Şifre saklanmaz.</p>
+          <input id="user" placeholder="Langflow kullanıcı adı" autocomplete="username" required>
+          <input id="pass" type="password" placeholder="Şifre" autocomplete="current-password" required>
+          <button>Anahtar oluştur</button>
+        </form>
+      </details>
+      <h3>Nasıl çalışır?</h3>
+      <ol>
+        <li>Langflow'da flow'unu aç, adres çubuğundaki URL'yi kopyala.</li>
+        <li>Langflow → Settings → API Keys'ten anahtar al (ya da yukarıdan oluştur).</li>
+        <li>Kaydet ve Test Et → yeşil görürsen mağazadaki "Asistana Sor" butonundan sohbet et.</li>
+      </ol>
+      <h3>Ürün kataloğu</h3>
+      <p class="cat">Ürünler değişirse <a href="/products.json" download>products.json dosyasını indir</a> ve içeriğini flow'daki Ürün Kataloğu düğümünün Katalog alanına yapıştır.</p>
+      <p class="note">Ayarlar yalnızca bu tarayıcının localStorage'ında tutulur. Bu demo sayfasını herkese açık bir sunucuya koymayın: anahtar tarayıcıda görünür.</p>
+    </aside>
+  </main>
+
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>

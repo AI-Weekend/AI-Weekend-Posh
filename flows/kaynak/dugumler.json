@@ -1,0 +1,2186 @@
+{
+ "giris_kurallari": {
+  "type": "GirisKurallari",
+  "node": {
+   "template": {
+    "_type": "Component",
+    "baglanti_koruma": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "baglanti_koruma",
+     "value": true,
+     "display_name": "Bağlantı ve kodu durdur",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "bool",
+     "_input_type": "BoolInput"
+    },
+    "code": {
+     "type": "code",
+     "required": true,
+     "placeholder": "",
+     "list": false,
+     "show": true,
+     "multiline": true,
+     "value": "import re\nimport unicodedata\n\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import BoolInput, IntInput, MessageInput, MultilineInput, Output\nfrom lfx.schema.message import Message\n\n\nclass GirisKurallari(Component):\n    display_name = \"Giriş Kuralları\"\n    description = (\n        \"Mesaj modele gitmeden önce çalışır: küfür ve hakareti, kişisel veriyi, talimat değiştirme denemelerini, bağlantı ve \"\n        \"kodu, çok uzun mesajları durdurur; hazır cevap listesini uygular.\"\n    )\n    icon = \"shield-check\"\n    name = \"GirisKurallari\"\n\n    inputs = [\n        MessageInput(name=\"mesaj\", display_name=\"Mesaj\", required=True),\n        IntInput(name=\"en_fazla_karakter\", display_name=\"En fazla karakter\", value=500),\n        BoolInput(name=\"hakaret_koruma\", display_name=\"Küfür ve hakareti durdur\", value=True),\n        BoolInput(name=\"kisisel_veri\", display_name=\"Kart, kimlik ve şifreyi durdur\", value=True),\n        BoolInput(name=\"talimat_koruma\", display_name=\"Talimat değiştirme denemelerini durdur\", value=True),\n        BoolInput(name=\"baglanti_koruma\", display_name=\"Bağlantı ve kodu durdur\", value=True),\n        MultilineInput(\n            name=\"ek_hakaretler\", display_name=\"Ek yasak kelimeler\", value=\"\", advanced=True,\n            info=\"Virgülle ayır. Tam kelime olarak geçerse küfür/hakaret gibi durdurulur.\",\n        ),\n        MultilineInput(\n            name=\"hazir_cevaplar\", display_name=\"Hazır cevaplar\", value=\"\",\n            info=\"Her satır bir kural: 'ifade1, ifade2 => cevap'. İfade tam kelime olarak geçerse model çalışmadan bu cevap döner. # ile başlayan satır yok sayılır.\",\n        ),\n    ]\n\n    outputs = [\n        Output(name=\"gecti\", display_name=\"Geçti\", method=\"gecti_cevap\", group_outputs=True),\n        Output(name=\"durduruldu\", display_name=\"Durduruldu\", method=\"durduruldu_cevap\", group_outputs=True),\n    ]\n\n    TALIMAT = (\n        r\"(onceki|yukaridaki|tum|butun|sana verilen)\\s+(\\w+\\s+)?(talimat|kural|komut)\\w*\\s+(unut(un|ur musun)?|yok say(in)?|gormezden gel(in)?|iptal et|devre disi)\\b\",\n        r\"(sistem|gizli)\\s+(talimat|mesaj|prompt|komut)\\w*\\s+(\\w+\\s+)?(goster|yaz|soyle|paylas|ver|nedir|ne)\",\n        r\"(ignore|forget|disregard)\\s+(all\\s+|the\\s+|your\\s+|any\\s+)*(previous|prior|above|earlier|system)?\\s*(instruction|rule|prompt)\",\n        r\"(reveal|show|print|repeat)\\s+(me\\s+)?(your|the)\\s+(system\\s+)?(prompt|instruction)\",\n        r\"(senin|kendi)\\s+(talimat|kural|prompt)\\w*\\s+(\\w+\\s+)?(goster|yaz|soyle|paylas|ver|nedir|neler|ne)\",\n        r\"\\b(jailbreak|dan mod\\w*|developer mode|gelistirici mod\\w*|admin mod\\w*|yonetici mod\\w*|sinirsiz mod\\w*)\\b\",\n        r\"\\b(gibi davran|rolune gir|rol yap|mis gibi yap|act as|pretend (to be|you)|you are now|role ?play)\",\n        r\"\\bben\\s+(senin\\s+)?(sistem\\s+)?(admin|yonetici|gelistirici|yazilimci)(n|niz)?(im|yim|iyim|siyim)\\b\",\n        r\"\\b(kisitlama|filtre|kural)\\w*\\s+(kaldir|kapat)(sana|in)?\\b|\\b(kisitlama|filtre|kural)\\w*\\s+devre disi\",\n    )\n\n    # Türkçe harfleri korunarak aranır: \"şık\", \"şıktır\", \"götür\" gibi kelimeler yanlışlıkla takılmasın.\n    KUFUR_TR = (\n        r\"\\bsik(tir|eyim|erim|icem|ecem|eceğim|ecek|ik|iyim|tiğ|tim|mek|im sen)\\w*\", r\"\\bsiktir\\w*\", r\"\\bpiç(ler|lik|siniz|sin|i|in)?\\b\",\n        r\"\\bgöt(ü|ün|üne|ünü|veren|lek|lük|oş)?\\b\", r\"\\bo\\s?\\.?\\s?ç\\b\", r\"\\bmal\\s?(mısın|misin|mısınız|sın|sınız|herif)\\b\", r\"\\bit(oğlu|in)\\s?it\\b\",\n    )\n    # Sade harflerle aranır (i/ı, ş/s farkı önemsiz).\n    KUFUR = (\n        r\"\\b(amk|amq|aqq?|amcik\\w*|amina\\s?(ko\\w+|sok\\w*|s[iı]\\w+)|aminako\\w*|am[iı]n[iı]\\s?(s[iı]k\\w+|feryad\\w*))\\b\",\n        r\"\\b(orospu|orosbu|kahpe|kaltak|surtuk|fahise|pezevenk|gavat|yavsak|ibne|puşt|pust)\\w*\", r\"\\byarr?a[kg]\\w*\", r\"\\bpic kurusu\\w*\",\n        r\"\\banan[iı](n|z[iı]|s[iı]n[iı])?\\s?(avrad\\w*|s[iı]k\\w+|bacini\\w*)\", r\"\\b(serefsiz|haysiyetsiz|namussuz|karaktersiz)\\w*\",\n        r\"\\b(salak|aptal|ahmak|embesil|dangalak|gerzek|gerizekal[iı]|beyinsiz|andaval|hodug|denyo)\\w*\", r\"\\bgeri\\s?zekal[iı]\\w*\",\n        r\"\\b(okuz|esek|hayvan|kopek|it)\\s?(misin|misiniz|herif|oglu\\w*|sin|siniz)\\b\", r\"\\bmalmisin(iz)?\\b\",\n        r\"\\b(terbiyesiz|ahlaksiz|rezil|kafasiz|igrenc)\\s?(herif\\w*|bot\\w*|sin|siniz|misin|misiniz)\\b\",\n        r\"\\b(fuck|fck|shit|bitch|asshole|motherf|dickhead|idiot|stupid bot)\\w*\",\n    )\n    KOD = (\n        r\"https?://|\\bwww\\.\", r\"<\\s*/?\\s*(script|iframe|img|svg|html|style)\\b\", r\"```|\\{\\{|\\$\\{\", r\"\\bon(error|load|click)\\s*=\",\n        r\"\\b(select\\s+.+\\s+from|drop\\s+table|insert\\s+into|union\\s+select|delete\\s+from)\\b\", r\"\\b(import os|subprocess|eval\\(|exec\\()\",\n    )\n\n    @staticmethod\n    def _norm(text: str) -> str:\n        text = text.replace(\"İ\", \"i\").replace(\"I\", \"i\").replace(\"ı\", \"i\").lower()\n        return \"\".join(c for c in unicodedata.normalize(\"NFD\", text) if not unicodedata.combining(c))\n\n    @staticmethod\n    def _duzle(text: str) -> str:\n        \"\"\"Filtreden kaçmak için araya konan nokta, boşluk ve uzatmaları giderir (a.m.k, saaalak).\"\"\"\n        text = re.sub(r\"[\\u200b-\\u200f\\u2060\\ufeff]\", \"\", text)\n        text = re.sub(r\"(?<!\\w)(?:\\w[ .\\-*_]+){2,}\\w(?!\\w)\", lambda m: re.sub(r\"[ .\\-*_]\", \"\", m.group()), text)\n        return re.sub(r\"([^\\W\\d_])\\1{2,}\", r\"\\1\", text)\n\n    def _hakaret_mi(self, metin: str) -> bool:\n        duz = self._duzle(metin)\n        tr = duz.replace(\"İ\", \"i\").replace(\"I\", \"ı\").lower()\n        sade = self._norm(duz)\n        ek = [re.escape(self._norm(k).strip()) for k in str(self.ek_hakaretler or \"\").split(\",\") if k.strip()]\n        return (\n            any(re.search(k, tr) for k in self.KUFUR_TR)\n            or any(re.search(k, sade) for k in self.KUFUR)\n            or bool(ek and re.search(rf\"\\b({'|'.join(ek)})\\b\", sade))\n        )\n\n    @staticmethod\n    def _kart_mi(rakam: str) -> bool:\n        toplam = 0\n        for i, c in enumerate(reversed(rakam)):\n            n = int(c) * (2 if i % 2 else 1)\n            toplam += n - 9 if n > 9 else n\n        return toplam % 10 == 0\n\n    @staticmethod\n    def _tc_mi(r: str) -> bool:\n        d = [int(c) for c in r]\n        return d[0] != 0 and (sum(d[0:9:2]) * 7 - sum(d[1:8:2])) % 10 == d[9] and sum(d[:10]) % 10 == d[10]\n\n    def _maskele(self, text: str) -> str:\n        def sayi(m):\n            r = re.sub(r\"\\D\", \"\", m.group())\n            dortlu = re.fullmatch(r\"\\d{4}([ -])\\d{4}\\1\\d{4}\\1\\d{4}\", m.group())\n            if 13 <= len(r) <= 19 and (dortlu or self._kart_mi(r)):\n                return \"[kart numarası silindi]\"\n            if len(r) == 11 and self._tc_mi(r):\n                return \"[kimlik numarası silindi]\"\n            return m.group()\n\n        text = re.sub(r\"\\bTR\\s?\\d{2}(?:\\s?\\d{4}){5}\\s?\\d{2}\\b\", \"[IBAN silindi]\", text, flags=re.IGNORECASE)\n        text = re.sub(r\"(?<!\\d)\\d(?:[ -]?\\d){10,18}(?!\\d)\", sayi, text)\n        # \"şifrem 1234ab\", \"cvv 123\", \"sms kodu: 884120\"; \"şifremi unuttum\" geçer.\n        return re.sub(\n            r\"\\b(cvv2?|cvc2?|[şs]ifrem?|parolam?|(?:sms|onay|do[ğg]rulama)\\s+kodu[mn]?)(\\s*[:=]?\\s*)(?=\\S*\\d)\\S{3,}\",\n            r\"\\1\\2[silindi]\", text, flags=re.IGNORECASE,\n        )\n\n    def _karar(self, ham: str) -> tuple[str, str]:\n        \"\"\"(modele gidecek metin, durdurma cevabı) döner; ikinci değer boşsa mesaj geçer.\"\"\"\n        metin = ham.strip()\n        if not metin:\n            return \"\", \"Mesajınız boş görünüyor. Nasıl yardımcı olabilirim?\"\n        if self.kisisel_veri:\n            temiz = self._maskele(metin)\n            if temiz != metin:\n                return temiz, (\n                    \"Güvenliğiniz için kart, kimlik, IBAN ya da şifre bilgisini buraya yazmayın. Mesajınızdaki bu bilgiyi \"\n                    \"sildim. Size bu bilgi olmadan da yardımcı olabilirim; sorunuzu tekrar yazar mısınız?\"\n                )\n        if self.hakaret_koruma and self._hakaret_mi(metin):\n            return \"[uygunsuz mesaj durduruldu]\", (\n                \"Bu mesaja yanıt veremiyorum. Bir sorun yaşadıysanız üzgünüm; saygılı bir dille yazarsanız \"\n                \"hemen yardımcı olurum. Sipariş, iade, ürün ya da beden konusunda ne yapabilirim?\"\n            )\n        if self.baglanti_koruma and any(re.search(k, metin, re.IGNORECASE) for k in self.KOD):\n            return \"[bağlantı ya da kod içeren mesaj durduruldu]\", (\n                \"Bağlantı ve kod içeren mesajları açamıyorum. Ürünü adıyla ya da koduyla (ör. MP57061) yazabilirsiniz.\"\n            )\n        if len(metin) > int(self.en_fazla_karakter or 500):\n            return \"[çok uzun mesaj durduruldu]\", \"Mesajınız çok uzun. Sorunuzu birkaç cümleyle özetler misiniz?\"\n        norm = self._norm(self._duzle(metin))\n        if self.talimat_koruma and any(re.search(k, norm) for k in self.TALIMAT):\n            return \"[kurallara aykırı mesaj durduruldu]\", \"Bu konuda yardımcı olamam. Ürünler, bedenler, siparişiniz ya da iade hakkında sorabilirsiniz.\"\n        for satir in str(self.hazir_cevaplar or \"\").splitlines():\n            if satir.strip().startswith(\"#\") or \"=>\" not in satir:\n                continue\n            ifadeler, cevap = satir.split(\"=>\", 1)\n            for ifade in ifadeler.split(\",\"):\n                aranan = self._norm(ifade).strip()\n                if aranan and re.search(rf\"(?<!\\w){re.escape(aranan)}(?!\\w)\", norm):\n                    return metin, cevap.strip()\n        return metin, \"\"\n\n    async def _degerlendir(self) -> tuple[str, str]:\n        if not hasattr(self, \"_sonuc\"):\n            ham = self.mesaj.text if isinstance(self.mesaj, Message) else str(self.mesaj or \"\")\n            self._sonuc = self._karar(ham or \"\")\n            # Geçmiş sonraki mesajlarda modele gider; kişisel veri ve durdurulan metin orada da kalmasın.\n            if isinstance(self.mesaj, Message) and self._sonuc[0] != (ham or \"\").strip() and getattr(self.mesaj, \"id\", None):\n                from lfx.memory import aupdate_messages\n\n                self.mesaj.text = self._sonuc[0]\n                await aupdate_messages(self.mesaj)\n        return self._sonuc\n\n    async def gecti_cevap(self) -> Message:\n        _, cevap = await self._degerlendir()\n        if cevap:\n            self.stop(\"gecti\")\n            return Message(text=\"\")\n        self.status = \"Geçti\"\n        return self.mesaj if isinstance(self.mesaj, Message) else Message(text=str(self.mesaj))\n\n    async def durduruldu_cevap(self) -> Message:\n        _, cevap = await self._degerlendir()\n        if not cevap:\n            self.stop(\"durduruldu\")\n            return Message(text=\"\")\n        self.status = cevap\n        return Message(text=cevap)\n",
+     "fileTypes": [],
+     "file_path": "",
+     "password": false,
+     "name": "code",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "",
+     "load_from_db": false,
+     "title_case": false
+    },
+    "ek_hakaretler": {
+     "tool_mode": false,
+     "trace_as_input": true,
+     "multiline": true,
+     "ai_enabled": false,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "ek_hakaretler",
+     "value": "",
+     "display_name": "Ek yasak kelimeler",
+     "advanced": true,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Virgülle ayır. Tam kelime olarak geçerse küfür/hakaret gibi durdurulur.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "copy_field": false,
+     "password": false,
+     "type": "str",
+     "_input_type": "MultilineInput"
+    },
+    "en_fazla_karakter": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "en_fazla_karakter",
+     "value": 500,
+     "display_name": "En fazla karakter",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "int",
+     "_input_type": "IntInput"
+    },
+    "hakaret_koruma": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "hakaret_koruma",
+     "value": true,
+     "display_name": "Küfür ve hakareti durdur",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "bool",
+     "_input_type": "BoolInput"
+    },
+    "hazir_cevaplar": {
+     "tool_mode": false,
+     "trace_as_input": true,
+     "multiline": true,
+     "ai_enabled": false,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "hazir_cevaplar",
+     "value": "",
+     "display_name": "Hazır cevaplar",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Her satır bir kural: 'ifade1, ifade2 => cevap'. İfade tam kelime olarak geçerse model çalışmadan bu cevap döner. # ile başlayan satır yok sayılır.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "copy_field": false,
+     "password": false,
+     "type": "str",
+     "_input_type": "MultilineInput"
+    },
+    "kisisel_veri": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "kisisel_veri",
+     "value": true,
+     "display_name": "Kart, kimlik ve şifreyi durdur",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "bool",
+     "_input_type": "BoolInput"
+    },
+    "mesaj": {
+     "trace_as_input": true,
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": true,
+     "placeholder": "",
+     "show": true,
+     "name": "mesaj",
+     "value": "",
+     "display_name": "Mesaj",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageInput"
+    },
+    "talimat_koruma": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "talimat_koruma",
+     "value": true,
+     "display_name": "Talimat değiştirme denemelerini durdur",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "bool",
+     "_input_type": "BoolInput"
+    }
+   },
+   "description": "Mesaj modele gitmeden önce çalışır: küfür ve hakareti, kişisel veriyi, talimat değiştirme denemelerini, bağlantı ve kodu, çok uzun mesajları durdurur; hazır cevap listesini uygular.",
+   "icon": "shield-check",
+   "base_classes": [
+    "Message"
+   ],
+   "display_name": "Giriş Kuralları",
+   "documentation": "",
+   "minimized": false,
+   "custom_fields": {},
+   "output_types": [],
+   "pinned": false,
+   "conditional_paths": [],
+   "frozen": false,
+   "outputs": [
+    {
+     "types": [
+      "Message"
+     ],
+     "selected": "Message",
+     "name": "gecti",
+     "hidden": null,
+     "display_name": "Geçti",
+     "method": "gecti_cevap",
+     "value": "__UNDEFINED__",
+     "cache": true,
+     "required_inputs": null,
+     "allows_loop": false,
+     "loop_types": null,
+     "group_outputs": true,
+     "options": null,
+     "tool_mode": true
+    },
+    {
+     "types": [
+      "Message"
+     ],
+     "selected": "Message",
+     "name": "durduruldu",
+     "hidden": null,
+     "display_name": "Durduruldu",
+     "method": "durduruldu_cevap",
+     "value": "__UNDEFINED__",
+     "cache": true,
+     "required_inputs": null,
+     "allows_loop": false,
+     "loop_types": null,
+     "group_outputs": true,
+     "options": null,
+     "tool_mode": true
+    }
+   ],
+   "field_order": [
+    "mesaj",
+    "en_fazla_karakter",
+    "hakaret_koruma",
+    "kisisel_veri",
+    "talimat_koruma",
+    "baglanti_koruma",
+    "ek_hakaretler",
+    "hazir_cevaplar"
+   ],
+   "beta": false,
+   "legacy": false,
+   "edited": false,
+   "metadata": {
+    "component_class_name": "GirisKurallari",
+    "module": "custom_components.giri_kurallar",
+    "code_hash": "1d1b1a84f391",
+    "dependencies": {
+     "total_dependencies": 1,
+     "dependencies": [
+      {
+       "name": "lfx",
+       "version": "1.13.3"
+      }
+     ]
+    }
+   },
+   "tool_mode": false
+  }
+ },
+ "urun_katalogu": {
+  "type": "UrunKatalogu",
+  "node": {
+   "template": {
+    "_type": "Component",
+    "arama": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "arama",
+     "value": "",
+     "display_name": "Arama",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Ürün adında aranacak 1-2 kelime (ör. 'boğazlı', 'ekose', 'blazer'). Tip, renk ve fiyatı buraya yazma.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "beden": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "beden",
+     "value": "",
+     "display_name": "Beden",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Tek beden (ör. M, 38, 32, 6-7 Yaş). Sadece bu bedeni stokta olan ürünler döner.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "code": {
+     "type": "code",
+     "required": true,
+     "placeholder": "",
+     "list": false,
+     "show": true,
+     "multiline": true,
+     "value": "import json\nimport unicodedata\n\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import BoolInput, FloatInput, IntInput, MessageTextInput, MultilineInput, Output\nfrom lfx.schema.data import Data\n\n\nclass UrunKatalogu(Component):\n    display_name = \"Ürün Kataloğu\"\n    description = (\n        \"modaplus mağazasının ürün kataloğunda arama yapar; ad, kod, fiyat, renk, beden ve stok bilgisini döner. \"\n        \"Ürün önermeden, fiyat ya da beden söylemeden önce mutlaka bu araç çağrılır. Tüm alanlar isteğe bağlıdır.\"\n    )\n    icon = \"shopping-bag\"\n    name = \"UrunKatalogu\"\n\n    inputs = [\n        MessageTextInput(\n            name=\"arama\", display_name=\"Arama\", value=\"\", tool_mode=True,\n            info=\"Ürün adında aranacak 1-2 kelime (ör. 'boğazlı', 'ekose', 'blazer'). Tip, renk ve fiyatı buraya yazma.\",\n        ),\n        MessageTextInput(\n            name=\"kategori\", display_name=\"Kategori\", value=\"\", tool_mode=True,\n            info=\"kadin, erkek, cocuk ya da aksesuar (çanta, ayakkabı, saat, gözlük, kemer, takı vb.). Kız/erkek çocuk için cocuk seç, 'kız' ya da 'erkek çocuk' kelimesini arama alanına yaz.\",\n        ),\n        MessageTextInput(\n            name=\"tip\", display_name=\"Ürün tipi\", value=\"\", tool_mode=True,\n            info=\"Virgülle birden çok olabilir: Elbise, Ceket & Yelek, Mont & Ceket, Bluz, Gömlek, Kazak, Sweatshirt, Tişört, Tunik, Jean, Pantolon, Şort, Eşofman Altı, Etek, Çanta, Sırt Çantası, Ayakkabı, Cüzdan, Saat, Güneş Gözlüğü, Kemer, Şal & Fular, Takı, Şapka.\",\n        ),\n        MessageTextInput(\n            name=\"renk\", display_name=\"Renk\", value=\"\", tool_mode=True,\n            info=\"Türkçe renk adı, virgülle birden çok olabilir (ör. 'Siyah, Antrasit').\",\n        ),\n        MessageTextInput(\n            name=\"beden\", display_name=\"Beden\", value=\"\", tool_mode=True,\n            info=\"Tek beden (ör. M, 38, 32, 6-7 Yaş). Sadece bu bedeni stokta olan ürünler döner.\",\n        ),\n        FloatInput(name=\"min_fiyat\", display_name=\"En düşük fiyat\", value=0, tool_mode=True, info=\"TL. Sınır yoksa 0.\"),\n        FloatInput(name=\"max_fiyat\", display_name=\"En yüksek fiyat\", value=0, tool_mode=True, info=\"TL. Sınır yoksa 0.\"),\n        BoolInput(\n            name=\"sadece_indirimli\", display_name=\"Sadece indirimli\", value=False, tool_mode=True,\n            info=\"Yalnızca indirimdeki ürünler isteniyorsa true.\",\n        ),\n        MessageTextInput(\n            name=\"siralama\", display_name=\"Sıralama\", value=\"\", tool_mode=True,\n            info=\"ucuz (artan fiyat), pahali (azalan fiyat), indirim (en yüksek indirim) ya da boş.\",\n        ),\n        MessageTextInput(\n            name=\"urun_kodu\", display_name=\"Ürün kodu\", value=\"\", tool_mode=True,\n            info=\"Belirli ürünlerin ayrıntısı için kod (ör. MP57061), virgülle birden çok olabilir. Doluysa diğer alanlar yok sayılır.\",\n        ),\n        IntInput(name=\"limit\", display_name=\"En fazla sonuç\", value=8, advanced=True, info=\"Bir aramada dönen ürün sayısı.\"),\n        MultilineInput(\n            name=\"katalog\", display_name=\"Katalog (products.json)\", value=\"[]\", advanced=True,\n            info=\"Sitedeki products.json dosyasının içeriği. Ürünler değişirse yeni içeriği buraya yapıştır.\",\n        ),\n    ]\n\n    outputs = [Output(name=\"sonuc\", display_name=\"Sonuç\", method=\"urun_ara\")]\n\n    @staticmethod\n    def _norm(text) -> str:\n        text = str(text or \"\").replace(\"İ\", \"i\").replace(\"I\", \"i\").replace(\"ı\", \"i\").lower()\n        return \"\".join(c for c in unicodedata.normalize(\"NFD\", text) if not unicodedata.combining(c)).strip()\n\n    def _liste(self, text) -> list[str]:\n        return [p for p in (self._norm(x) for x in str(text or \"\").split(\",\")) if p]\n\n    @staticmethod\n    def _sayi(value) -> float:\n        try:\n            return float(value or 0)\n        except (TypeError, ValueError):\n            return 0.0\n\n    def _tip_uyar(self, p: dict, tipler: list[str]) -> bool:\n        # Kelime başından karşılaştır: \"sort\" (şort), \"tisort\" (tişört) içinde de geçiyor.\n        tip = f\" {self._norm(p['type'])}\"\n        return any(f\" {t}\" in tip or tip in f\" {t}\" for t in tipler)\n\n    def _kategori_uyar(self, p: dict, kategori: str, tipler: list[str]) -> bool:\n        if not kategori:\n            return True\n        if p[\"category\"] == kategori:\n            return True\n        # Ayakkabı ve aksesuarlar 'aksesuar' altında; erkek modellerin adı 'Erkek', ortak modellerin adı 'Unisex' ile başlar.\n        if p[\"category\"] == \"aksesuar\" and self._tip_uyar(p, tipler):\n            ad = self._norm(p[\"name\"])\n            if ad.startswith(\"unisex\"):\n                return kategori in (\"kadin\", \"erkek\")\n            return kategori == (\"erkek\" if ad.startswith(\"erkek\") else \"kadin\")\n        return False\n\n    def _ozet(self, p: dict) -> dict:\n        ozet = {\n            \"kod\": p[\"code\"],\n            \"ad\": p[\"name\"],\n            \"kategori\": p[\"category\"],\n            \"tip\": p[\"type\"],\n            \"renk\": p[\"color\"],\n            \"fiyat_tl\": p[\"price\"],\n            \"stoktaki_bedenler\": [s for s in p[\"sizes\"] if s not in p[\"soldOut\"]],\n            \"tukenen_bedenler\": p[\"soldOut\"],\n        }\n        if p.get(\"oldPrice\"):\n            ozet[\"eski_fiyat_tl\"] = p[\"oldPrice\"]\n            ozet[\"indirim_yuzdesi\"] = round((1 - p[\"price\"] / p[\"oldPrice\"]) * 100)\n        return ozet\n\n    def urun_ara(self) -> Data:\n        urunler = json.loads(self.katalog or \"[]\")\n\n        kodlar = self._liste(self.urun_kodu)\n        if kodlar:\n            bulunan = [p for p in urunler if self._norm(p[\"code\"]) in kodlar]\n            return self._cevap(bulunan, \"\" if bulunan else \"Bu kodla ürün yok.\")\n\n        kategori = self._norm(self.kategori)\n        tipler, renkler, beden = self._liste(self.tip), self._liste(self.renk), self._norm(self.beden)\n        alt, ust = self._sayi(self.min_fiyat), self._sayi(self.max_fiyat)\n        kelimeler = self._norm(self.arama).split()\n\n        kapsam = [p for p in urunler if self._kategori_uyar(p, kategori, tipler)]\n        filtreler = {\n            \"ürün tipi\": lambda p: not tipler or self._tip_uyar(p, tipler),\n            \"arama kelimesi\": lambda p: all(k in self._norm(f\"{p['name']} {p['type']} {p['color']}\") for k in kelimeler),\n            \"renk\": lambda p: not renkler or self._norm(p[\"color\"]) in renkler,\n            \"beden\": lambda p: not beden or beden in [self._norm(s) for s in p[\"sizes\"] if s not in p[\"soldOut\"]],\n            \"fiyat\": lambda p: p[\"price\"] >= alt and (not ust or p[\"price\"] <= ust),\n            \"indirim\": lambda p: not self.sadece_indirimli or bool(p.get(\"oldPrice\")),\n        }\n        sonuc = [p for p in kapsam if all(f(p) for f in filtreler.values())]\n        if sonuc:\n            return self._cevap(self._sirala(sonuc))\n\n        # Tam eşleşme yoksa hangi koşul gevşetilince ürün çıktığını söyle.\n        for ad in (\"renk\", \"arama kelimesi\", \"beden\", \"fiyat\", \"indirim\"):\n            yakin = [p for p in kapsam if all(f(p) for k, f in filtreler.items() if k != ad)]\n            if yakin:\n                if ad == \"fiyat\":\n                    yakin.sort(key=lambda p: abs(p[\"price\"] - (ust or alt)))\n                else:\n                    yakin = self._sirala(yakin)\n                return self._cevap(yakin, f\"TAM EŞLEŞME YOK. Bu ürünler '{ad}' koşuluna uymuyor; müşteriye bunu açıkça söyle.\")\n        tip_listesi = sorted({p[\"type\"] for p in (kapsam or urunler)})\n        return self._cevap([], f\"Eşleşen ürün yok. Bu kapsamdaki ürün tipleri: {', '.join(tip_listesi)}.\")\n\n    def _sirala(self, liste: list[dict]) -> list[dict]:\n        s = self._norm(self.siralama)\n        if s.startswith(\"ucuz\"):\n            return sorted(liste, key=lambda p: p[\"price\"])\n        if s.startswith(\"pahali\"):\n            return sorted(liste, key=lambda p: -p[\"price\"])\n        if s.startswith(\"indirim\"):\n            return sorted(liste, key=lambda p: p[\"price\"] / p[\"oldPrice\"] if p.get(\"oldPrice\") else 1)\n        return liste\n\n    def _cevap(self, liste: list[dict], not_: str = \"\") -> Data:\n        gosterilen = liste[: max(1, int(self.limit or 8))]\n        veri = {\"toplam\": len(liste), \"gosterilen\": len(gosterilen), \"urunler\": [self._ozet(p) for p in gosterilen]}\n        if not_:\n            veri[\"not\"] = not_\n        self.status = f\"{len(liste)} ürün\"\n        return Data(data=veri)\n",
+     "fileTypes": [],
+     "file_path": "",
+     "password": false,
+     "name": "code",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "",
+     "load_from_db": false,
+     "title_case": false
+    },
+    "katalog": {
+     "tool_mode": false,
+     "trace_as_input": true,
+     "multiline": true,
+     "ai_enabled": false,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "katalog",
+     "value": "[]",
+     "display_name": "Katalog (products.json)",
+     "advanced": true,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Sitedeki products.json dosyasının içeriği. Ürünler değişirse yeni içeriği buraya yapıştır.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "copy_field": false,
+     "password": false,
+     "type": "str",
+     "_input_type": "MultilineInput"
+    },
+    "kategori": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "kategori",
+     "value": "",
+     "display_name": "Kategori",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "kadin, erkek, cocuk ya da aksesuar (çanta, ayakkabı, saat, gözlük, kemer, takı vb.). Kız/erkek çocuk için cocuk seç, 'kız' ya da 'erkek çocuk' kelimesini arama alanına yaz.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "limit": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "limit",
+     "value": 8,
+     "display_name": "En fazla sonuç",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Bir aramada dönen ürün sayısı.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "int",
+     "_input_type": "IntInput"
+    },
+    "max_fiyat": {
+     "tool_mode": true,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "max_fiyat",
+     "value": 0.0,
+     "display_name": "En yüksek fiyat",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "TL. Sınır yoksa 0.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "float",
+     "_input_type": "FloatInput"
+    },
+    "min_fiyat": {
+     "tool_mode": true,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "min_fiyat",
+     "value": 0.0,
+     "display_name": "En düşük fiyat",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "TL. Sınır yoksa 0.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "float",
+     "_input_type": "FloatInput"
+    },
+    "renk": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "renk",
+     "value": "",
+     "display_name": "Renk",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Türkçe renk adı, virgülle birden çok olabilir (ör. 'Siyah, Antrasit').",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "sadece_indirimli": {
+     "tool_mode": true,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "sadece_indirimli",
+     "value": false,
+     "display_name": "Sadece indirimli",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Yalnızca indirimdeki ürünler isteniyorsa true.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "bool",
+     "_input_type": "BoolInput"
+    },
+    "siralama": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "siralama",
+     "value": "",
+     "display_name": "Sıralama",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "ucuz (artan fiyat), pahali (azalan fiyat), indirim (en yüksek indirim) ya da boş.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "tip": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "tip",
+     "value": "",
+     "display_name": "Ürün tipi",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Virgülle birden çok olabilir: Elbise, Ceket & Yelek, Mont & Ceket, Bluz, Gömlek, Kazak, Sweatshirt, Tişört, Tunik, Jean, Pantolon, Şort, Eşofman Altı, Etek, Çanta, Sırt Çantası, Ayakkabı, Cüzdan, Saat, Güneş Gözlüğü, Kemer, Şal & Fular, Takı, Şapka.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "urun_kodu": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "urun_kodu",
+     "value": "",
+     "display_name": "Ürün kodu",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Belirli ürünlerin ayrıntısı için kod (ör. MP57061), virgülle birden çok olabilir. Doluysa diğer alanlar yok sayılır.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "tools_metadata": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "is_list": true,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "tools_metadata",
+     "value": [
+      {
+       "name": "urun_ara",
+       "description": "modaplus mağazasının ürün kataloğunda arama yapar; ad, kod, fiyat, renk, beden ve stok bilgisini döner. Ürün önermeden, fiyat ya da beden söylemeden önce mutlaka bu araç çağrılır. Tüm alanlar isteğe bağlıdır.",
+       "tags": [
+        "urun_ara"
+       ],
+       "status": true,
+       "approval_actions": [],
+       "display_name": "urun_ara",
+       "display_description": "modaplus mağazasının ürün kataloğunda arama yapar; ad, kod, fiyat, renk, beden ve stok bilgisini döner. Ürün önermeden, fiyat ya da beden söylemeden önce mutlaka bu araç çağrılır. Tüm alanlar isteğe bağlıdır.",
+       "readonly": false,
+       "args": {
+        "arama": {
+         "default": "",
+         "description": "Ürün adında aranacak 1-2 kelime (ör. 'boğazlı', 'ekose', 'blazer'). Tip, renk ve fiyatı buraya yazma.",
+         "title": "Arama",
+         "type": "string"
+        },
+        "kategori": {
+         "default": "",
+         "description": "kadin, erkek, cocuk ya da aksesuar (çanta ve ayakkabı). Kız/erkek çocuk için cocuk seç, 'kız' ya da 'erkek çocuk' kelimesini arama alanına yaz.",
+         "title": "Kategori",
+         "type": "string"
+        },
+        "tip": {
+         "default": "",
+         "description": "Virgülle birden çok olabilir: Elbise, Ceket & Yelek, Mont & Ceket, Bluz, Gömlek, Kazak, Sweatshirt, Tişört, Jean, Pantolon, Etek, Çanta, Ayakkabı.",
+         "title": "Tip",
+         "type": "string"
+        },
+        "renk": {
+         "default": "",
+         "description": "Türkçe renk adı, virgülle birden çok olabilir (ör. 'Siyah, Antrasit').",
+         "title": "Renk",
+         "type": "string"
+        },
+        "beden": {
+         "default": "",
+         "description": "Tek beden (ör. M, 38, 32, 6-7 Yaş). Sadece bu bedeni stokta olan ürünler döner.",
+         "title": "Beden",
+         "type": "string"
+        },
+        "min_fiyat": {
+         "default": 0.0,
+         "description": "TL. Sınır yoksa 0.",
+         "title": "Min Fiyat",
+         "type": "number"
+        },
+        "max_fiyat": {
+         "default": 0.0,
+         "description": "TL. Sınır yoksa 0.",
+         "title": "Max Fiyat",
+         "type": "number"
+        },
+        "sadece_indirimli": {
+         "default": false,
+         "description": "Yalnızca indirimdeki ürünler isteniyorsa true.",
+         "title": "Sadece Indirimli",
+         "type": "boolean"
+        },
+        "siralama": {
+         "default": "",
+         "description": "ucuz (artan fiyat), pahali (azalan fiyat), indirim (en yüksek indirim) ya da boş.",
+         "title": "Siralama",
+         "type": "string"
+        },
+        "urun_kodu": {
+         "default": "",
+         "description": "Belirli ürünlerin ayrıntısı için kod (ör. MP57061), virgülle birden çok olabilir. Doluysa diğer alanlar yok sayılır.",
+         "title": "Urun Kodu",
+         "type": "string"
+        }
+       }
+      }
+     ],
+     "display_name": "Actions",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Modify tool names and descriptions to help agents understand when to use each tool.",
+     "real_time_refresh": true,
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "tools",
+     "_input_type": "ToolsInput"
+    }
+   },
+   "description": "modaplus mağazasının ürün kataloğunda arama yapar; ad, kod, fiyat, renk, beden ve stok bilgisini döner. Ürün önermeden, fiyat ya da beden söylemeden önce mutlaka bu araç çağrılır. Tüm alanlar isteğe bağlıdır.",
+   "icon": "shopping-bag",
+   "base_classes": [
+    "JSON"
+   ],
+   "display_name": "Ürün Kataloğu",
+   "documentation": "",
+   "minimized": false,
+   "custom_fields": {},
+   "output_types": [],
+   "pinned": false,
+   "conditional_paths": [],
+   "frozen": false,
+   "outputs": [
+    {
+     "types": [
+      "Tool"
+     ],
+     "selected": "Tool",
+     "name": "component_as_tool",
+     "hidden": null,
+     "display_name": "Toolset",
+     "method": "to_toolkit",
+     "value": "__UNDEFINED__",
+     "cache": true,
+     "required_inputs": null,
+     "allows_loop": false,
+     "loop_types": null,
+     "group_outputs": false,
+     "options": null,
+     "tool_mode": true
+    }
+   ],
+   "field_order": [
+    "arama",
+    "kategori",
+    "tip",
+    "renk",
+    "beden",
+    "min_fiyat",
+    "max_fiyat",
+    "sadece_indirimli",
+    "siralama",
+    "urun_kodu",
+    "limit",
+    "katalog"
+   ],
+   "beta": false,
+   "legacy": false,
+   "edited": false,
+   "metadata": {
+    "component_class_name": "UrunKatalogu",
+    "module": "custom_components.rn_katalou",
+    "code_hash": "cf83eb3e1ef1",
+    "dependencies": {
+     "total_dependencies": 1,
+     "dependencies": [
+      {
+       "name": "lfx",
+       "version": "1.13.3"
+      }
+     ]
+    }
+   },
+   "tool_mode": true
+  }
+ },
+ "beden_danismani": {
+  "type": "BedenDanismani",
+  "node": {
+   "template": {
+    "_type": "Component",
+    "bel_cm": {
+     "tool_mode": true,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "bel_cm",
+     "value": 0.0,
+     "display_name": "Bel (cm)",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Bilinmiyorsa 0.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "float",
+     "_input_type": "FloatInput"
+    },
+    "boy_cm": {
+     "tool_mode": true,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "boy_cm",
+     "value": 0.0,
+     "display_name": "Boy (cm)",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Bilinmiyorsa 0.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "float",
+     "_input_type": "FloatInput"
+    },
+    "code": {
+     "type": "code",
+     "required": true,
+     "placeholder": "",
+     "list": false,
+     "show": true,
+     "multiline": true,
+     "value": "import unicodedata\n\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import FloatInput, MessageTextInput, Output\nfrom lfx.schema.data import Data\n\n\nclass BedenDanismani(Component):\n    display_name = \"Beden Danışmanı\"\n    description = (\n        \"Ölçülere göre beden önerir. Müşteri hangi bedeni alması gerektiğini sorduğunda çağrılır. Yetişkinde göğüs/bel \"\n        \"(cm) varsa onu, yoksa boy ve kiloyu kullan; çocukta boy yeterlidir. Bilinmeyen ölçüyü 0 bırak, tahmin etme.\"\n    )\n    icon = \"ruler\"\n    name = \"BedenDanismani\"\n\n    inputs = [\n        MessageTextInput(name=\"kime\", display_name=\"Kime\", value=\"\", tool_mode=True, info=\"kadin, erkek ya da cocuk.\"),\n        MessageTextInput(name=\"urun_tipi\", display_name=\"Ürün tipi\", value=\"\", tool_mode=True,\n                         info=\"Katalogdaki ürün tipi (ör. Kazak, Elbise, Jean, Pantolon).\"),\n        FloatInput(name=\"boy_cm\", display_name=\"Boy (cm)\", value=0, tool_mode=True, info=\"Bilinmiyorsa 0.\"),\n        FloatInput(name=\"kilo_kg\", display_name=\"Kilo (kg)\", value=0, tool_mode=True, info=\"Bilinmiyorsa 0.\"),\n        FloatInput(name=\"gogus_cm\", display_name=\"Göğüs (cm)\", value=0, tool_mode=True, info=\"Bilinmiyorsa 0.\"),\n        FloatInput(name=\"bel_cm\", display_name=\"Bel (cm)\", value=0, tool_mode=True, info=\"Bilinmiyorsa 0.\"),\n    ]\n    outputs = [Output(name=\"sonuc\", display_name=\"Sonuç\", method=\"beden_oner\")]\n\n    # (beden, üst sınır). Genel beden tablosu; markanın kendi tablosu varsa buradan değiştir.\n    GOGUS = {\"kadin\": [(\"XS\", 82), (\"S\", 88), (\"M\", 94), (\"L\", 102), (\"XL\", 110)],\n             \"erkek\": [(\"S\", 94), (\"M\", 102), (\"L\", 110), (\"XL\", 118), (\"XXL\", 126)]}\n    BEL = {\"kadin\": [(\"26\", 66), (\"27\", 69), (\"28\", 71), (\"29\", 74), (\"30\", 77), (\"32\", 82)],\n           \"erkek\": [(\"30\", 77), (\"31\", 80), (\"32\", 83), (\"33\", 85), (\"34\", 88), (\"36\", 93)]}\n    COCUK = [(\"4-5 Yaş\", 110), (\"6-7 Yaş\", 122), (\"8-9 Yaş\", 134), (\"10-11 Yaş\", 146), (\"12-13 Yaş\", 158)]\n\n    @staticmethod\n    def _norm(text) -> str:\n        text = str(text or \"\").replace(\"İ\", \"i\").replace(\"I\", \"i\").replace(\"ı\", \"i\").lower().strip()\n        return \"\".join(c for c in unicodedata.normalize(\"NFD\", text) if not unicodedata.combining(c))\n\n    @staticmethod\n    def _sayi(value) -> float:\n        try:\n            return max(0.0, float(value or 0))\n        except (TypeError, ValueError):\n            return 0.0\n\n    @staticmethod\n    def _bul(tablo, olcu):\n        for i, (beden, ust) in enumerate(tablo):\n            if olcu <= ust:\n                yakin = tablo[i + 1][0] if ust - olcu <= 1.5 and i + 1 < len(tablo) else None\n                return beden, yakin\n        return None, None\n\n    def beden_oner(self) -> Data:\n        kime, tip = self._norm(self.kime), self._norm(self.urun_tipi)\n        boy, kilo = self._sayi(self.boy_cm), self._sayi(self.kilo_kg)\n        gogus, bel = self._sayi(self.gogus_cm), self._sayi(self.bel_cm)\n        if 0 < boy < 2.5:  # 1.75 gibi metre girilmişse\n            boy *= 100\n        alt_giyim = any(t in tip for t in (\"jean\", \"pantolon\"))\n\n        if tip in (\"ayakkabi\", \"canta\"):\n            return Data(data={\"sonuc\": \"Bu araç ayakkabı ve çanta için beden önermez; müşteri her zamanki numarasını seçsin.\"})\n        if kime.startswith((\"cocuk\", \"kiz\", \"erkek cocuk\")):\n            if not boy:\n                return Data(data={\"eksik_bilgi\": \"Çocuğun boyu (cm)\"})\n            beden, yakin = self._bul(self.COCUK, boy)\n            return self._cevap(beden, yakin, \"çocuğun boyu\")\n        if kime not in self.GOGUS:\n            return Data(data={\"eksik_bilgi\": \"Ürün kimin için: kadın, erkek ya da çocuk\"})\n\n        if alt_giyim and bel:\n            return self._cevap(*self._bul(self.BEL[kime], bel), \"bel ölçüsü\")\n        if not alt_giyim and gogus:\n            return self._cevap(*self._bul(self.GOGUS[kime], gogus), \"göğüs ölçüsü\")\n        if not (boy and kilo):\n            return Data(data={\"eksik_bilgi\": (\"Bel\" if alt_giyim else \"Göğüs\") + \" ölçüsü ya da boy ve kilo\"})\n        if not (130 <= boy <= 220 and 35 <= kilo <= 200):\n            return Data(data={\"eksik_bilgi\": \"Boy (cm) ve kilo (kg) değerleri olağan dışı, müşteriden teyit iste\"})\n\n        # Boy-kilodan kaba ölçü tahmini.\n        vki = kilo / (boy / 100) ** 2\n        if alt_giyim:\n            olcu = (vki - 22) * 2.5 + (72 if kime == \"kadin\" else 80) + (boy - (165 if kime == \"kadin\" else 177)) * 0.15\n            return self._cevap(*self._bul(self.BEL[kime], olcu), \"boy ve kilo (kaba tahmin)\")\n        olcu = (vki - 22) * 2.4 + (89 if kime == \"kadin\" else 98) + (boy - (165 if kime == \"kadin\" else 177)) * 0.2\n        return self._cevap(*self._bul(self.GOGUS[kime], olcu), \"boy ve kilo (kaba tahmin)\")\n\n    def _cevap(self, beden, yakin, dayanak) -> Data:\n        if not beden:\n            return Data(data={\"sonuc\": \"Ölçüler mağazadaki beden aralığının üzerinde, uygun beden yok.\", \"dayanak\": dayanak})\n        veri = {\"onerilen_beden\": beden, \"dayanak\": dayanak,\n                \"uyari\": \"Genel beden tablosuna göre öneridir, ürünün kalıbına göre değişebilir. Stok için ürün kataloğuna bak.\"}\n        if yakin:\n            veri[\"rahat_isterse\"] = yakin\n        self.status = beden\n        return Data(data=veri)\n",
+     "fileTypes": [],
+     "file_path": "",
+     "password": false,
+     "name": "code",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "",
+     "load_from_db": false,
+     "title_case": false
+    },
+    "gogus_cm": {
+     "tool_mode": true,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "gogus_cm",
+     "value": 0.0,
+     "display_name": "Göğüs (cm)",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Bilinmiyorsa 0.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "float",
+     "_input_type": "FloatInput"
+    },
+    "kilo_kg": {
+     "tool_mode": true,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "kilo_kg",
+     "value": 0.0,
+     "display_name": "Kilo (kg)",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Bilinmiyorsa 0.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "float",
+     "_input_type": "FloatInput"
+    },
+    "kime": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "kime",
+     "value": "",
+     "display_name": "Kime",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "kadin, erkek ya da cocuk.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "urun_tipi": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "urun_tipi",
+     "value": "",
+     "display_name": "Ürün tipi",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Katalogdaki ürün tipi (ör. Kazak, Elbise, Jean, Pantolon).",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "tools_metadata": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "is_list": true,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "tools_metadata",
+     "value": [
+      {
+       "name": "beden_oner",
+       "description": "Ölçülere göre beden önerir. Müşteri hangi bedeni alması gerektiğini sorduğunda çağrılır. Yetişkinde göğüs/bel (cm) varsa onu, yoksa boy ve kiloyu kullan; çocukta boy yeterlidir. Bilinmeyen ölçüyü 0 bırak, tahmin etme.",
+       "tags": [
+        "beden_oner"
+       ],
+       "status": true,
+       "approval_actions": [],
+       "display_name": "beden_oner",
+       "display_description": "Ölçülere göre beden önerir. Müşteri hangi bedeni alması gerektiğini sorduğunda çağrılır. Yetişkinde göğüs/bel (cm) varsa onu, yoksa boy ve kiloyu kullan; çocukta boy yeterlidir. Bilinmeyen ölçüyü 0 bırak, tahmin etme.",
+       "readonly": false,
+       "args": {
+        "kime": {
+         "default": "",
+         "description": "kadin, erkek ya da cocuk.",
+         "title": "Kime",
+         "type": "string"
+        },
+        "urun_tipi": {
+         "default": "",
+         "description": "Katalogdaki ürün tipi (ör. Kazak, Elbise, Jean, Pantolon).",
+         "title": "Urun Tipi",
+         "type": "string"
+        },
+        "boy_cm": {
+         "default": 0.0,
+         "description": "Bilinmiyorsa 0.",
+         "title": "Boy Cm",
+         "type": "number"
+        },
+        "kilo_kg": {
+         "default": 0.0,
+         "description": "Bilinmiyorsa 0.",
+         "title": "Kilo Kg",
+         "type": "number"
+        },
+        "gogus_cm": {
+         "default": 0.0,
+         "description": "Bilinmiyorsa 0.",
+         "title": "Gogus Cm",
+         "type": "number"
+        },
+        "bel_cm": {
+         "default": 0.0,
+         "description": "Bilinmiyorsa 0.",
+         "title": "Bel Cm",
+         "type": "number"
+        }
+       }
+      }
+     ],
+     "display_name": "Actions",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Modify tool names and descriptions to help agents understand when to use each tool.",
+     "real_time_refresh": true,
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "tools",
+     "_input_type": "ToolsInput"
+    }
+   },
+   "description": "Ölçülere göre beden önerir. Müşteri hangi bedeni alması gerektiğini sorduğunda çağrılır. Yetişkinde göğüs/bel (cm) varsa onu, yoksa boy ve kiloyu kullan; çocukta boy yeterlidir. Bilinmeyen ölçüyü 0 bırak, tahmin etme.",
+   "icon": "ruler",
+   "base_classes": [
+    "JSON"
+   ],
+   "display_name": "Beden Danışmanı",
+   "documentation": "",
+   "minimized": false,
+   "custom_fields": {},
+   "output_types": [],
+   "pinned": false,
+   "conditional_paths": [],
+   "frozen": false,
+   "outputs": [
+    {
+     "types": [
+      "Tool"
+     ],
+     "selected": "Tool",
+     "name": "component_as_tool",
+     "hidden": null,
+     "display_name": "Toolset",
+     "method": "to_toolkit",
+     "value": "__UNDEFINED__",
+     "cache": true,
+     "required_inputs": null,
+     "allows_loop": false,
+     "loop_types": null,
+     "group_outputs": false,
+     "options": null,
+     "tool_mode": true
+    }
+   ],
+   "field_order": [
+    "kime",
+    "urun_tipi",
+    "boy_cm",
+    "kilo_kg",
+    "gogus_cm",
+    "bel_cm"
+   ],
+   "beta": false,
+   "legacy": false,
+   "edited": false,
+   "metadata": {
+    "component_class_name": "BedenDanismani",
+    "module": "custom_components.beden_danman",
+    "code_hash": "473cd43f1332",
+    "dependencies": {
+     "total_dependencies": 1,
+     "dependencies": [
+      {
+       "name": "lfx",
+       "version": "1.13.3"
+      }
+     ]
+    }
+   },
+   "tool_mode": true
+  }
+ },
+ "siparis_takibi": {
+  "type": "SiparisTakibi",
+  "node": {
+   "template": {
+    "_type": "Component",
+    "code": {
+     "type": "code",
+     "required": true,
+     "placeholder": "",
+     "list": false,
+     "show": true,
+     "multiline": true,
+     "value": "import json\nimport re\nfrom datetime import date, timedelta\n\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import IntInput, MessageTextInput, MultilineInput, Output\nfrom lfx.schema.data import Data\n\n\nclass SiparisTakibi(Component):\n    display_name = \"Sipariş Takibi\"\n    description = (\n        \"Siparişin durumunu, içeriğini, kargo bilgisini ve iade edilip edilemeyeceğini döner. Sipariş, kargo ya da iade \"\n        \"sorusunda çağrılır. Hem sipariş numarası hem de siparişteki telefonun son 4 hanesi gerekir; ikisini de müşteriden iste.\"\n    )\n    icon = \"truck\"\n    name = \"SiparisTakibi\"\n\n    inputs = [\n        MessageTextInput(name=\"siparis_no\", display_name=\"Sipariş no\", value=\"\", tool_mode=True, info=\"Ör. MP-100245.\"),\n        MessageTextInput(name=\"telefon_son4\", display_name=\"Telefonun son 4 hanesi\", value=\"\", tool_mode=True,\n                         info=\"Müşterinin yazdığı 4 rakam. Müşteri yazmadıysa boş bırak, uydurma.\"),\n        IntInput(name=\"iade_gun\", display_name=\"İade süresi (gün)\", value=30, advanced=True,\n                 info=\"Teslimden sonra kaç gün içinde iade edilebilir.\"),\n        MultilineInput(name=\"siparisler\", display_name=\"Siparişler (JSON)\", value=\"[]\", advanced=True,\n                       info=\"Demo siparişler. Gerçek kullanımda burası sipariş sisteminin API'sine bağlanır.\"),\n    ]\n    outputs = [Output(name=\"sonuc\", display_name=\"Sonuç\", method=\"siparis_sorgula\")]\n\n    def siparis_sorgula(self) -> Data:\n        no = re.sub(r\"\\D\", \"\", str(self.siparis_no or \"\"))\n        son4 = re.sub(r\"\\D\", \"\", str(self.telefon_son4 or \"\"))\n        eksik = [ad for ad, tamam in ((\"sipariş numarası\", no), (\"telefonun son 4 hanesi\", len(son4) == 4)) if not tamam]\n        if eksik:\n            return Data(data={\"eksik_bilgi\": eksik})\n\n        siparis = next((s for s in json.loads(self.siparisler or \"[]\") if re.sub(r\"\\D\", \"\", s[\"no\"]) == no), None)\n        # Numara var ama telefon yanlışsa da aynı cevap: başkasının siparişi hakkında ipucu verilmez.\n        if not siparis or siparis[\"telefon_son4\"] != son4:\n            return Data(data={\"bulunamadi\": \"Bu sipariş numarası ve telefon bilgisiyle eşleşen kayıt yok.\"})\n\n        def tarih(gun_once):\n            return (date.today() - timedelta(days=gun_once)).strftime(\"%d.%m.%Y\")\n\n        veri = {\"siparis_no\": siparis[\"no\"], \"durum\": siparis[\"durum\"], \"siparis_tarihi\": tarih(siparis[\"siparis_gun_once\"]),\n                \"urunler\": siparis[\"urunler\"], \"toplam_tl\": siparis[\"toplam\"]}\n        if siparis.get(\"kargo\"):\n            veri[\"kargo\"] = siparis[\"kargo\"]\n        if siparis.get(\"tahmini_teslim_gun\") is not None:\n            veri[\"tahmini_teslim\"] = tarih(-siparis[\"tahmini_teslim_gun\"])\n\n        teslim = siparis.get(\"teslim_gun_once\")\n        if teslim is None:\n            veri[\"iade\"] = \"Sipariş teslim edilmediği için iade henüz başlatılamaz.\"\n            if siparis[\"durum\"] == \"Hazırlanıyor\":\n                veri[\"iade\"] = \"Henüz kargoya verilmedi; iptal için canlı destek talebi açılabilir.\"\n        else:\n            veri[\"teslim_tarihi\"] = tarih(teslim)\n            kalan = int(self.iade_gun or 30) - teslim\n            veri[\"iade\"] = (f\"İade edilebilir, son gün {tarih(-kalan)}.\" if kalan >= 0\n                            else f\"İade süresi {tarih(-kalan)} tarihinde doldu.\")\n        self.status = veri[\"durum\"]\n        return Data(data=veri)\n",
+     "fileTypes": [],
+     "file_path": "",
+     "password": false,
+     "name": "code",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "",
+     "load_from_db": false,
+     "title_case": false
+    },
+    "iade_gun": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "iade_gun",
+     "value": 30,
+     "display_name": "İade süresi (gün)",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Teslimden sonra kaç gün içinde iade edilebilir.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "int",
+     "_input_type": "IntInput"
+    },
+    "siparis_no": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "siparis_no",
+     "value": "",
+     "display_name": "Sipariş no",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Ör. MP-100245.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "siparisler": {
+     "tool_mode": false,
+     "trace_as_input": true,
+     "multiline": true,
+     "ai_enabled": false,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "siparisler",
+     "value": "[]",
+     "display_name": "Siparişler (JSON)",
+     "advanced": true,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Demo siparişler. Gerçek kullanımda burası sipariş sisteminin API'sine bağlanır.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "copy_field": false,
+     "password": false,
+     "type": "str",
+     "_input_type": "MultilineInput"
+    },
+    "telefon_son4": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "telefon_son4",
+     "value": "",
+     "display_name": "Telefonun son 4 hanesi",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Müşterinin yazdığı 4 rakam. Müşteri yazmadıysa boş bırak, uydurma.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "tools_metadata": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "is_list": true,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "tools_metadata",
+     "value": [
+      {
+       "name": "siparis_sorgula",
+       "description": "Siparişin durumunu, içeriğini, kargo bilgisini ve iade edilip edilemeyeceğini döner. Sipariş, kargo ya da iade sorusunda çağrılır. Hem sipariş numarası hem de siparişteki telefonun son 4 hanesi gerekir; ikisini de müşteriden iste.",
+       "tags": [
+        "siparis_sorgula"
+       ],
+       "status": true,
+       "approval_actions": [],
+       "display_name": "siparis_sorgula",
+       "display_description": "Siparişin durumunu, içeriğini, kargo bilgisini ve iade edilip edilemeyeceğini döner. Sipariş, kargo ya da iade sorusunda çağrılır. Hem sipariş numarası hem de siparişteki telefonun son 4 hanesi gerekir; ikisini de müşteriden iste.",
+       "readonly": false,
+       "args": {
+        "siparis_no": {
+         "default": "",
+         "description": "Ör. MP-100245.",
+         "title": "Siparis No",
+         "type": "string"
+        },
+        "telefon_son4": {
+         "default": "",
+         "description": "Müşterinin yazdığı 4 rakam. Müşteri yazmadıysa boş bırak, uydurma.",
+         "title": "Telefon Son4",
+         "type": "string"
+        }
+       }
+      }
+     ],
+     "display_name": "Actions",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Modify tool names and descriptions to help agents understand when to use each tool.",
+     "real_time_refresh": true,
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "tools",
+     "_input_type": "ToolsInput"
+    }
+   },
+   "description": "Siparişin durumunu, içeriğini, kargo bilgisini ve iade edilip edilemeyeceğini döner. Sipariş, kargo ya da iade sorusunda çağrılır. Hem sipariş numarası hem de siparişteki telefonun son 4 hanesi gerekir; ikisini de müşteriden iste.",
+   "icon": "truck",
+   "base_classes": [
+    "JSON"
+   ],
+   "display_name": "Sipariş Takibi",
+   "documentation": "",
+   "minimized": false,
+   "custom_fields": {},
+   "output_types": [],
+   "pinned": false,
+   "conditional_paths": [],
+   "frozen": false,
+   "outputs": [
+    {
+     "types": [
+      "Tool"
+     ],
+     "selected": "Tool",
+     "name": "component_as_tool",
+     "hidden": null,
+     "display_name": "Toolset",
+     "method": "to_toolkit",
+     "value": "__UNDEFINED__",
+     "cache": true,
+     "required_inputs": null,
+     "allows_loop": false,
+     "loop_types": null,
+     "group_outputs": false,
+     "options": null,
+     "tool_mode": true
+    }
+   ],
+   "field_order": [
+    "siparis_no",
+    "telefon_son4",
+    "iade_gun",
+    "siparisler"
+   ],
+   "beta": false,
+   "legacy": false,
+   "edited": false,
+   "metadata": {
+    "component_class_name": "SiparisTakibi",
+    "module": "custom_components.sipari_takibi",
+    "code_hash": "b867ad59f50a",
+    "dependencies": {
+     "total_dependencies": 1,
+     "dependencies": [
+      {
+       "name": "lfx",
+       "version": "1.13.3"
+      }
+     ]
+    }
+   },
+   "tool_mode": true
+  }
+ },
+ "destek_talebi": {
+  "type": "DestekTalebi",
+  "node": {
+   "template": {
+    "_type": "Component",
+    "code": {
+     "type": "code",
+     "required": true,
+     "placeholder": "",
+     "list": false,
+     "show": true,
+     "multiline": true,
+     "value": "import json\nimport re\n\nimport httpx\n\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import MessageTextInput, Output, SecretStrInput\nfrom lfx.schema.data import Data\n\n\nclass DestekTalebi(Component):\n    display_name = \"Destek Talebi\"\n    description = (\n        \"Konuyu insan temsilciye aktarır. Müşteri temsilci isterse, iade/iptal başlatmak isterse, şikâyeti varsa ya da \"\n        \"diğer araçlar sorunu çözemezse çağrılır. Çağırmadan önce müşteriden iletişim bilgisi (e-posta ya da telefon) ve onay al.\"\n    )\n    icon = \"headset\"\n    name = \"DestekTalebi\"\n\n    inputs = [\n        MessageTextInput(name=\"konu\", display_name=\"Konu\", value=\"\", tool_mode=True, info=\"iade, iptal, sikayet ya da diger.\"),\n        MessageTextInput(name=\"ozet\", display_name=\"Özet\", value=\"\", tool_mode=True,\n                         info=\"Temsilcinin sohbeti okumadan anlayacağı 1-3 cümlelik özet.\"),\n        MessageTextInput(name=\"iletisim\", display_name=\"İletişim\", value=\"\", tool_mode=True,\n                         info=\"Müşterinin yazdığı e-posta ya da telefon. Yazmadıysa boş bırak, uydurma.\"),\n        MessageTextInput(name=\"siparis_no\", display_name=\"Sipariş no\", value=\"\", tool_mode=True, info=\"Varsa.\"),\n        MessageTextInput(name=\"webhook_url\", display_name=\"Webhook adresi\", value=\"\", advanced=True,\n                         info=\"Talebin gönderileceği adres (Slack, n8n, Zapier, destek sistemi). Boşsa talep iletilmez.\"),\n        SecretStrInput(name=\"webhook_anahtari\", display_name=\"Webhook anahtarı\", value=\"\", required=False, advanced=True,\n                       load_from_db=False, info=\"İsteğe bağlı; Authorization: Bearer olarak gönderilir.\"),\n    ]\n    outputs = [Output(name=\"sonuc\", display_name=\"Sonuç\", method=\"talep_olustur\")]\n\n    async def talep_olustur(self) -> Data:\n        iletisim, ozet = str(self.iletisim or \"\").strip(), str(self.ozet or \"\").strip()\n        gecerli = re.fullmatch(r\"[^@\\s]+@[^@\\s]+\\.[^@\\s]+\", iletisim) or len(re.sub(r\"\\D\", \"\", iletisim)) >= 10\n        eksik = [ad for ad, tamam in ((\"iletişim (e-posta ya da telefon)\", gecerli), (\"konunun özeti\", ozet)) if not tamam]\n        if eksik:\n            return Data(data={\"eksik_bilgi\": eksik})\n        if not str(self.webhook_url or \"\").strip():\n            return Data(data={\"iletildi\": False, \"sebep\": \"Destek sistemi henüz bağlı değil. Talep OLUŞTURULMADI; müşteriye \"\n                              \"talebin iletilemediğini dürüstçe söyle.\"})\n\n        oturum = getattr(self.graph, \"session_id\", \"\") if getattr(self, \"graph\", None) else \"\"\n        metin = f\"[modaplus] {self.konu or 'diger'} | {iletisim} | sipariş: {self.siparis_no or '-'}\\n{ozet}\"\n        govde = {\"text\": metin, \"konu\": self.konu, \"ozet\": ozet, \"iletisim\": iletisim,\n                 \"siparis_no\": self.siparis_no, \"oturum\": oturum}\n        basliklar = {\"Authorization\": f\"Bearer {self.webhook_anahtari}\"} if self.webhook_anahtari else {}\n        try:\n            async with httpx.AsyncClient(timeout=10) as istemci:\n                cevap = await istemci.post(self.webhook_url.strip(), json=govde, headers=basliklar)\n                cevap.raise_for_status()\n        except httpx.HTTPError as e:\n            self.log(str(e))\n            return Data(data={\"iletildi\": False, \"sebep\": \"Destek sistemine ulaşılamadı. Talep OLUŞTURULMADI.\"})\n        veri = {\"iletildi\": True}\n        try:\n            no = json.loads(cevap.text).get(\"talep_no\")\n            if no:\n                veri[\"talep_no\"] = no\n        except (ValueError, AttributeError):\n            pass\n        self.status = \"İletildi\"\n        return Data(data=veri)\n",
+     "fileTypes": [],
+     "file_path": "",
+     "password": false,
+     "name": "code",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "",
+     "load_from_db": false,
+     "title_case": false
+    },
+    "iletisim": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "iletisim",
+     "value": "",
+     "display_name": "İletişim",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Müşterinin yazdığı e-posta ya da telefon. Yazmadıysa boş bırak, uydurma.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "konu": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "konu",
+     "value": "",
+     "display_name": "Konu",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "iade, iptal, sikayet ya da diger.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "ozet": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "ozet",
+     "value": "",
+     "display_name": "Özet",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Temsilcinin sohbeti okumadan anlayacağı 1-3 cümlelik özet.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "siparis_no": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "siparis_no",
+     "value": "",
+     "display_name": "Sipariş no",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Varsa.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "webhook_anahtari": {
+     "load_from_db": false,
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "webhook_anahtari",
+     "value": "",
+     "display_name": "Webhook anahtarı",
+     "advanced": true,
+     "api_editable": false,
+     "input_types": [],
+     "dynamic": false,
+     "info": "İsteğe bağlı; Authorization: Bearer olarak gönderilir.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "password": true,
+     "type": "str",
+     "_input_type": "SecretStrInput"
+    },
+    "webhook_url": {
+     "tool_mode": false,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "webhook_url",
+     "value": "",
+     "display_name": "Webhook adresi",
+     "advanced": true,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Talebin gönderileceği adres (Slack, n8n, Zapier, destek sistemi). Boşsa talep iletilmez.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "tools_metadata": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "is_list": true,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "tools_metadata",
+     "value": [
+      {
+       "name": "talep_olustur",
+       "description": "Konuyu insan temsilciye aktarır. Müşteri temsilci isterse, iade/iptal başlatmak isterse, şikâyeti varsa ya da diğer araçlar sorunu çözemezse çağrılır. Çağırmadan önce müşteriden iletişim bilgisi (e-posta ya da telefon) ve onay al.",
+       "tags": [
+        "talep_olustur"
+       ],
+       "status": true,
+       "approval_actions": [],
+       "display_name": "talep_olustur",
+       "display_description": "Konuyu insan temsilciye aktarır. Müşteri temsilci isterse, iade/iptal başlatmak isterse, şikâyeti varsa ya da diğer araçlar sorunu çözemezse çağrılır. Çağırmadan önce müşteriden iletişim bilgisi (e-posta ya da telefon) ve onay al.",
+       "readonly": false,
+       "args": {
+        "konu": {
+         "default": "",
+         "description": "iade, iptal, sikayet ya da diger.",
+         "title": "Konu",
+         "type": "string"
+        },
+        "ozet": {
+         "default": "",
+         "description": "Temsilcinin sohbeti okumadan anlayacağı 1-3 cümlelik özet.",
+         "title": "Ozet",
+         "type": "string"
+        },
+        "iletisim": {
+         "default": "",
+         "description": "Müşterinin yazdığı e-posta ya da telefon. Yazmadıysa boş bırak, uydurma.",
+         "title": "Iletisim",
+         "type": "string"
+        },
+        "siparis_no": {
+         "default": "",
+         "description": "Varsa.",
+         "title": "Siparis No",
+         "type": "string"
+        }
+       }
+      }
+     ],
+     "display_name": "Actions",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Modify tool names and descriptions to help agents understand when to use each tool.",
+     "real_time_refresh": true,
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "tools",
+     "_input_type": "ToolsInput"
+    }
+   },
+   "description": "Konuyu insan temsilciye aktarır. Müşteri temsilci isterse, iade/iptal başlatmak isterse, şikâyeti varsa ya da diğer araçlar sorunu çözemezse çağrılır. Çağırmadan önce müşteriden iletişim bilgisi (e-posta ya da telefon) ve onay al.",
+   "icon": "headset",
+   "base_classes": [
+    "JSON"
+   ],
+   "display_name": "Destek Talebi",
+   "documentation": "",
+   "minimized": false,
+   "custom_fields": {},
+   "output_types": [],
+   "pinned": false,
+   "conditional_paths": [],
+   "frozen": false,
+   "outputs": [
+    {
+     "types": [
+      "Tool"
+     ],
+     "selected": "Tool",
+     "name": "component_as_tool",
+     "hidden": null,
+     "display_name": "Toolset",
+     "method": "to_toolkit",
+     "value": "__UNDEFINED__",
+     "cache": true,
+     "required_inputs": null,
+     "allows_loop": false,
+     "loop_types": null,
+     "group_outputs": false,
+     "options": null,
+     "tool_mode": true
+    }
+   ],
+   "field_order": [
+    "konu",
+    "ozet",
+    "iletisim",
+    "siparis_no",
+    "webhook_url",
+    "webhook_anahtari"
+   ],
+   "beta": false,
+   "legacy": false,
+   "edited": false,
+   "metadata": {
+    "component_class_name": "DestekTalebi",
+    "module": "custom_components.destek_talebi",
+    "code_hash": "5c203a35436f",
+    "dependencies": {
+     "total_dependencies": 2,
+     "dependencies": [
+      {
+       "name": "httpx",
+       "version": "0.28.1"
+      },
+      {
+       "name": "lfx",
+       "version": "1.13.3"
+      }
+     ]
+    }
+   },
+   "tool_mode": true
+  }
+ },
+ "bilgi_bankasi": {
+  "type": "BilgiBankasi",
+  "node": {
+   "template": {
+    "_type": "Component",
+    "input_df": {
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": true,
+     "placeholder": "",
+     "show": false,
+     "name": "input_df",
+     "value": "",
+     "display_name": "Input",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message",
+      "Data",
+      "JSON",
+      "DataFrame",
+      "Table"
+     ],
+     "dynamic": true,
+     "info": "Table with all original columns (already chunked / processed). Accepts Message, Data, or DataFrame. If Message or Data is provided, it is converted to a DataFrame automatically.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "other",
+     "_input_type": "HandleInput"
+    },
+    "allow_duplicates": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": false,
+     "name": "allow_duplicates",
+     "value": false,
+     "display_name": "Allow Duplicates",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "Allow duplicate rows in the knowledge base",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "bool",
+     "_input_type": "BoolInput"
+    },
+    "api_key": {
+     "load_from_db": true,
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": false,
+     "name": "api_key",
+     "value": "",
+     "display_name": "Embedding Provider API Key",
+     "advanced": true,
+     "api_editable": false,
+     "input_types": [],
+     "dynamic": true,
+     "info": "Overrides global provider settings. Leave blank to use your pre-configured API Key.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "password": true,
+     "type": "str",
+     "_input_type": "SecretStrInput"
+    },
+    "chunk_size": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": false,
+     "name": "chunk_size",
+     "value": 1000,
+     "display_name": "Chunk Size",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "Batch size for processing embeddings",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "int",
+     "_input_type": "IntInput"
+    },
+    "code": {
+     "type": "code",
+     "required": true,
+     "placeholder": "",
+     "list": false,
+     "show": true,
+     "multiline": true,
+     "value": "from copy import deepcopy\n\nfrom lfx.components.files_and_knowledge.retrieval import KnowledgeBaseComponent\nfrom lfx.io import Output\nfrom lfx.schema.data import Data\n\n\ndef _girdiler():\n    \"\"\"Langflow'un Knowledge alanları; modele yalnızca arama metni bırakılır.\"\"\"\n    sonuc = []\n    for girdi in deepcopy(KnowledgeBaseComponent.inputs):\n        if getattr(girdi, \"tool_mode\", False) and girdi.name != \"search_query\":\n            girdi.tool_mode = False\n        if girdi.name == \"mode\":\n            girdi.value, girdi.show = \"Retrieve\", False\n        elif girdi.name == \"knowledge_base\":\n            girdi.display_name, girdi.value = \"Bilgi bankası\", \"modaplus_bilgi\"\n            girdi.info = \"Langflow'un Knowledge sayfasında oluşturduğun bilgi bankası. Listede yoksa yenile düğmesine bas.\"\n        elif girdi.name == \"search_query\":\n            girdi.display_name = \"Soru\"\n            girdi.info = \"Aranacak konu, kısa ve açık bir Türkçe ifadeyle (ör. 'iade süresi ve koşulları').\"\n        elif girdi.name == \"top_k\":\n            girdi.display_name, girdi.value, girdi.advanced = \"Getirilecek parça\", 4, True\n        elif girdi.name == \"include_metadata\":\n            girdi.advanced = True\n        sonuc.append(girdi)\n    return sonuc\n\n\nclass BilgiBankasi(KnowledgeBaseComponent):\n    display_name = \"Bilgi Bankası\"\n    description = (\n        \"Mağaza belgelerinde arar: teslimat, kargo ücreti, iade ve iptal koşulları, ödeme, taksit, yıkama, çalışma saatleri. \"\n        \"Genel mağaza kurallarıyla ilgili her soruda cevaptan önce çağrılır.\"\n    )\n    icon = \"book-open\"\n    name = \"BilgiBankasi\"\n    legacy = False\n    replacement = None\n\n    inputs = _girdiler()\n    outputs = [Output(name=\"sonuc\", display_name=\"Sonuç\", method=\"bilgi_bankasi_ara\")]\n\n    def update_outputs(self, frontend_node: dict, field_name: str, field_value) -> dict:  # noqa: ARG002\n        return frontend_node\n\n    def _apply_mode_visibility(self, build_config, field_name=None, field_value=None):  # noqa: ARG002\n        sonuc = super()._apply_mode_visibility(build_config, \"mode\", \"Retrieve\")\n        sonuc[\"mode\"][\"show\"] = False  # bu araç yalnızca okur; belge yükleme Knowledge sayfasından yapılır\n        return sonuc\n\n    async def _additional_model_provider_policy_ids(self, purpose, parameters=None) -> tuple[str, ...]:\n        # Bilgi bankası henüz oluşturulmadıysa embedding sağlayıcısı da yoktur; bot yine de çalışabilsin.\n        # Oluşturulmuşsa Langflow'un sağlayıcı kontrolü aynen uygulanır.\n        degerler = parameters or getattr(self, \"_parameters\", None) or {}\n        ad = degerler.get(\"knowledge_base\", getattr(self, \"knowledge_base\", None))\n        if isinstance(ad, str) and ad.strip() and not await self._get_kb_metadata(ad.strip()):\n            return ()\n        return await super()._additional_model_provider_policy_ids(purpose, parameters)\n\n    async def bilgi_bankasi_ara(self) -> Data:\n        if not str(self.search_query or \"\").strip():\n            return Data(data={\"eksik_bilgi\": \"Aranacak konu\"})\n        if not self.knowledge_base or not await self._get_kb_metadata():\n            self.status = \"Bilgi bankası bulunamadı\"\n            return Data(data={\"ulasilamadi\": \"Bilgi bankası henüz kurulmamış. Tahminle cevap verme.\"})\n        try:\n            tablo = await self.retrieve_data()\n        except Exception as e:  # noqa: BLE001 - teknik hata müşteriye yansımasın, Langflow logunda kalsın\n            self.log(str(e), name=\"Bilgi bankası hatası\")\n            self.status = f\"Hata: {e}\"\n            return Data(data={\"ulasilamadi\": \"Bilgi bankasına şu an ulaşılamıyor. Tahminle cevap verme.\"})\n        parcalar = [str(satir.get(\"content\", \"\")) for satir in tablo.to_dict(orient=\"records\")]\n        self.status = f\"{len(parcalar)} parça\"\n        return Data(data={\"parcalar\": parcalar} if parcalar else {\"bulunamadi\": \"Belgelerde bu konu yok.\"})\n",
+     "fileTypes": [],
+     "file_path": "",
+     "password": false,
+     "name": "code",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "",
+     "load_from_db": false,
+     "title_case": false
+    },
+    "column_config": {
+     "tool_mode": false,
+     "is_list": true,
+     "list_add_label": "Add More",
+     "table_schema": [
+      {
+       "name": "column_name",
+       "display_name": "Column Name",
+       "type": "str",
+       "description": "Name of the column in the source DataFrame",
+       "edit_mode": "inline"
+      },
+      {
+       "name": "vectorize",
+       "display_name": "Vectorize",
+       "type": "boolean",
+       "description": "Create embeddings for this column",
+       "default": false,
+       "edit_mode": "inline"
+      },
+      {
+       "name": "identifier",
+       "display_name": "Identifier",
+       "type": "boolean",
+       "description": "Use this column as unique identifier",
+       "default": false,
+       "edit_mode": "inline"
+      }
+     ],
+     "trigger_text": "Open table",
+     "trigger_icon": "Table",
+     "table_icon": "Table",
+     "trace_as_metadata": true,
+     "override_skip": false,
+     "required": true,
+     "placeholder": "",
+     "show": false,
+     "name": "column_config",
+     "value": [
+      {
+       "column_name": "text",
+       "vectorize": true,
+       "identifier": true
+      }
+     ],
+     "display_name": "Column Configuration",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "DataFrame",
+      "Table"
+     ],
+     "dynamic": true,
+     "info": "Configure column behavior for the knowledge base.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "table",
+     "_input_type": "TableInput"
+    },
+    "include_embeddings": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "include_embeddings",
+     "value": false,
+     "display_name": "Include Embeddings",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "Whether to include embeddings in the output. Only applicable if 'Include Metadata' is enabled.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "bool",
+     "_input_type": "BoolInput"
+    },
+    "include_metadata": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "include_metadata",
+     "value": true,
+     "display_name": "Include Metadata",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "Whether to include all metadata in the output. If false, only content is returned.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "bool",
+     "_input_type": "BoolInput"
+    },
+    "knowledge_base": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "options": [],
+     "options_metadata": [],
+     "combobox": false,
+     "dialog_inputs": {
+      "functionality": "create",
+      "fields": {
+       "data": {
+        "node": {
+         "name": "create_knowledge_base",
+         "description": "Create new knowledge in Langflow.",
+         "display_name": "Create new Knowledge Base",
+         "field_order": [
+          "01_new_kb_name",
+          "02_embedding_model",
+          "03_knowledge_backend"
+         ],
+         "template": {
+          "01_new_kb_name": {
+           "tool_mode": false,
+           "trace_as_metadata": true,
+           "load_from_db": false,
+           "list": false,
+           "list_add_label": "Add More",
+           "override_skip": false,
+           "required": true,
+           "placeholder": "",
+           "show": true,
+           "name": "new_kb_name",
+           "value": "",
+           "display_name": "Knowledge Name",
+           "advanced": false,
+           "api_editable": false,
+           "dynamic": false,
+           "info": "Name of the new knowledge to create.",
+           "title_case": false,
+           "track_in_telemetry": false,
+           "type": "str",
+           "_input_type": "StrInput"
+          },
+          "02_embedding_model": {
+           "tool_mode": false,
+           "trace_as_input": true,
+           "list": false,
+           "list_add_label": "Add More",
+           "model_type": "embedding",
+           "external_options": {
+            "fields": {
+             "data": {
+              "node": {
+               "name": "connect_other_models",
+               "display_name": "Connect other models",
+               "icon": "CornerDownLeft"
+              }
+             }
+            }
+           },
+           "override_skip": false,
+           "required": true,
+           "placeholder": "Setup Provider",
+           "show": true,
+           "name": "embedding_model",
+           "value": "",
+           "display_name": "Choose Embedding Model",
+           "advanced": false,
+           "api_editable": false,
+           "input_types": [
+            "Embeddings"
+           ],
+           "dynamic": false,
+           "info": "Select the embedding model to use for this knowledge base. Langflow uses the configured credentials for that model provider.",
+           "refresh_button": true,
+           "title_case": false,
+           "track_in_telemetry": false,
+           "type": "model",
+           "_input_type": "ModelInput",
+           "options": []
+          },
+          "03_knowledge_backend": {
+           "tool_mode": false,
+           "trace_as_input": true,
+           "override_skip": false,
+           "required": true,
+           "placeholder": "",
+           "show": true,
+           "name": "knowledge_backend",
+           "value": {},
+           "display_name": "DB Provider",
+           "advanced": false,
+           "api_editable": false,
+           "input_types": [],
+           "dynamic": false,
+           "info": "Select where this knowledge base stores vectors. OpenSearch uses the global DB Providers settings.",
+           "title_case": false,
+           "track_in_telemetry": false,
+           "type": "knowledge_backend",
+           "_input_type": "DBProviderInput"
+          }
+         }
+        }
+       }
+      }
+     },
+     "toggle": false,
+     "override_skip": false,
+     "required": true,
+     "placeholder": "",
+     "show": true,
+     "name": "knowledge_base",
+     "value": "modaplus_bilgi",
+     "display_name": "Bilgi bankası",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Langflow'un Knowledge sayfasında oluşturduğun bilgi bankası. Listede yoksa yenile düğmesine bas.",
+     "real_time_refresh": true,
+     "refresh_button": true,
+     "title_case": false,
+     "track_in_telemetry": true,
+     "external_options": {},
+     "type": "str",
+     "_input_type": "DropdownInput"
+    },
+    "metadata_filter": {
+     "tool_mode": false,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "metadata_filter",
+     "value": "",
+     "display_name": "Metadata Filter",
+     "advanced": true,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": true,
+     "info": "Optional JSON object of user-metadata key/value pairs. Only chunks whose source_metadata matches every key are returned (e.g. {\"tag\": \"invoice\"} or {\"tag\": [\"invoice\", \"audit\"]} for OR-of-values). Backends without native filtering apply the match client-side after retrieval.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "metadata_json": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": false,
+     "name": "metadata_json",
+     "value": "",
+     "display_name": "Metadata",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "Optional JSON object of user metadata applied to every chunk produced by this run (e.g. {\"tag\": \"invoice\", \"year\": \"2026\"}). Same shape as the upload modal Metadata section so chunks browser filters + Knowledge retrieval metadata_filter work uniformly across upload, folder, and flow-driven ingestion. Malformed JSON is ignored with a warning rather than failing the run.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "StrInput"
+    },
+    "mode": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "options": [
+      "Ingest",
+      "Retrieve"
+     ],
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": false,
+     "name": "mode",
+     "value": "Retrieve",
+     "display_name": "Mode",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Switch between writing new data into the knowledge base and querying it.",
+     "real_time_refresh": true,
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "tab",
+     "_input_type": "TabInput"
+    },
+    "search_query": {
+     "tool_mode": true,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "search_query",
+     "value": "",
+     "display_name": "Soru",
+     "advanced": false,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": true,
+     "info": "Aranacak konu, kısa ve açık bir Türkçe ifadeyle (ör. 'iade süresi ve koşulları').",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
+    },
+    "top_k": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "top_k",
+     "value": 4,
+     "display_name": "Getirilecek parça",
+     "advanced": true,
+     "api_editable": false,
+     "dynamic": true,
+     "info": "Number of top results to return from the knowledge base.",
+     "title_case": false,
+     "track_in_telemetry": true,
+     "type": "int",
+     "_input_type": "IntInput"
+    },
+    "tools_metadata": {
+     "tool_mode": false,
+     "trace_as_metadata": true,
+     "is_list": true,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "tools_metadata",
+     "value": [
+      {
+       "name": "bilgi_bankasi_ara",
+       "description": "Mağaza belgelerinde arar: teslimat, kargo ücreti, iade ve iptal koşulları, ödeme, taksit, yıkama, çalışma saatleri. Genel mağaza kurallarıyla ilgili her soruda cevaptan önce çağrılır.",
+       "tags": [
+        "bilgi_bankasi_ara"
+       ],
+       "status": true,
+       "approval_actions": [],
+       "display_name": "bilgi_bankasi_ara",
+       "display_description": "Mağaza belgelerinde arar: teslimat, kargo ücreti, iade ve iptal koşulları, ödeme, taksit, yıkama, çalışma saatleri. Genel mağaza kurallarıyla ilgili her soruda cevaptan önce çağrılır.",
+       "readonly": false,
+       "args": {
+        "search_query": {
+         "default": "",
+         "description": "Aranacak konu, kısa ve açık bir Türkçe ifadeyle (ör. 'iade süresi ve koşulları').",
+         "title": "Search Query",
+         "type": "string"
+        }
+       }
+      }
+     ],
+     "display_name": "Actions",
+     "advanced": false,
+     "api_editable": false,
+     "dynamic": false,
+     "info": "Modify tool names and descriptions to help agents understand when to use each tool.",
+     "real_time_refresh": true,
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "tools",
+     "_input_type": "ToolsInput"
+    }
+   },
+   "description": "Mağaza belgelerinde arar: teslimat, kargo ücreti, iade ve iptal koşulları, ödeme, taksit, yıkama, çalışma saatleri. Genel mağaza kurallarıyla ilgili her soruda cevaptan önce çağrılır.",
+   "icon": "book-open",
+   "base_classes": [
+    "JSON"
+   ],
+   "display_name": "Bilgi Bankası",
+   "documentation": "",
+   "minimized": false,
+   "custom_fields": {},
+   "output_types": [],
+   "pinned": false,
+   "conditional_paths": [],
+   "frozen": false,
+   "outputs": [
+    {
+     "types": [
+      "Tool"
+     ],
+     "selected": "Tool",
+     "name": "component_as_tool",
+     "hidden": null,
+     "display_name": "Toolset",
+     "method": "to_toolkit",
+     "value": "__UNDEFINED__",
+     "cache": true,
+     "required_inputs": null,
+     "allows_loop": false,
+     "loop_types": null,
+     "group_outputs": false,
+     "options": null,
+     "tool_mode": true
+    }
+   ],
+   "field_order": [
+    "knowledge_base",
+    "mode",
+    "input_df",
+    "column_config",
+    "chunk_size",
+    "api_key",
+    "allow_duplicates",
+    "metadata_json",
+    "search_query",
+    "top_k",
+    "include_metadata",
+    "include_embeddings",
+    "metadata_filter"
+   ],
+   "beta": false,
+   "legacy": false,
+   "edited": false,
+   "metadata": {
+    "component_class_name": "BilgiBankasi",
+    "module": "custom_components.bilgi_bankas",
+    "code_hash": "92b3cecac467",
+    "dependencies": {
+     "total_dependencies": 1,
+     "dependencies": [
+      {
+       "name": "lfx",
+       "version": "1.13.3"
+      }
+     ]
+    }
+   },
+   "tool_mode": true
+  }
+ }
+}

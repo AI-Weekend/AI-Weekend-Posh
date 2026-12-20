@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akış izleme | modaplus</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2322272b'/><text x='16' y='23' font-size='20' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'>m</text></svg>">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">modaplus</a>
+    <h1>Akış izleme</h1>
+    <p id="summary"></p>
+    <nav><a href="/admin.html">Admin</a><a href="/">Mağaza</a></nav>
+  </header>
+
+  <div class="layout">
+    <aside class="runs" aria-label="Çalışmalar">
+      <div class="runs-tools">
+        <input id="q" type="search" placeholder="Mesajlarda ara" aria-label="Mesajlarda ara">
+        <div class="filters" id="filters" role="group" aria-label="Duruma göre filtrele">
+          <button data-f="all" aria-pressed="true">Tümü</button>
+          <button data-f="stopped" aria-pressed="false">Durdurulan</button>
+          <button data-f="error" aria-pressed="false">Hatalı</button>
+        </div>
+        <label class="auto"><input type="checkbox" id="auto"> Yeni mesaj gelince otomatik oynat</label>
+      </div>
+      <div id="runs" class="run-list"></div>
+      <button id="more" hidden>Daha eski çalışmalar</button>
+    </aside>
+
+    <main>
+      <section class="stage" aria-label="Flow">
+        <div id="canvas"></div>
+        <p id="notice" role="status"></p>
+      </section>
+      <div class="player" id="player" hidden>
+        <button id="first" aria-label="Başa dön"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+        <button id="prev" aria-label="Önceki adım"><svg viewBox="0 0 24 24"><path d="m15 5-8 7 8 7"/></svg></button>
+        <button id="play" class="primary"></button>
+        <button id="next" aria-label="Sonraki adım"><svg viewBox="0 0 24 24"><path d="m9 5 8 7-8 7"/></svg></button>
+        <div id="bar" class="bar"></div>
+        <label>Hız <select id="speed"><option value="2">Yavaş</option><option value="1" selected>Normal</option><option value="0.5">Hızlı</option><option value="real">Gerçek süre</option></select></label>
+      </div>
+      <section class="detail">
+        <ol id="steps" class="steps"></ol>
+        <article id="step" class="step" aria-live="polite"></article>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/src/akis.js"></script>
+</body>
+</html>

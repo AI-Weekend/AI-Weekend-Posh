@@ -1,0 +1,8908 @@
+[
+ {
+  "code": "MP43653",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Volan Kollu Mini Elbise",
+  "color": "Şeftali",
+  "price": 899.99,
+  "oldPrice": 1199.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/43653.jpg",
+  "url": "/#/urun/MP43653"
+ },
+ {
+  "code": "MP57061",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Dantel Detaylı Kısa Kollu Elbise",
+  "color": "Siyah",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57061.jpg",
+  "url": "/#/urun/MP57061"
+ },
+ {
+  "code": "MP54976",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Çiçek Desenli Beli Bantlı Elbise",
+  "color": "Fuşya",
+  "price": 949.99,
+  "oldPrice": 1299.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54976.jpg",
+  "url": "/#/urun/MP54976"
+ },
+ {
+  "code": "MP8483",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Askılı Şifon Elbise",
+  "color": "Mint",
+  "price": 1099.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/8483.jpg",
+  "url": "/#/urun/MP8483"
+ },
+ {
+  "code": "MP40431",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Fiyonk Yakalı Fırfırlı Elbise",
+  "color": "Lacivert",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/40431.jpg",
+  "url": "/#/urun/MP40431"
+ },
+ {
+  "code": "MP18897",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Kuşaklı Gömlek Elbise",
+  "color": "Haki",
+  "price": 1049.99,
+  "oldPrice": 1399.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/18897.jpg",
+  "url": "/#/urun/MP18897"
+ },
+ {
+  "code": "MP48473",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Straplez Desenli Elbise",
+  "color": "Mavi",
+  "price": 799.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48473.jpg",
+  "url": "/#/urun/MP48473"
+ },
+ {
+  "code": "MP58493",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Ekose Etekli Elbise",
+  "color": "Gri",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/58493.jpg",
+  "url": "/#/urun/MP58493"
+ },
+ {
+  "code": "MP37911",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Bağcıklı Yaka Bohem Elbise",
+  "color": "Krem",
+  "price": 949.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/37911.jpg",
+  "url": "/#/urun/MP37911"
+ },
+ {
+  "code": "MP6868",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Volan Kollu Şifon Elbise",
+  "color": "Siyah",
+  "price": 1149.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/6868.jpg",
+  "url": "/#/urun/MP6868"
+ },
+ {
+  "code": "MP51465",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "İşleme Detaylı Straplez Elbise",
+  "color": "Yeşil",
+  "price": 1199.99,
+  "oldPrice": 1699.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/51465.jpg",
+  "url": "/#/urun/MP51465"
+ },
+ {
+  "code": "MP57064",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Kısa Blazer Ceket",
+  "color": "Siyah",
+  "price": 1499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57064.jpg",
+  "url": "/#/urun/MP57064"
+ },
+ {
+  "code": "MP6886",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Tek Düğmeli Blazer Ceket",
+  "color": "Antrasit",
+  "price": 1599.99,
+  "oldPrice": 2199.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/6886.jpg",
+  "url": "/#/urun/MP6886"
+ },
+ {
+  "code": "MP19333",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Dik Yaka Şişme Yelek",
+  "color": "Lacivert",
+  "price": 1199.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19333.jpg",
+  "url": "/#/urun/MP19333"
+ },
+ {
+  "code": "MP30906",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Çift Taraflı Kapitone Ceket",
+  "color": "Kiremit",
+  "price": 1399.99,
+  "oldPrice": 1799.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/30906.jpg",
+  "url": "/#/urun/MP30906"
+ },
+ {
+  "code": "MP43538",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Volan Kollu Yandan Bağlamalı Bluz",
+  "color": "Petrol",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43538.jpg",
+  "url": "/#/urun/MP43538"
+ },
+ {
+  "code": "MP39729",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Fırfır Yakalı Saten Bluz",
+  "color": "Haki",
+  "price": 499.99,
+  "oldPrice": 699.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/39729.jpg",
+  "url": "/#/urun/MP39729"
+ },
+ {
+  "code": "MP41401",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Kolsuz Büzgülü Bluz",
+  "color": "Beyaz",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/41401.jpg",
+  "url": "/#/urun/MP41401"
+ },
+ {
+  "code": "MP42240",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Saten Kolsuz Bluz",
+  "color": "Mor",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/42240.jpg",
+  "url": "/#/urun/MP42240"
+ },
+ {
+  "code": "MP48515",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Fırfır Kollu Bluz",
+  "color": "Mercan",
+  "price": 449.99,
+  "oldPrice": 599.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48515.jpg",
+  "url": "/#/urun/MP48515"
+ },
+ {
+  "code": "MP51438",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Çiçekli Fırfırlı Bluz",
+  "color": "Beyaz",
+  "price": 529.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/51438.jpg",
+  "url": "/#/urun/MP51438"
+ },
+ {
+  "code": "MP13443",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "V Yaka Dökümlü Bluz",
+  "color": "Beyaz",
+  "price": 429.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/13443.jpg",
+  "url": "/#/urun/MP13443"
+ },
+ {
+  "code": "MP19577",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "İnce Askılı Basic Atlet",
+  "color": "Haki",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19577.jpg",
+  "url": "/#/urun/MP19577"
+ },
+ {
+  "code": "MP7307",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Fırfır Detaylı Kolsuz Bluz",
+  "color": "Beyaz",
+  "price": 379.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7307.jpg",
+  "url": "/#/urun/MP7307"
+ },
+ {
+  "code": "MP39726",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Slim Fit Poplin Gömlek",
+  "color": "Beyaz",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/39726.jpg",
+  "url": "/#/urun/MP39726"
+ },
+ {
+  "code": "MP18885",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Uzun Kollu Basic Gömlek",
+  "color": "Siyah",
+  "price": 599.99,
+  "oldPrice": 799.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/18885.jpg",
+  "url": "/#/urun/MP18885"
+ },
+ {
+  "code": "MP33968",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Saten Tunik Gömlek",
+  "color": "Vizon",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/33968.jpg",
+  "url": "/#/urun/MP33968"
+ },
+ {
+  "code": "MP18744",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Ekose Tunik Gömlek",
+  "color": "Mavi",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/18744.jpg",
+  "url": "/#/urun/MP18744"
+ },
+ {
+  "code": "MP18750",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Pötikareli Gömlek",
+  "color": "Gri",
+  "price": 549.99,
+  "oldPrice": 749.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/18750.jpg",
+  "url": "/#/urun/MP18750"
+ },
+ {
+  "code": "MP27876",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Desenli Tunik Gömlek",
+  "color": "Beyaz",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/27876.jpg",
+  "url": "/#/urun/MP27876"
+ },
+ {
+  "code": "MP29277",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Kısa Kollu Ekose Gömlek",
+  "color": "Mavi",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/29277.jpg",
+  "url": "/#/urun/MP29277"
+ },
+ {
+  "code": "MP42366",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Çiçek Desenli Kısa Kollu Gömlek",
+  "color": "Pembe",
+  "price": 479.99,
+  "oldPrice": 649.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/42366.jpg",
+  "url": "/#/urun/MP42366"
+ },
+ {
+  "code": "MP20232",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "V Yaka Çizgili Triko Kazak",
+  "color": "Mavi",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/20232.jpg",
+  "url": "/#/urun/MP20232"
+ },
+ {
+  "code": "MP14092",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "Bisiklet Yaka Çizgili Kazak",
+  "color": "Yeşil",
+  "price": 599.99,
+  "oldPrice": 849.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14092.jpg",
+  "url": "/#/urun/MP14092"
+ },
+ {
+  "code": "MP20223",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "Yelek Görünümlü Triko Kazak",
+  "color": "Kırmızı",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/20223.jpg",
+  "url": "/#/urun/MP20223"
+ },
+ {
+  "code": "MP26993",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Skinny Fit Jean",
+  "color": "Lacivert",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/26993.jpg",
+  "url": "/#/urun/MP26993"
+ },
+ {
+  "code": "MP51499",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Yüksek Bel Slim Jean",
+  "color": "Lacivert",
+  "price": 849.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/51499.jpg",
+  "url": "/#/urun/MP51499"
+ },
+ {
+  "code": "MP27017",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Düz Paça Açık Yıkama Jean",
+  "color": "Mavi",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27017.jpg",
+  "url": "/#/urun/MP27017"
+ },
+ {
+  "code": "MP9142",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Slim Fit Jean",
+  "color": "Siyah",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/9142.jpg",
+  "url": "/#/urun/MP9142"
+ },
+ {
+  "code": "MP7709",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Beli Lastikli Jegging",
+  "color": "Antrasit",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7709.jpg",
+  "url": "/#/urun/MP7709"
+ },
+ {
+  "code": "MP49654",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Desenli Kloş Etek",
+  "color": "Gri",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/49654.jpg",
+  "url": "/#/urun/MP49654"
+ },
+ {
+  "code": "MP34495",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Diz Altı Kalem Etek",
+  "color": "Gri",
+  "price": 599.99,
+  "oldPrice": 799.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34495.jpg",
+  "url": "/#/urun/MP34495"
+ },
+ {
+  "code": "MP26863",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Mini Kot Etek",
+  "color": "Lacivert",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/26863.jpg",
+  "url": "/#/urun/MP26863"
+ },
+ {
+  "code": "MP19957",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Bisiklet Yaka Basic Kazak",
+  "color": "Gri",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19957.jpg",
+  "url": "/#/urun/MP19957"
+ },
+ {
+  "code": "MP21119",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "V Yaka Triko Kazak",
+  "color": "Siyah",
+  "price": 749.99,
+  "oldPrice": 999.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21119.jpg",
+  "url": "/#/urun/MP21119"
+ },
+ {
+  "code": "MP19540",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Yarım Düğmeli Örgü Kazak",
+  "color": "Petrol",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19540.jpg",
+  "url": "/#/urun/MP19540"
+ },
+ {
+  "code": "MP22329",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Baklava Desenli Kazak",
+  "color": "Gri",
+  "price": 849.99,
+  "oldPrice": 1199.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "XXL"
+  ],
+  "image": "/urunler/22329.jpg",
+  "url": "/#/urun/MP22329"
+ },
+ {
+  "code": "MP15209",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "V Yaka Triko Süveter",
+  "color": "Lacivert",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/15209.jpg",
+  "url": "/#/urun/MP15209"
+ },
+ {
+  "code": "MP22316",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Dik Yaka Mevsimlik Mont",
+  "color": "Gri",
+  "price": 1799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/22316.jpg",
+  "url": "/#/urun/MP22316"
+ },
+ {
+  "code": "MP19855",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Fermuarlı Şişme Mont",
+  "color": "Lacivert",
+  "price": 2199.99,
+  "oldPrice": 2999.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19855.jpg",
+  "url": "/#/urun/MP19855"
+ },
+ {
+  "code": "MP1579",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Dik Yaka Polar Ceket",
+  "color": "Antrasit",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/1579.jpg",
+  "url": "/#/urun/MP1579"
+ },
+ {
+  "code": "MP11143",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Slim Fit Kareli Gömlek",
+  "color": "Gri",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11143.jpg",
+  "url": "/#/urun/MP11143"
+ },
+ {
+  "code": "MP13846",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Regular Fit Çizgili Gömlek",
+  "color": "Mavi",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13846.jpg",
+  "url": "/#/urun/MP13846"
+ },
+ {
+  "code": "MP43960",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Slim Fit Klasik Gömlek",
+  "color": "Gri",
+  "price": 699.99,
+  "oldPrice": 949.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43960.jpg",
+  "url": "/#/urun/MP43960"
+ },
+ {
+  "code": "MP15983",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Saten Görünümlü Klasik Gömlek",
+  "color": "Bordo",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/15983.jpg",
+  "url": "/#/urun/MP15983"
+ },
+ {
+  "code": "MP8741",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Kareli Casual Gömlek",
+  "color": "Lacivert",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/8741.jpg",
+  "url": "/#/urun/MP8741"
+ },
+ {
+  "code": "MP22359",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Hakim Yaka Gömlek",
+  "color": "Mor",
+  "price": 599.99,
+  "oldPrice": 799.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "XXL"
+  ],
+  "image": "/urunler/22359.jpg",
+  "url": "/#/urun/MP22359"
+ },
+ {
+  "code": "MP14666",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Slim Fit Ekose Gömlek",
+  "color": "Kırmızı",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14666.jpg",
+  "url": "/#/urun/MP14666"
+ },
+ {
+  "code": "MP16303",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Çift Cepli Ekose Gömlek",
+  "color": "Lacivert",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16303.jpg",
+  "url": "/#/urun/MP16303"
+ },
+ {
+  "code": "MP7168",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Regular Fit Pötikareli Gömlek",
+  "color": "Mavi",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7168.jpg",
+  "url": "/#/urun/MP7168"
+ },
+ {
+  "code": "MP10490",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Kısa Kollu Ekose Gömlek",
+  "color": "Siyah",
+  "price": 499.99,
+  "oldPrice": 699.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/10490.jpg",
+  "url": "/#/urun/MP10490"
+ },
+ {
+  "code": "MP11371",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Kısa Kollu Basic Gömlek",
+  "color": "Siyah",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11371.jpg",
+  "url": "/#/urun/MP11371"
+ },
+ {
+  "code": "MP44341",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Polo Yaka Pike Tişört",
+  "color": "Yeşil",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/44341.jpg",
+  "url": "/#/urun/MP44341"
+ },
+ {
+  "code": "MP13426",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Çizgili Polo Yaka Tişört",
+  "color": "Kırmızı",
+  "price": 449.99,
+  "oldPrice": 649.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13426.jpg",
+  "url": "/#/urun/MP13426"
+ },
+ {
+  "code": "MP20258",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "İnce Çizgili Polo Tişört",
+  "color": "Antrasit",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/20258.jpg",
+  "url": "/#/urun/MP20258"
+ },
+ {
+  "code": "MP4386",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Baskılı Bisiklet Yaka Tişört",
+  "color": "Gri",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/4386.jpg",
+  "url": "/#/urun/MP4386"
+ },
+ {
+  "code": "MP29789",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "3'lü Bisiklet Yaka Tişört",
+  "color": "Çok Renkli",
+  "price": 699.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/29789.jpg",
+  "url": "/#/urun/MP29789"
+ },
+ {
+  "code": "MP19662",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Kapüşonlu Baskılı Sweatshirt",
+  "color": "Mavi",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/19662.jpg",
+  "url": "/#/urun/MP19662"
+ },
+ {
+  "code": "MP23539",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Kapüşonlu Fermuarlı Çizgili Sweatshirt",
+  "color": "Beyaz",
+  "price": 849.99,
+  "oldPrice": 1149.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/23539.jpg",
+  "url": "/#/urun/MP23539"
+ },
+ {
+  "code": "MP20205",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Kapüşonlu Fermuarlı Sweatshirt",
+  "color": "Gri",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/20205.jpg",
+  "url": "/#/urun/MP20205"
+ },
+ {
+  "code": "MP31340",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Slim Fit Açık Yıkama Jean",
+  "color": "Mavi",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31340.jpg",
+  "url": "/#/urun/MP31340"
+ },
+ {
+  "code": "MP9168",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Slim Fit Koyu Yıkama Jean",
+  "color": "Lacivert",
+  "price": 949.99,
+  "oldPrice": 1249.99,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "30"
+  ],
+  "image": "/urunler/9168.jpg",
+  "url": "/#/urun/MP9168"
+ },
+ {
+  "code": "MP16508",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Regular Fit Jean",
+  "color": "Antrasit",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16508.jpg",
+  "url": "/#/urun/MP16508"
+ },
+ {
+  "code": "MP24692",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Straight Fit Jean",
+  "color": "Siyah",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/24692.jpg",
+  "url": "/#/urun/MP24692"
+ },
+ {
+  "code": "MP48388",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Loose Fit Jean",
+  "color": "Mavi",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48388.jpg",
+  "url": "/#/urun/MP48388"
+ },
+ {
+  "code": "MP16369",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Slim Fit Kumaş Pantolon",
+  "color": "Gri",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16369.jpg",
+  "url": "/#/urun/MP16369"
+ },
+ {
+  "code": "MP15748",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Chino Pantolon",
+  "color": "Antrasit",
+  "price": 799.99,
+  "oldPrice": 1049.99,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/15748.jpg",
+  "url": "/#/urun/MP15748"
+ },
+ {
+  "code": "MP17577",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Regular Fit Kumaş Pantolon",
+  "color": "Gri",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "33"
+  ],
+  "image": "/urunler/17577.jpg",
+  "url": "/#/urun/MP17577"
+ },
+ {
+  "code": "MP16021",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Kadife Pantolon",
+  "color": "Siyah",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16021.jpg",
+  "url": "/#/urun/MP16021"
+ },
+ {
+  "code": "MP27225",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Çocuk Çiçekli Fiyonklu Elbise",
+  "color": "Pembe",
+  "price": 599.99,
+  "oldPrice": 799.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "4-5 Yaş"
+  ],
+  "image": "/urunler/27225.jpg",
+  "url": "/#/urun/MP27225"
+ },
+ {
+  "code": "MP34113",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Çocuk Askılı Elbise",
+  "color": "Pembe",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "10-11 Yaş"
+  ],
+  "image": "/urunler/34113.jpg",
+  "url": "/#/urun/MP34113"
+ },
+ {
+  "code": "MP50724",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Çocuk Kot Elbise",
+  "color": "Antrasit",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "12-13 Yaş"
+  ],
+  "image": "/urunler/50724.jpg",
+  "url": "/#/urun/MP50724"
+ },
+ {
+  "code": "MP4987",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Çocuk Gül Desenli Elbise",
+  "color": "Beyaz",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/4987.jpg",
+  "url": "/#/urun/MP4987"
+ },
+ {
+  "code": "MP4934",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Bebek Çiçek Desenli Elbise",
+  "color": "Mercan",
+  "price": 399.99,
+  "oldPrice": 549.99,
+  "sizes": [
+   "6-9 Ay",
+   "9-12 Ay",
+   "12-18 Ay",
+   "18-24 Ay"
+  ],
+  "soldOut": [],
+  "image": "/urunler/4934.jpg",
+  "url": "/#/urun/MP4934"
+ },
+ {
+  "code": "MP31172",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Basic Tişört",
+  "color": "Pembe",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31172.jpg",
+  "url": "/#/urun/MP31172"
+ },
+ {
+  "code": "MP31118",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Bisiklet Yaka Tişört",
+  "color": "Kırmızı",
+  "price": 179.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31118.jpg",
+  "url": "/#/urun/MP31118"
+ },
+ {
+  "code": "MP38290",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Gökkuşağı Baskılı Tişört",
+  "color": "Turkuaz",
+  "price": 229.99,
+  "oldPrice": 299.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38290.jpg",
+  "url": "/#/urun/MP38290"
+ },
+ {
+  "code": "MP41971",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Çizgili Kolsuz Tişört",
+  "color": "Turkuaz",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/41971.jpg",
+  "url": "/#/urun/MP41971"
+ },
+ {
+  "code": "MP39836",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Baskılı Kolsuz Tişört",
+  "color": "Şeftali",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/39836.jpg",
+  "url": "/#/urun/MP39836"
+ },
+ {
+  "code": "MP18171",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Boğazlı Tunik",
+  "color": "Yeşil",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "6-7 Yaş"
+  ],
+  "image": "/urunler/18171.jpg",
+  "url": "/#/urun/MP18171"
+ },
+ {
+  "code": "MP12839",
+  "category": "cocuk",
+  "type": "Etek",
+  "name": "Kız Çocuk Beli Lastikli Etek",
+  "color": "Gri",
+  "price": 279.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/12839.jpg",
+  "url": "/#/urun/MP12839"
+ },
+ {
+  "code": "MP13305",
+  "category": "cocuk",
+  "type": "Etek",
+  "name": "Kız Çocuk Pileli Etek",
+  "color": "Bordo",
+  "price": 329.99,
+  "oldPrice": 429.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "4-5 Yaş"
+  ],
+  "image": "/urunler/13305.jpg",
+  "url": "/#/urun/MP13305"
+ },
+ {
+  "code": "MP41991",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Kareli Gömlek",
+  "color": "Lacivert",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "6-7 Yaş"
+  ],
+  "image": "/urunler/41991.jpg",
+  "url": "/#/urun/MP41991"
+ },
+ {
+  "code": "MP41304",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Ekose Gömlek",
+  "color": "Beyaz",
+  "price": 349.99,
+  "oldPrice": 449.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "12-13 Yaş"
+  ],
+  "image": "/urunler/41304.jpg",
+  "url": "/#/urun/MP41304"
+ },
+ {
+  "code": "MP41960",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Çizgili Gömlek",
+  "color": "Kırmızı",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/41960.jpg",
+  "url": "/#/urun/MP41960"
+ },
+ {
+  "code": "MP40934",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Armalı Gömlek",
+  "color": "Beyaz",
+  "price": 379.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/40934.jpg",
+  "url": "/#/urun/MP40934"
+ },
+ {
+  "code": "MP27212",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Kısa Kollu Gömlek",
+  "color": "Mavi",
+  "price": 329.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27212.jpg",
+  "url": "/#/urun/MP27212"
+ },
+ {
+  "code": "MP40984",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Çizgili Tişört",
+  "color": "Mavi",
+  "price": 229.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/40984.jpg",
+  "url": "/#/urun/MP40984"
+ },
+ {
+  "code": "MP39855",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Motosiklet Baskılı Tişört",
+  "color": "Haki",
+  "price": 249.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "4-5 Yaş"
+  ],
+  "image": "/urunler/39855.jpg",
+  "url": "/#/urun/MP39855"
+ },
+ {
+  "code": "MP34261",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Baskılı Tişört",
+  "color": "Kırmızı",
+  "price": 229.99,
+  "oldPrice": 329.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34261.jpg",
+  "url": "/#/urun/MP34261"
+ },
+ {
+  "code": "MP34189",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Yazı Baskılı Tişört",
+  "color": "Beyaz",
+  "price": 229.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34189.jpg",
+  "url": "/#/urun/MP34189"
+ },
+ {
+  "code": "MP41985",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Plaj Baskılı Tişört",
+  "color": "Sarı",
+  "price": 229.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "4-5 Yaş"
+  ],
+  "image": "/urunler/41985.jpg",
+  "url": "/#/urun/MP41985"
+ },
+ {
+  "code": "MP42595",
+  "category": "cocuk",
+  "type": "Jean",
+  "name": "Erkek Çocuk Slim Fit Jean",
+  "color": "Gri",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/42595.jpg",
+  "url": "/#/urun/MP42595"
+ },
+ {
+  "code": "MP33309",
+  "category": "cocuk",
+  "type": "Jean",
+  "name": "Erkek Çocuk Regular Jean",
+  "color": "Siyah",
+  "price": 449.99,
+  "oldPrice": 599.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "12-13 Yaş"
+  ],
+  "image": "/urunler/33309.jpg",
+  "url": "/#/urun/MP33309"
+ },
+ {
+  "code": "MP20604",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Tokalı Omuz Çantası",
+  "color": "Kahverengi",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/20604.jpg",
+  "url": "/#/urun/MP20604"
+ },
+ {
+  "code": "MP25144",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Dokulu El Çantası",
+  "color": "Taba",
+  "price": 999.99,
+  "oldPrice": 1399.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/25144.jpg",
+  "url": "/#/urun/MP25144"
+ },
+ {
+  "code": "MP16767",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Çizgi Detaylı Omuz Çantası",
+  "color": "Kahverengi",
+  "price": 949.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16767.jpg",
+  "url": "/#/urun/MP16767"
+ },
+ {
+  "code": "MP36536",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Çapraz Askılı Çanta",
+  "color": "Mint",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/36536.jpg",
+  "url": "/#/urun/MP36536"
+ },
+ {
+  "code": "MP54384",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Fermuarlı Omuz Çantası",
+  "color": "Haki",
+  "price": 799.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54384.jpg",
+  "url": "/#/urun/MP54384"
+ },
+ {
+  "code": "MP43333",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Cepli Rugan Çanta",
+  "color": "Kahverengi",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43333.jpg",
+  "url": "/#/urun/MP43333"
+ },
+ {
+  "code": "MP14454",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Fiyonklu Topuklu Ayakkabı",
+  "color": "Vizon",
+  "price": 899.99,
+  "oldPrice": 1199.99,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [
+   "40"
+  ],
+  "image": "/urunler/14454.jpg",
+  "url": "/#/urun/MP14454"
+ },
+ {
+  "code": "MP14409",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Bantlı Topuklu Terlik",
+  "color": "Beyaz",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [
+   "40"
+  ],
+  "image": "/urunler/14409.jpg",
+  "url": "/#/urun/MP14409"
+ },
+ {
+  "code": "MP49609",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Taş Detaylı Sandalet",
+  "color": "Altın",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/49609.jpg",
+  "url": "/#/urun/MP49609"
+ },
+ {
+  "code": "MP22304",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Çapraz Bantlı Terlik",
+  "color": "Lacivert",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/22304.jpg",
+  "url": "/#/urun/MP22304"
+ },
+ {
+  "code": "MP54142",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "İnce Bantlı Sandalet",
+  "color": "Bej",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54142.jpg",
+  "url": "/#/urun/MP54142"
+ },
+ {
+  "code": "MP20856",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Süet Sneaker",
+  "color": "Siyah",
+  "price": 1099.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [
+   "41"
+  ],
+  "image": "/urunler/20856.jpg",
+  "url": "/#/urun/MP20856"
+ },
+ {
+  "code": "MP44740",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Spor Ayakkabı",
+  "color": "Beyaz",
+  "price": 999.99,
+  "oldPrice": 1399.99,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/44740.jpg",
+  "url": "/#/urun/MP44740"
+ },
+ {
+  "code": "MP50741",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Cırtlı Deri Ayakkabı",
+  "color": "Siyah",
+  "price": 1299.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/50741.jpg",
+  "url": "/#/urun/MP50741"
+ },
+ {
+  "code": "MP43648",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Boyundan Bağlamalı A Kesim Elbise",
+  "color": "Krem",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/43648.jpg",
+  "url": "/#/urun/MP43648"
+ },
+ {
+  "code": "MP8484",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Askılı Çiçekli Anvelop Elbise",
+  "color": "Lila",
+  "price": 1099.99,
+  "oldPrice": 1399.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/8484.jpg",
+  "url": "/#/urun/MP8484"
+ },
+ {
+  "code": "MP48475",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Kare Yaka Desenli Kalem Elbise",
+  "color": "Siyah",
+  "price": 1149.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48475.jpg",
+  "url": "/#/urun/MP48475"
+ },
+ {
+  "code": "MP39716",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Uzun Kollu Kemerli Anvelop Elbise",
+  "color": "Mavi",
+  "price": 1199.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/39716.jpg",
+  "url": "/#/urun/MP39716"
+ },
+ {
+  "code": "MP54971",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Gül Desenli Kolsuz Elbise",
+  "color": "Antrasit",
+  "price": 949.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54971.jpg",
+  "url": "/#/urun/MP54971"
+ },
+ {
+  "code": "MP59896",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Yaprak Desenli Uzun Elbise",
+  "color": "Çok Renkli",
+  "price": 1299.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/59896.jpg",
+  "url": "/#/urun/MP59896"
+ },
+ {
+  "code": "MP7306",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Mavi Çiçekli Katlı Yazlık Elbise",
+  "color": "Beyaz",
+  "price": 899.99,
+  "oldPrice": 1249.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7306.jpg",
+  "url": "/#/urun/MP7306"
+ },
+ {
+  "code": "MP34581",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Degaje Yaka İki Renkli Elbise",
+  "color": "Bordo",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34581.jpg",
+  "url": "/#/urun/MP34581"
+ },
+ {
+  "code": "MP57060",
+  "category": "kadin",
+  "type": "Elbise",
+  "name": "Jakarlı Cepli Mini Elbise",
+  "color": "Petrol",
+  "price": 999.99,
+  "oldPrice": 1249.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/57060.jpg",
+  "url": "/#/urun/MP57060"
+ },
+ {
+  "code": "MP57067",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Truvakar Kollu Pamuklu Ceket",
+  "color": "Yeşil",
+  "price": 1199.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57067.jpg",
+  "url": "/#/urun/MP57067"
+ },
+ {
+  "code": "MP57066",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Yakasız Crop Ceket",
+  "color": "Pembe",
+  "price": 1099.99,
+  "oldPrice": 1449.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/57066.jpg",
+  "url": "/#/urun/MP57066"
+ },
+ {
+  "code": "MP6887",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Kısa Kot Yelek",
+  "color": "Mavi",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/6887.jpg",
+  "url": "/#/urun/MP6887"
+ },
+ {
+  "code": "MP19342",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Fitilli Kadife Blazer Ceket",
+  "color": "Siyah",
+  "price": 1499.99,
+  "oldPrice": 1799.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19342.jpg",
+  "url": "/#/urun/MP19342"
+ },
+ {
+  "code": "MP6889",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Kuşaklı Kruvaze Trençkot",
+  "color": "Bej",
+  "price": 2199.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/6889.jpg",
+  "url": "/#/urun/MP6889"
+ },
+ {
+  "code": "MP57069",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Düğmeli Klasik Yelek",
+  "color": "Siyah",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57069.jpg",
+  "url": "/#/urun/MP57069"
+ },
+ {
+  "code": "MP18961",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Beli Bağlamalı Kapüşonlu Ceket",
+  "color": "Gri",
+  "price": 1099.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18961.jpg",
+  "url": "/#/urun/MP18961"
+ },
+ {
+  "code": "MP6880",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Kruvaze Yünlü Kaban",
+  "color": "Siyah",
+  "price": 2499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/6880.jpg",
+  "url": "/#/urun/MP6880"
+ },
+ {
+  "code": "MP20377",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Kapüşonlu Kadife Ceket",
+  "color": "Fuşya",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/20377.jpg",
+  "url": "/#/urun/MP20377"
+ },
+ {
+  "code": "MP20376",
+  "category": "kadin",
+  "type": "Ceket & Yelek",
+  "name": "Kapüşonlu Fermuarlı Kadife Ceket",
+  "color": "Mavi",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/20376.jpg",
+  "url": "/#/urun/MP20376"
+ },
+ {
+  "code": "MP18726",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "Geniş Yakalı Triko Hırka",
+  "color": "Kahverengi",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18726.jpg",
+  "url": "/#/urun/MP18726"
+ },
+ {
+  "code": "MP21465",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "V Yaka Uzun Triko Kazak",
+  "color": "Kırmızı",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21465.jpg",
+  "url": "/#/urun/MP21465"
+ },
+ {
+  "code": "MP18729",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "Taş İşlemeli Yarasa Kol Kazak",
+  "color": "Mor",
+  "price": 799.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18729.jpg",
+  "url": "/#/urun/MP18729"
+ },
+ {
+  "code": "MP11096",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "Kuşaklı Çizgili Hırka",
+  "color": "Mor",
+  "price": 999.99,
+  "oldPrice": 1249.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11096.jpg",
+  "url": "/#/urun/MP11096"
+ },
+ {
+  "code": "MP11447",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "Truvakar Kollu V Yaka Kazak",
+  "color": "Beyaz",
+  "price": 649.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/11447.jpg",
+  "url": "/#/urun/MP11447"
+ },
+ {
+  "code": "MP18959",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "V Yaka İnce Triko Kazak",
+  "color": "Mavi",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18959.jpg",
+  "url": "/#/urun/MP18959"
+ },
+ {
+  "code": "MP18727",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "Geniş Yakalı Düğmeli Hırka",
+  "color": "Lacivert",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/18727.jpg",
+  "url": "/#/urun/MP18727"
+ },
+ {
+  "code": "MP21602",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "V Yaka Kalın Çizgili Kazak",
+  "color": "Gri",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/21602.jpg",
+  "url": "/#/urun/MP21602"
+ },
+ {
+  "code": "MP20347",
+  "category": "kadin",
+  "type": "Kazak",
+  "name": "Şal Yaka Saç Örgülü Kazak",
+  "color": "Siyah",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/20347.jpg",
+  "url": "/#/urun/MP20347"
+ },
+ {
+  "code": "MP15370",
+  "category": "kadin",
+  "type": "Sweatshirt",
+  "name": "Dik Yaka Fermuarlı Sweatshirt",
+  "color": "Fuşya",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/15370.jpg",
+  "url": "/#/urun/MP15370"
+ },
+ {
+  "code": "MP19640",
+  "category": "kadin",
+  "type": "Sweatshirt",
+  "name": "Fermuarlı Basic Sweatshirt",
+  "color": "Mor",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19640.jpg",
+  "url": "/#/urun/MP19640"
+ },
+ {
+  "code": "MP11385",
+  "category": "kadin",
+  "type": "Sweatshirt",
+  "name": "Dik Yaka Polar Sweatshirt",
+  "color": "Siyah",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11385.jpg",
+  "url": "/#/urun/MP11385"
+ },
+ {
+  "code": "MP19638",
+  "category": "kadin",
+  "type": "Sweatshirt",
+  "name": "Kapüşonlu Fermuarlı Basic Sweatshirt",
+  "color": "Mavi",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/19638.jpg",
+  "url": "/#/urun/MP19638"
+ },
+ {
+  "code": "MP11370",
+  "category": "kadin",
+  "type": "Sweatshirt",
+  "name": "Kapüşonlu Pamuklu Sweatshirt",
+  "color": "Yeşil",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11370.jpg",
+  "url": "/#/urun/MP11370"
+ },
+ {
+  "code": "MP48493",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Beli Lastikli Büzgülü Etek",
+  "color": "Siyah",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48493.jpg",
+  "url": "/#/urun/MP48493"
+ },
+ {
+  "code": "MP57092",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Kuş Desenli Mini Etek",
+  "color": "Beyaz",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57092.jpg",
+  "url": "/#/urun/MP57092"
+ },
+ {
+  "code": "MP8497",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Dantel Uçlu Mini Etek",
+  "color": "Krem",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/8497.jpg",
+  "url": "/#/urun/MP8497"
+ },
+ {
+  "code": "MP57089",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Basic Mini Etek",
+  "color": "Lacivert",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/57089.jpg",
+  "url": "/#/urun/MP57089"
+ },
+ {
+  "code": "MP49655",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Patchwork Desenli Midi Etek",
+  "color": "Pembe",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/49655.jpg",
+  "url": "/#/urun/MP49655"
+ },
+ {
+  "code": "MP18711",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Şal Desenli Saten Etek",
+  "color": "Kahverengi",
+  "price": 649.99,
+  "oldPrice": 849.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/18711.jpg",
+  "url": "/#/urun/MP18711"
+ },
+ {
+  "code": "MP57087",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Katlı Çiçekli Etek",
+  "color": "Sarı",
+  "price": 599.99,
+  "oldPrice": 849.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/57087.jpg",
+  "url": "/#/urun/MP57087"
+ },
+ {
+  "code": "MP8498",
+  "category": "kadin",
+  "type": "Etek",
+  "name": "Ekose Kalem Etek",
+  "color": "Bej",
+  "price": 599.99,
+  "oldPrice": 749.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/8498.jpg",
+  "url": "/#/urun/MP8498"
+ },
+ {
+  "code": "MP51502",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Straight Fit Orta Yıkama Jean",
+  "color": "Mavi",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [
+   "27"
+  ],
+  "image": "/urunler/51502.jpg",
+  "url": "/#/urun/MP51502"
+ },
+ {
+  "code": "MP52536",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Slim Fit Yıkamalı Gri Jean",
+  "color": "Gri",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/52536.jpg",
+  "url": "/#/urun/MP52536"
+ },
+ {
+  "code": "MP51353",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Yıpratılmış Slim Jean",
+  "color": "Mavi",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/51353.jpg",
+  "url": "/#/urun/MP51353"
+ },
+ {
+  "code": "MP11234",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Düşük Bel Skinny Jean",
+  "color": "Siyah",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11234.jpg",
+  "url": "/#/urun/MP11234"
+ },
+ {
+  "code": "MP14117",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Düşük Bel Açık Yıkama Jean",
+  "color": "Mavi",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14117.jpg",
+  "url": "/#/urun/MP14117"
+ },
+ {
+  "code": "MP11520",
+  "category": "kadin",
+  "type": "Jean",
+  "name": "Kontrast Dikişli Skinny Jean",
+  "color": "Siyah",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11520.jpg",
+  "url": "/#/urun/MP11520"
+ },
+ {
+  "code": "MP27921",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Düz Paça Kanvas Pantolon",
+  "color": "Bej",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27921.jpg",
+  "url": "/#/urun/MP27921"
+ },
+ {
+  "code": "MP27918",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Klasik Kumaş Pantolon",
+  "color": "Gri",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27918.jpg",
+  "url": "/#/urun/MP27918"
+ },
+ {
+  "code": "MP43224",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Bilek Boy Cigarette Pantolon",
+  "color": "Siyah",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [
+   "27"
+  ],
+  "image": "/urunler/43224.jpg",
+  "url": "/#/urun/MP43224"
+ },
+ {
+  "code": "MP32562",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Slim Fit Gabardin Pantolon",
+  "color": "Haki",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [
+   "28"
+  ],
+  "image": "/urunler/32562.jpg",
+  "url": "/#/urun/MP32562"
+ },
+ {
+  "code": "MP57138",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Çizgili Şalvar Pantolon",
+  "color": "Kahverengi",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [
+   "32"
+  ],
+  "image": "/urunler/57138.jpg",
+  "url": "/#/urun/MP57138"
+ },
+ {
+  "code": "MP57137",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Bilek Boy Chino Pantolon",
+  "color": "Bej",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57137.jpg",
+  "url": "/#/urun/MP57137"
+ },
+ {
+  "code": "MP32405",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Slim Fit Ofis Pantolonu",
+  "color": "Lacivert",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/32405.jpg",
+  "url": "/#/urun/MP32405"
+ },
+ {
+  "code": "MP32564",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Renkli Skinny Pantolon",
+  "color": "Turuncu",
+  "price": 699.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/32564.jpg",
+  "url": "/#/urun/MP32564"
+ },
+ {
+  "code": "MP57824",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Şal Desenli Bilek Boy Pantolon",
+  "color": "Petrol",
+  "price": 799.99,
+  "oldPrice": 1049.99,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57824.jpg",
+  "url": "/#/urun/MP57824"
+ },
+ {
+  "code": "MP32563",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Canlı Renk Skinny Pantolon",
+  "color": "Mavi",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [
+   "28"
+  ],
+  "image": "/urunler/32563.jpg",
+  "url": "/#/urun/MP32563"
+ },
+ {
+  "code": "MP27916",
+  "category": "kadin",
+  "type": "Pantolon",
+  "name": "Düz Paça Kumaş Pantolon",
+  "color": "Antrasit",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27916.jpg",
+  "url": "/#/urun/MP27916"
+ },
+ {
+  "code": "MP57896",
+  "category": "kadin",
+  "type": "Şort",
+  "name": "Pileli Keten Görünümlü Şort",
+  "color": "Krem",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/57896.jpg",
+  "url": "/#/urun/MP57896"
+ },
+ {
+  "code": "MP57094",
+  "category": "kadin",
+  "type": "Şort",
+  "name": "Yüksek Bel Etek Şort",
+  "color": "Gri",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57094.jpg",
+  "url": "/#/urun/MP57094"
+ },
+ {
+  "code": "MP2574",
+  "category": "kadin",
+  "type": "Şort",
+  "name": "Yüksek Bel Biker Şort",
+  "color": "Gri",
+  "price": 349.99,
+  "oldPrice": 449.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/2574.jpg",
+  "url": "/#/urun/MP2574"
+ },
+ {
+  "code": "MP57215",
+  "category": "kadin",
+  "type": "Şort",
+  "name": "Katlamalı Kanvas Şort",
+  "color": "Bej",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/57215.jpg",
+  "url": "/#/urun/MP57215"
+ },
+ {
+  "code": "MP27426",
+  "category": "kadin",
+  "type": "Şort",
+  "name": "Bağcıklı Bermuda Şort",
+  "color": "Gri",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/27426.jpg",
+  "url": "/#/urun/MP27426"
+ },
+ {
+  "code": "MP32590",
+  "category": "kadin",
+  "type": "Şort",
+  "name": "Beli Bağcıklı Rahat Şort",
+  "color": "Kahverengi",
+  "price": 449.99,
+  "oldPrice": 599.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/32590.jpg",
+  "url": "/#/urun/MP32590"
+ },
+ {
+  "code": "MP41159",
+  "category": "kadin",
+  "type": "Şort",
+  "name": "Kontrast Dikişli Kot Şort",
+  "color": "Siyah",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/41159.jpg",
+  "url": "/#/urun/MP41159"
+ },
+ {
+  "code": "MP18899",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Fırfır Yakalı Desenli Bluz",
+  "color": "Pembe",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/18899.jpg",
+  "url": "/#/urun/MP18899"
+ },
+ {
+  "code": "MP10408",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Omuzları File Detaylı Bluz",
+  "color": "Siyah",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/10408.jpg",
+  "url": "/#/urun/MP10408"
+ },
+ {
+  "code": "MP19578",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "İnce Askılı Pamuklu Atlet",
+  "color": "Mor",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19578.jpg",
+  "url": "/#/urun/MP19578"
+ },
+ {
+  "code": "MP49639",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Fırfırlı Beli Lastikli Bluz",
+  "color": "Yeşil",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/49639.jpg",
+  "url": "/#/urun/MP49639"
+ },
+ {
+  "code": "MP51437",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Çiçek Desenli Düğmeli Bluz",
+  "color": "Kahverengi",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/51437.jpg",
+  "url": "/#/urun/MP51437"
+ },
+ {
+  "code": "MP51453",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Retro Desenli Yarasa Kol Bluz",
+  "color": "Çok Renkli",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/51453.jpg",
+  "url": "/#/urun/MP51453"
+ },
+ {
+  "code": "MP54941",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Tek Omuz Baskılı Bluz",
+  "color": "Petrol",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54941.jpg",
+  "url": "/#/urun/MP54941"
+ },
+ {
+  "code": "MP11376",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Bağlamalı Yaka Kareli Bluz",
+  "color": "Gri",
+  "price": 549.99,
+  "oldPrice": 699.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11376.jpg",
+  "url": "/#/urun/MP11376"
+ },
+ {
+  "code": "MP42248",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Kolsuz Düğmeli Bluz",
+  "color": "Pembe",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/42248.jpg",
+  "url": "/#/urun/MP42248"
+ },
+ {
+  "code": "MP58515",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Sıra Fırfırlı Atlet",
+  "color": "Beyaz",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/58515.jpg",
+  "url": "/#/urun/MP58515"
+ },
+ {
+  "code": "MP57101",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Asimetrik Kesim Şifon Bluz",
+  "color": "Sarı",
+  "price": 499.99,
+  "oldPrice": 599.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/57101.jpg",
+  "url": "/#/urun/MP57101"
+ },
+ {
+  "code": "MP21116",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Askılı Basic Bluz",
+  "color": "Lila",
+  "price": 229.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/21116.jpg",
+  "url": "/#/urun/MP21116"
+ },
+ {
+  "code": "MP51462",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Desenli Kollu Büzgülü Bluz",
+  "color": "Kahverengi",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/51462.jpg",
+  "url": "/#/urun/MP51462"
+ },
+ {
+  "code": "MP21129",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Çizgi Desenli Büzgülü Yaka Bluz",
+  "color": "Bordo",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21129.jpg",
+  "url": "/#/urun/MP21129"
+ },
+ {
+  "code": "MP57165",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Omuz Detaylı Kısa Kollu Bluz",
+  "color": "Mor",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57165.jpg",
+  "url": "/#/urun/MP57165"
+ },
+ {
+  "code": "MP21127",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Yaprak Desenli Kısa Kollu Bluz",
+  "color": "Lacivert",
+  "price": 479.99,
+  "oldPrice": 599.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21127.jpg",
+  "url": "/#/urun/MP21127"
+ },
+ {
+  "code": "MP32598",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Dantel Uçlu Uzun Atlet",
+  "color": "Turuncu",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/32598.jpg",
+  "url": "/#/urun/MP32598"
+ },
+ {
+  "code": "MP39718",
+  "category": "kadin",
+  "type": "Bluz",
+  "name": "Drape Detaylı Kolsuz Bluz",
+  "color": "Krem",
+  "price": 399.99,
+  "oldPrice": 499.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/39718.jpg",
+  "url": "/#/urun/MP39718"
+ },
+ {
+  "code": "MP56815",
+  "category": "kadin",
+  "type": "Tunik",
+  "name": "Etnik Desenli Kısa Kollu Tunik",
+  "color": "Çok Renkli",
+  "price": 649.99,
+  "oldPrice": 799.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/56815.jpg",
+  "url": "/#/urun/MP56815"
+ },
+ {
+  "code": "MP43664",
+  "category": "kadin",
+  "type": "Tunik",
+  "name": "Kemerli Kısa Kollu Tunik",
+  "color": "Pembe",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43664.jpg",
+  "url": "/#/urun/MP43664"
+ },
+ {
+  "code": "MP42197",
+  "category": "kadin",
+  "type": "Tunik",
+  "name": "Çiçek Desenli Truvakar Kollu Tunik",
+  "color": "Lacivert",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/42197.jpg",
+  "url": "/#/urun/MP42197"
+ },
+ {
+  "code": "MP33214",
+  "category": "kadin",
+  "type": "Tunik",
+  "name": "Gül Desenli Şifon Tunik",
+  "color": "Yeşil",
+  "price": 699.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/33214.jpg",
+  "url": "/#/urun/MP33214"
+ },
+ {
+  "code": "MP53813",
+  "category": "kadin",
+  "type": "Tunik",
+  "name": "Dantel Robalı Kolsuz Tunik",
+  "color": "Lacivert",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/53813.jpg",
+  "url": "/#/urun/MP53813"
+ },
+ {
+  "code": "MP33750",
+  "category": "kadin",
+  "type": "Tunik",
+  "name": "Düğmeli Yaka Pamuklu Tunik",
+  "color": "Mercan",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/33750.jpg",
+  "url": "/#/urun/MP33750"
+ },
+ {
+  "code": "MP57200",
+  "category": "kadin",
+  "type": "Tunik",
+  "name": "Puantiyeli Kolsuz Tunik",
+  "color": "Krem",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/57200.jpg",
+  "url": "/#/urun/MP57200"
+ },
+ {
+  "code": "MP13525",
+  "category": "kadin",
+  "type": "Tunik",
+  "name": "Degrade Şifon Tunik",
+  "color": "Mavi",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XS"
+  ],
+  "image": "/urunler/13525.jpg",
+  "url": "/#/urun/MP13525"
+ },
+ {
+  "code": "MP27879",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Denim Tunik Gömlek",
+  "color": "Lacivert",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27879.jpg",
+  "url": "/#/urun/MP27879"
+ },
+ {
+  "code": "MP43305",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Kısa Kollu Pamuklu Gömlek",
+  "color": "Pembe",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43305.jpg",
+  "url": "/#/urun/MP43305"
+ },
+ {
+  "code": "MP7151",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Kısa Kollu Pötikareli Gömlek",
+  "color": "Siyah",
+  "price": 499.99,
+  "oldPrice": 599.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7151.jpg",
+  "url": "/#/urun/MP7151"
+ },
+ {
+  "code": "MP26367",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Klasik Yaka Basic Gömlek",
+  "color": "Lila",
+  "price": 599.99,
+  "oldPrice": 749.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/26367.jpg",
+  "url": "/#/urun/MP26367"
+ },
+ {
+  "code": "MP27871",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Fular Detaylı Çizgili Gömlek",
+  "color": "Beyaz",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/27871.jpg",
+  "url": "/#/urun/MP27871"
+ },
+ {
+  "code": "MP19728",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Yarım Patlı Uzun Gömlek",
+  "color": "Mor",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/19728.jpg",
+  "url": "/#/urun/MP19728"
+ },
+ {
+  "code": "MP27884",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Klasik Oxford Gömlek",
+  "color": "Mavi",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/27884.jpg",
+  "url": "/#/urun/MP27884"
+ },
+ {
+  "code": "MP32395",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Uzun Kollu Ofis Gömleği",
+  "color": "Gri",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/32395.jpg",
+  "url": "/#/urun/MP32395"
+ },
+ {
+  "code": "MP27877",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Çiçek Desenli Fırfırlı Gömlek",
+  "color": "Lacivert",
+  "price": 649.99,
+  "oldPrice": 799.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27877.jpg",
+  "url": "/#/urun/MP27877"
+ },
+ {
+  "code": "MP27883",
+  "category": "kadin",
+  "type": "Gömlek",
+  "name": "Slim Fit İnce Pamuklu Gömlek",
+  "color": "Pembe",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27883.jpg",
+  "url": "/#/urun/MP27883"
+ },
+ {
+  "code": "MP40385",
+  "category": "kadin",
+  "type": "Tişört",
+  "name": "Grafik Baskılı Tişört",
+  "color": "Sarı",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/40385.jpg",
+  "url": "/#/urun/MP40385"
+ },
+ {
+  "code": "MP28467",
+  "category": "kadin",
+  "type": "Tişört",
+  "name": "Mandala Baskılı Tişört",
+  "color": "Kiremit",
+  "price": 279.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/28467.jpg",
+  "url": "/#/urun/MP28467"
+ },
+ {
+  "code": "MP27428",
+  "category": "kadin",
+  "type": "Tişört",
+  "name": "V Yaka Basic Tişört",
+  "color": "Siyah",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27428.jpg",
+  "url": "/#/urun/MP27428"
+ },
+ {
+  "code": "MP27848",
+  "category": "kadin",
+  "type": "Tişört",
+  "name": "Polo Yaka Basic Tişört",
+  "color": "Lacivert",
+  "price": 399.99,
+  "oldPrice": 499.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27848.jpg",
+  "url": "/#/urun/MP27848"
+ },
+ {
+  "code": "MP59403",
+  "category": "kadin",
+  "type": "Tişört",
+  "name": "Dantel Desenli Uzun Tişört",
+  "color": "Beyaz",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/59403.jpg",
+  "url": "/#/urun/MP59403"
+ },
+ {
+  "code": "MP6274",
+  "category": "kadin",
+  "type": "Tişört",
+  "name": "Geniş Yaka Pamuklu Tişört",
+  "color": "Mint",
+  "price": 249.99,
+  "oldPrice": 349.99,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/6274.jpg",
+  "url": "/#/urun/MP6274"
+ },
+ {
+  "code": "MP17153",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "İnce Harrington Ceket",
+  "color": "Bej",
+  "price": 1299.99,
+  "oldPrice": 1549.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17153.jpg",
+  "url": "/#/urun/MP17153"
+ },
+ {
+  "code": "MP59124",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Arması Kolda Bomber Ceket",
+  "color": "Antrasit",
+  "price": 1599.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/59124.jpg",
+  "url": "/#/urun/MP59124"
+ },
+ {
+  "code": "MP6783",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Kapüşonlu Kargo Cepli Yağmurluk",
+  "color": "Mavi",
+  "price": 1799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/6783.jpg",
+  "url": "/#/urun/MP6783"
+ },
+ {
+  "code": "MP59122",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Fermuarlı Kışlık Mont",
+  "color": "Antrasit",
+  "price": 1999.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/59122.jpg",
+  "url": "/#/urun/MP59122"
+ },
+ {
+  "code": "MP17154",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Armalı Kolej Ceketi",
+  "color": "Lacivert",
+  "price": 1499.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17154.jpg",
+  "url": "/#/urun/MP17154"
+ },
+ {
+  "code": "MP59131",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Çok Cepli Kışlık Mont",
+  "color": "Kahverengi",
+  "price": 2099.99,
+  "oldPrice": 2499.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/59131.jpg",
+  "url": "/#/urun/MP59131"
+ },
+ {
+  "code": "MP59123",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Deri Görünümlü Kolej Bomber",
+  "color": "Siyah",
+  "price": 1699.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/59123.jpg",
+  "url": "/#/urun/MP59123"
+ },
+ {
+  "code": "MP27525",
+  "category": "erkek",
+  "type": "Mont & Ceket",
+  "name": "Çok Cepli Kargo Yelek",
+  "color": "Haki",
+  "price": 1099.99,
+  "oldPrice": 1399.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27525.jpg",
+  "url": "/#/urun/MP27525"
+ },
+ {
+  "code": "MP18958",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Fermuarlı Kalın Çizgili Hırka",
+  "color": "Mavi",
+  "price": 949.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/18958.jpg",
+  "url": "/#/urun/MP18958"
+ },
+ {
+  "code": "MP16002",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Dik Yaka Fermuarlı Hırka",
+  "color": "Gri",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16002.jpg",
+  "url": "/#/urun/MP16002"
+ },
+ {
+  "code": "MP17196",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "V Yaka Göğsü Çizgili Kazak",
+  "color": "Lacivert",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17196.jpg",
+  "url": "/#/urun/MP17196"
+ },
+ {
+  "code": "MP11175",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "V Yaka Denizci Çizgili Kazak",
+  "color": "Beyaz",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "XL"
+  ],
+  "image": "/urunler/11175.jpg",
+  "url": "/#/urun/MP11175"
+ },
+ {
+  "code": "MP21110",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Balıkçı Yaka Triko Kazak",
+  "color": "Antrasit",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21110.jpg",
+  "url": "/#/urun/MP21110"
+ },
+ {
+  "code": "MP21120",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "V Yaka İnce Merserize Kazak",
+  "color": "Mor",
+  "price": 699.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21120.jpg",
+  "url": "/#/urun/MP21120"
+ },
+ {
+  "code": "MP23951",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Reglan Kollu Bisiklet Yaka Kazak",
+  "color": "Siyah",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/23951.jpg",
+  "url": "/#/urun/MP23951"
+ },
+ {
+  "code": "MP11172",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "V Yaka Geniş Çizgili Kazak",
+  "color": "Bordo",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11172.jpg",
+  "url": "/#/urun/MP11172"
+ },
+ {
+  "code": "MP11078",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Blok Renkli Bisiklet Yaka Kazak",
+  "color": "Gri",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11078.jpg",
+  "url": "/#/urun/MP11078"
+ },
+ {
+  "code": "MP19524",
+  "category": "erkek",
+  "type": "Kazak",
+  "name": "Nordik Desenli Süveter",
+  "color": "Lacivert",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/19524.jpg",
+  "url": "/#/urun/MP19524"
+ },
+ {
+  "code": "MP23139",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Yarım Fermuarlı Polar Sweatshirt",
+  "color": "Haki",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/23139.jpg",
+  "url": "/#/urun/MP23139"
+ },
+ {
+  "code": "MP11408",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Kapüşonlu Basic Sweatshirt",
+  "color": "Siyah",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/11408.jpg",
+  "url": "/#/urun/MP11408"
+ },
+ {
+  "code": "MP14110",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Kolej Baskılı Fermuarlı Sweatshirt",
+  "color": "Lacivert",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14110.jpg",
+  "url": "/#/urun/MP14110"
+ },
+ {
+  "code": "MP19321",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Kontrast Bağcıklı Fermuarlı Sweatshirt",
+  "color": "Gri",
+  "price": 849.99,
+  "oldPrice": 999.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19321.jpg",
+  "url": "/#/urun/MP19321"
+ },
+ {
+  "code": "MP54949",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Kanguru Cepli Kapüşonlu Sweatshirt",
+  "color": "Gri",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54949.jpg",
+  "url": "/#/urun/MP54949"
+ },
+ {
+  "code": "MP23137",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Yarım Fermuarlı İnce Polar",
+  "color": "Bej",
+  "price": 649.99,
+  "oldPrice": 799.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "XXL"
+  ],
+  "image": "/urunler/23137.jpg",
+  "url": "/#/urun/MP23137"
+ },
+ {
+  "code": "MP14581",
+  "category": "erkek",
+  "type": "Sweatshirt",
+  "name": "Kapüşonlu Dokulu Sweatshirt",
+  "color": "Kahverengi",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14581.jpg",
+  "url": "/#/urun/MP14581"
+ },
+ {
+  "code": "MP7156",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Ekose Pamuklu Gömlek",
+  "color": "Siyah",
+  "price": 649.99,
+  "oldPrice": 849.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7156.jpg",
+  "url": "/#/urun/MP7156"
+ },
+ {
+  "code": "MP33249",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Slim Fit Çizgili Ofis Gömleği",
+  "color": "Mavi",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/33249.jpg",
+  "url": "/#/urun/MP33249"
+ },
+ {
+  "code": "MP12305",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Regular Fit Basic Gömlek",
+  "color": "Lacivert",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/12305.jpg",
+  "url": "/#/urun/MP12305"
+ },
+ {
+  "code": "MP33247",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Kısa Kollu Klasik Gömlek",
+  "color": "Gri",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/33247.jpg",
+  "url": "/#/urun/MP33247"
+ },
+ {
+  "code": "MP48374",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Keten Karışımlı Gömlek",
+  "color": "Antrasit",
+  "price": 749.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48374.jpg",
+  "url": "/#/urun/MP48374"
+ },
+ {
+  "code": "MP9658",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Çift Taraflı Çizgili Gömlek",
+  "color": "Bordo",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/9658.jpg",
+  "url": "/#/urun/MP9658"
+ },
+ {
+  "code": "MP13417",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Hakim Yaka Çift Cepli Gömlek",
+  "color": "Mavi",
+  "price": 699.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13417.jpg",
+  "url": "/#/urun/MP13417"
+ },
+ {
+  "code": "MP31142",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Kısa Kollu İnce Çizgili Gömlek",
+  "color": "Şeftali",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31142.jpg",
+  "url": "/#/urun/MP31142"
+ },
+ {
+  "code": "MP51857",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Renkli Kareli Slim Gömlek",
+  "color": "Kırmızı",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/51857.jpg",
+  "url": "/#/urun/MP51857"
+ },
+ {
+  "code": "MP13879",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "İnce Kareli Casual Gömlek",
+  "color": "Pembe",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/13879.jpg",
+  "url": "/#/urun/MP13879"
+ },
+ {
+  "code": "MP14039",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Kapüşonlu Ekose Gömlek",
+  "color": "Yeşil",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/14039.jpg",
+  "url": "/#/urun/MP14039"
+ },
+ {
+  "code": "MP9062",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Klasik Yaka Ofis Gömleği",
+  "color": "Pembe",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/9062.jpg",
+  "url": "/#/urun/MP9062"
+ },
+ {
+  "code": "MP53152",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Slim Fit Düz Gömlek",
+  "color": "Vizon",
+  "price": 699.99,
+  "oldPrice": 999.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/53152.jpg",
+  "url": "/#/urun/MP53152"
+ },
+ {
+  "code": "MP21118",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Büyük Kareli Gömlek",
+  "color": "Haki",
+  "price": 649.99,
+  "oldPrice": 849.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21118.jpg",
+  "url": "/#/urun/MP21118"
+ },
+ {
+  "code": "MP15984",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Yazlık Kareli Gömlek",
+  "color": "Sarı",
+  "price": 599.99,
+  "oldPrice": 699.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/15984.jpg",
+  "url": "/#/urun/MP15984"
+ },
+ {
+  "code": "MP8181",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Katlamalı Kol Ekose Gömlek",
+  "color": "Mor",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/8181.jpg",
+  "url": "/#/urun/MP8181"
+ },
+ {
+  "code": "MP59297",
+  "category": "erkek",
+  "type": "Gömlek",
+  "name": "Küçük Kareli Oxford Gömlek",
+  "color": "Lacivert",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/59297.jpg",
+  "url": "/#/urun/MP59297"
+ },
+ {
+  "code": "MP17247",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "İnce Çizgili Pike Tişört",
+  "color": "Mavi",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/17247.jpg",
+  "url": "/#/urun/MP17247"
+ },
+ {
+  "code": "MP14294",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Kalın Çizgili Rugby Tişört",
+  "color": "Lacivert",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14294.jpg",
+  "url": "/#/urun/MP14294"
+ },
+ {
+  "code": "MP16501",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Vintage Yazı Baskılı Tişört",
+  "color": "Kahverengi",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16501.jpg",
+  "url": "/#/urun/MP16501"
+ },
+ {
+  "code": "MP13428",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Çizim Baskılı Pamuklu Tişört",
+  "color": "Beyaz",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13428.jpg",
+  "url": "/#/urun/MP13428"
+ },
+ {
+  "code": "MP9857",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Numara Detaylı Polo Tişört",
+  "color": "Yeşil",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/9857.jpg",
+  "url": "/#/urun/MP9857"
+ },
+ {
+  "code": "MP31588",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Retro Yazı Baskılı Tişört",
+  "color": "Bordo",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31588.jpg",
+  "url": "/#/urun/MP31588"
+ },
+ {
+  "code": "MP54915",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Kaplan Baskılı Polo Tişört",
+  "color": "Krem",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "S"
+  ],
+  "image": "/urunler/54915.jpg",
+  "url": "/#/urun/MP54915"
+ },
+ {
+  "code": "MP17276",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Logo Baskılı Vintage Tişört",
+  "color": "Sarı",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "M"
+  ],
+  "image": "/urunler/17276.jpg",
+  "url": "/#/urun/MP17276"
+ },
+ {
+  "code": "MP13419",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Geniş Çizgili Polo Tişört",
+  "color": "Mercan",
+  "price": 449.99,
+  "oldPrice": 649.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "L"
+  ],
+  "image": "/urunler/13419.jpg",
+  "url": "/#/urun/MP13419"
+ },
+ {
+  "code": "MP11527",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Harf Baskılı Tişört",
+  "color": "Haki",
+  "price": 299.99,
+  "oldPrice": 399.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11527.jpg",
+  "url": "/#/urun/MP11527"
+ },
+ {
+  "code": "MP24053",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Uzun Kollu Armalı Tişört",
+  "color": "Antrasit",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "XXL"
+  ],
+  "image": "/urunler/24053.jpg",
+  "url": "/#/urun/MP24053"
+ },
+ {
+  "code": "MP3365",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Şehir Grafikli Tişört",
+  "color": "Siyah",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/3365.jpg",
+  "url": "/#/urun/MP3365"
+ },
+ {
+  "code": "MP36562",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Fotoğraf Baskılı Tişört",
+  "color": "Beyaz",
+  "price": 329.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "XXL"
+  ],
+  "image": "/urunler/36562.jpg",
+  "url": "/#/urun/MP36562"
+ },
+ {
+  "code": "MP34232",
+  "category": "erkek",
+  "type": "Tişört",
+  "name": "Cepli Polo Yaka Tişört",
+  "color": "Gri",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34232.jpg",
+  "url": "/#/urun/MP34232"
+ },
+ {
+  "code": "MP48066",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Regular Fit Siyah Yıkama Jean",
+  "color": "Siyah",
+  "price": 899.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48066.jpg",
+  "url": "/#/urun/MP48066"
+ },
+ {
+  "code": "MP14129",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Yıkamalı Straight Fit Jean",
+  "color": "Mavi",
+  "price": 949.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14129.jpg",
+  "url": "/#/urun/MP14129"
+ },
+ {
+  "code": "MP56849",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Regular Fit Ham Denim Jean",
+  "color": "Lacivert",
+  "price": 949.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/56849.jpg",
+  "url": "/#/urun/MP56849"
+ },
+ {
+  "code": "MP30453",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Slim Fit Beyaz Jean",
+  "color": "Krem",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "34"
+  ],
+  "image": "/urunler/30453.jpg",
+  "url": "/#/urun/MP30453"
+ },
+ {
+  "code": "MP31668",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Skinny Fit Gri Yıkama Jean",
+  "color": "Gri",
+  "price": 899.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31668.jpg",
+  "url": "/#/urun/MP31668"
+ },
+ {
+  "code": "MP44924",
+  "category": "erkek",
+  "type": "Jean",
+  "name": "Bootcut Açık Yıkama Jean",
+  "color": "Mavi",
+  "price": 949.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/44924.jpg",
+  "url": "/#/urun/MP44924"
+ },
+ {
+  "code": "MP15121",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Klasik Pantolon",
+  "color": "Antrasit",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "36"
+  ],
+  "image": "/urunler/15121.jpg",
+  "url": "/#/urun/MP15121"
+ },
+ {
+  "code": "MP26825",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Regular Fit Chino Pantolon",
+  "color": "Bej",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "30"
+  ],
+  "image": "/urunler/26825.jpg",
+  "url": "/#/urun/MP26825"
+ },
+ {
+  "code": "MP10259",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Düz Kesim Kumaş Pantolon",
+  "color": "Siyah",
+  "price": 899.99,
+  "oldPrice": 1249.99,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "36"
+  ],
+  "image": "/urunler/10259.jpg",
+  "url": "/#/urun/MP10259"
+ },
+ {
+  "code": "MP8949",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "İnce Çizgili Kumaş Pantolon",
+  "color": "Antrasit",
+  "price": 949.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "34"
+  ],
+  "image": "/urunler/8949.jpg",
+  "url": "/#/urun/MP8949"
+ },
+ {
+  "code": "MP26837",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Slim Fit Chino Pantolon",
+  "color": "Bej",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/26837.jpg",
+  "url": "/#/urun/MP26837"
+ },
+ {
+  "code": "MP13780",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Yazlık Kumaş Pantolon",
+  "color": "Krem",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13780.jpg",
+  "url": "/#/urun/MP13780"
+ },
+ {
+  "code": "MP39807",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Regular Fit Ofis Pantolonu",
+  "color": "Lacivert",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "31"
+  ],
+  "image": "/urunler/39807.jpg",
+  "url": "/#/urun/MP39807"
+ },
+ {
+  "code": "MP26822",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Pamuklu Chino Pantolon",
+  "color": "Haki",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "30"
+  ],
+  "image": "/urunler/26822.jpg",
+  "url": "/#/urun/MP26822"
+ },
+ {
+  "code": "MP18198",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Slim Fit Klasik Pantolon",
+  "color": "Lacivert",
+  "price": 949.99,
+  "oldPrice": 1199.99,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18198.jpg",
+  "url": "/#/urun/MP18198"
+ },
+ {
+  "code": "MP15111",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Çizgili Klasik Pantolon",
+  "color": "Kahverengi",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [
+   "31"
+  ],
+  "image": "/urunler/15111.jpg",
+  "url": "/#/urun/MP15111"
+ },
+ {
+  "code": "MP8835",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Düz Kesim Gabardin Pantolon",
+  "color": "Haki",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/8835.jpg",
+  "url": "/#/urun/MP8835"
+ },
+ {
+  "code": "MP7070",
+  "category": "erkek",
+  "type": "Pantolon",
+  "name": "Esnek Kumaş Chino Pantolon",
+  "color": "Krem",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "36"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7070.jpg",
+  "url": "/#/urun/MP7070"
+ },
+ {
+  "code": "MP6977",
+  "category": "erkek",
+  "type": "Şort",
+  "name": "Kargo Cepli Şort",
+  "color": "Haki",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/6977.jpg",
+  "url": "/#/urun/MP6977"
+ },
+ {
+  "code": "MP14939",
+  "category": "erkek",
+  "type": "Şort",
+  "name": "Pamuklu Kargo Şort",
+  "color": "Bej",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14939.jpg",
+  "url": "/#/urun/MP14939"
+ },
+ {
+  "code": "MP12671",
+  "category": "erkek",
+  "type": "Şort",
+  "name": "Ekose Kapri Şort",
+  "color": "Kırmızı",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/12671.jpg",
+  "url": "/#/urun/MP12671"
+ },
+ {
+  "code": "MP28138",
+  "category": "erkek",
+  "type": "Şort",
+  "name": "Örme Spor Şort",
+  "color": "Siyah",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "XXL"
+  ],
+  "image": "/urunler/28138.jpg",
+  "url": "/#/urun/MP28138"
+ },
+ {
+  "code": "MP48457",
+  "category": "erkek",
+  "type": "Şort",
+  "name": "Patchwork Kargo Şort",
+  "color": "Çok Renkli",
+  "price": 649.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48457.jpg",
+  "url": "/#/urun/MP48457"
+ },
+ {
+  "code": "MP12670",
+  "category": "erkek",
+  "type": "Şort",
+  "name": "Kareli Kapri Şort",
+  "color": "Turkuaz",
+  "price": 549.99,
+  "oldPrice": 749.99,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/12670.jpg",
+  "url": "/#/urun/MP12670"
+ },
+ {
+  "code": "MP51379",
+  "category": "erkek",
+  "type": "Şort",
+  "name": "Chino Şort",
+  "color": "Antrasit",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/51379.jpg",
+  "url": "/#/urun/MP51379"
+ },
+ {
+  "code": "MP34251",
+  "category": "erkek",
+  "type": "Şort",
+  "name": "Basic Koşu Şortu",
+  "color": "Lacivert",
+  "price": 329.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34251.jpg",
+  "url": "/#/urun/MP34251"
+ },
+ {
+  "code": "MP26252",
+  "category": "erkek",
+  "type": "Eşofman Altı",
+  "name": "Baskılı Pamuklu Eşofman Altı",
+  "color": "Gri",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/26252.jpg",
+  "url": "/#/urun/MP26252"
+ },
+ {
+  "code": "MP28500",
+  "category": "erkek",
+  "type": "Eşofman Altı",
+  "name": "Bağcıklı Örme Eşofman Altı",
+  "color": "Gri",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/28500.jpg",
+  "url": "/#/urun/MP28500"
+ },
+ {
+  "code": "MP34204",
+  "category": "erkek",
+  "type": "Eşofman Altı",
+  "name": "Düz Paça Eşofman Altı",
+  "color": "Lacivert",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34204.jpg",
+  "url": "/#/urun/MP34204"
+ },
+ {
+  "code": "MP7887",
+  "category": "erkek",
+  "type": "Eşofman Altı",
+  "name": "Kontrast Belli Eşofman Altı",
+  "color": "Lacivert",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7887.jpg",
+  "url": "/#/urun/MP7887"
+ },
+ {
+  "code": "MP11128",
+  "category": "erkek",
+  "type": "Eşofman Altı",
+  "name": "Pamuklu Rahat Eşofman Altı",
+  "color": "Bej",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/11128.jpg",
+  "url": "/#/urun/MP11128"
+ },
+ {
+  "code": "MP34202",
+  "category": "erkek",
+  "type": "Eşofman Altı",
+  "name": "Basic Eşofman Altı",
+  "color": "Siyah",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34202.jpg",
+  "url": "/#/urun/MP34202"
+ },
+ {
+  "code": "MP34203",
+  "category": "erkek",
+  "type": "Eşofman Altı",
+  "name": "Dar Paça Eşofman Altı",
+  "color": "Antrasit",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "soldOut": [
+   "XXL"
+  ],
+  "image": "/urunler/34203.jpg",
+  "url": "/#/urun/MP34203"
+ },
+ {
+  "code": "MP12837",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Bebek Çiçekli Robalı Elbise",
+  "color": "Kiremit",
+  "price": 399.99,
+  "oldPrice": 499.99,
+  "sizes": [
+   "6-9 Ay",
+   "9-12 Ay",
+   "12-18 Ay",
+   "18-24 Ay"
+  ],
+  "soldOut": [],
+  "image": "/urunler/12837.jpg",
+  "url": "/#/urun/MP12837"
+ },
+ {
+  "code": "MP12849",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Çocuk Askılı Desenli Elbise",
+  "color": "Beyaz",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "6-7 Yaş"
+  ],
+  "image": "/urunler/12849.jpg",
+  "url": "/#/urun/MP12849"
+ },
+ {
+  "code": "MP31129",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Çocuk Kuşaklı Çiçekli Elbise",
+  "color": "Pembe",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31129.jpg",
+  "url": "/#/urun/MP31129"
+ },
+ {
+  "code": "MP5570",
+  "category": "cocuk",
+  "type": "Elbise",
+  "name": "Kız Çocuk Düğmeli Çiçekli Elbise",
+  "color": "Mint",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/5570.jpg",
+  "url": "/#/urun/MP5570"
+ },
+ {
+  "code": "MP31120",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Pamuklu Basic Tişört",
+  "color": "Pembe",
+  "price": 179.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31120.jpg",
+  "url": "/#/urun/MP31120"
+ },
+ {
+  "code": "MP38950",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Bebek Arkası Düğmeli Tişört",
+  "color": "Beyaz",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "6-9 Ay",
+   "9-12 Ay",
+   "12-18 Ay",
+   "18-24 Ay"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38950.jpg",
+  "url": "/#/urun/MP38950"
+ },
+ {
+  "code": "MP24947",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Fiyonk Baskılı Tişört",
+  "color": "Kırmızı",
+  "price": 229.99,
+  "oldPrice": 299.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "6-7 Yaş"
+  ],
+  "image": "/urunler/24947.jpg",
+  "url": "/#/urun/MP24947"
+ },
+ {
+  "code": "MP24985",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Kız Çocuk Karakter Baskılı Tişört",
+  "color": "Fuşya",
+  "price": 229.99,
+  "oldPrice": 299.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "6-7 Yaş"
+  ],
+  "image": "/urunler/24985.jpg",
+  "url": "/#/urun/MP24985"
+ },
+ {
+  "code": "MP35893",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Kaplan Baskılı Tişört",
+  "color": "Beyaz",
+  "price": 249.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/35893.jpg",
+  "url": "/#/urun/MP35893"
+ },
+ {
+  "code": "MP12847",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Reglan Baskılı Tişört",
+  "color": "Antrasit",
+  "price": 229.99,
+  "oldPrice": 299.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "10-11 Yaş"
+  ],
+  "image": "/urunler/12847.jpg",
+  "url": "/#/urun/MP12847"
+ },
+ {
+  "code": "MP12840",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Numara Baskılı Çizgili Tişört",
+  "color": "Kahverengi",
+  "price": 229.99,
+  "oldPrice": 299.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/12840.jpg",
+  "url": "/#/urun/MP12840"
+ },
+ {
+  "code": "MP12846",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Renkli Çizgili Tişört",
+  "color": "Çok Renkli",
+  "price": 229.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "10-11 Yaş"
+  ],
+  "image": "/urunler/12846.jpg",
+  "url": "/#/urun/MP12846"
+ },
+ {
+  "code": "MP24937",
+  "category": "cocuk",
+  "type": "Tişört",
+  "name": "Erkek Çocuk Polo Yaka Tişört",
+  "color": "Petrol",
+  "price": 279.99,
+  "oldPrice": 349.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "6-7 Yaş"
+  ],
+  "image": "/urunler/24937.jpg",
+  "url": "/#/urun/MP24937"
+ },
+ {
+  "code": "MP10000",
+  "category": "cocuk",
+  "type": "Etek",
+  "name": "Kız Çocuk Pamuklu Etek",
+  "color": "Beyaz",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/10000.jpg",
+  "url": "/#/urun/MP10000"
+ },
+ {
+  "code": "MP11260",
+  "category": "cocuk",
+  "type": "Etek",
+  "name": "Kız Çocuk Yonca Nakışlı Etek",
+  "color": "Yeşil",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "10-11 Yaş"
+  ],
+  "image": "/urunler/11260.jpg",
+  "url": "/#/urun/MP11260"
+ },
+ {
+  "code": "MP12848",
+  "category": "cocuk",
+  "type": "Etek",
+  "name": "Kız Çocuk Ekose Pileli Etek",
+  "color": "Mor",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "4-5 Yaş"
+  ],
+  "image": "/urunler/12848.jpg",
+  "url": "/#/urun/MP12848"
+ },
+ {
+  "code": "MP29171",
+  "category": "cocuk",
+  "type": "Etek",
+  "name": "Kız Çocuk Katlı Kot Etek",
+  "color": "Lacivert",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/29171.jpg",
+  "url": "/#/urun/MP29171"
+ },
+ {
+  "code": "MP34693",
+  "category": "cocuk",
+  "type": "Şort",
+  "name": "Kız Çocuk Beli Lastikli Şort",
+  "color": "Pembe",
+  "price": 249.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34693.jpg",
+  "url": "/#/urun/MP34693"
+ },
+ {
+  "code": "MP16806",
+  "category": "cocuk",
+  "type": "Şort",
+  "name": "Kız Çocuk Çiçek Şeritli Şort",
+  "color": "Beyaz",
+  "price": 279.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16806.jpg",
+  "url": "/#/urun/MP16806"
+ },
+ {
+  "code": "MP29177",
+  "category": "cocuk",
+  "type": "Şort",
+  "name": "Erkek Çocuk Kargo Şort",
+  "color": "Lacivert",
+  "price": 329.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "8-9 Yaş"
+  ],
+  "image": "/urunler/29177.jpg",
+  "url": "/#/urun/MP29177"
+ },
+ {
+  "code": "MP29176",
+  "category": "cocuk",
+  "type": "Şort",
+  "name": "Erkek Çocuk Gabardin Kargo Şort",
+  "color": "Bej",
+  "price": 329.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/29176.jpg",
+  "url": "/#/urun/MP29176"
+ },
+ {
+  "code": "MP37199",
+  "category": "cocuk",
+  "type": "Şort",
+  "name": "Erkek Çocuk Ekose Şort",
+  "color": "Mavi",
+  "price": 329.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "4-5 Yaş"
+  ],
+  "image": "/urunler/37199.jpg",
+  "url": "/#/urun/MP37199"
+ },
+ {
+  "code": "MP37222",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Pötikareli Gömlek",
+  "color": "Lacivert",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/37222.jpg",
+  "url": "/#/urun/MP37222"
+ },
+ {
+  "code": "MP34037",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Çift Cepli Ekose Gömlek",
+  "color": "Mavi",
+  "price": 369.99,
+  "oldPrice": 449.99,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34037.jpg",
+  "url": "/#/urun/MP34037"
+ },
+ {
+  "code": "MP33138",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Bebek Kareli Gömlek",
+  "color": "Yeşil",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "6-9 Ay",
+   "9-12 Ay",
+   "12-18 Ay",
+   "18-24 Ay"
+  ],
+  "soldOut": [],
+  "image": "/urunler/33138.jpg",
+  "url": "/#/urun/MP33138"
+ },
+ {
+  "code": "MP34039",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Kırmızı Ekose Gömlek",
+  "color": "Kırmızı",
+  "price": 369.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34039.jpg",
+  "url": "/#/urun/MP34039"
+ },
+ {
+  "code": "MP31096",
+  "category": "cocuk",
+  "type": "Gömlek",
+  "name": "Erkek Çocuk Yeşil Ekose Gömlek",
+  "color": "Yeşil",
+  "price": 369.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "10-11 Yaş"
+  ],
+  "image": "/urunler/31096.jpg",
+  "url": "/#/urun/MP31096"
+ },
+ {
+  "code": "MP13240",
+  "category": "cocuk",
+  "type": "Sweatshirt",
+  "name": "Çocuk Kapüşonlu Kolsuz Sweatshirt",
+  "color": "Beyaz",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "8-9 Yaş"
+  ],
+  "image": "/urunler/13240.jpg",
+  "url": "/#/urun/MP13240"
+ },
+ {
+  "code": "MP13224",
+  "category": "cocuk",
+  "type": "Sweatshirt",
+  "name": "Erkek Çocuk Kapüşonlu Sweatshirt",
+  "color": "Mavi",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13224.jpg",
+  "url": "/#/urun/MP13224"
+ },
+ {
+  "code": "MP13249",
+  "category": "cocuk",
+  "type": "Pantolon",
+  "name": "Erkek Çocuk Kargo Pantolon",
+  "color": "Siyah",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "4-5 Yaş",
+   "6-7 Yaş",
+   "8-9 Yaş",
+   "10-11 Yaş",
+   "12-13 Yaş"
+  ],
+  "soldOut": [
+   "10-11 Yaş"
+  ],
+  "image": "/urunler/13249.jpg",
+  "url": "/#/urun/MP13249"
+ },
+ {
+  "code": "MP50188",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Desenli Omuz Çantası",
+  "color": "Fuşya",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/50188.jpg",
+  "url": "/#/urun/MP50188"
+ },
+ {
+  "code": "MP20490",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Örgü Saplı El Çantası",
+  "color": "Kahverengi",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/20490.jpg",
+  "url": "/#/urun/MP20490"
+ },
+ {
+  "code": "MP47395",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Büzgülü Kumaş Çanta",
+  "color": "Yeşil",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/47395.jpg",
+  "url": "/#/urun/MP47395"
+ },
+ {
+  "code": "MP14803",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Dokulu Çapraz Çanta",
+  "color": "Siyah",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/14803.jpg",
+  "url": "/#/urun/MP14803"
+ },
+ {
+  "code": "MP47136",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Halat Saplı Plaj Çantası",
+  "color": "Mavi",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/47136.jpg",
+  "url": "/#/urun/MP47136"
+ },
+ {
+  "code": "MP47394",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Geniş Tote Çanta",
+  "color": "Haki",
+  "price": 999.99,
+  "oldPrice": 1299.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/47394.jpg",
+  "url": "/#/urun/MP47394"
+ },
+ {
+  "code": "MP53994",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Desenli Hobo Çanta",
+  "color": "Beyaz",
+  "price": 749.99,
+  "oldPrice": 1049.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/53994.jpg",
+  "url": "/#/urun/MP53994"
+ },
+ {
+  "code": "MP38458",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Süet Görünümlü Mini Çapraz Çanta",
+  "color": "Turuncu",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38458.jpg",
+  "url": "/#/urun/MP38458"
+ },
+ {
+  "code": "MP20498",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Çok Cepli Parlak Omuz Çantası",
+  "color": "Lacivert",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/20498.jpg",
+  "url": "/#/urun/MP20498"
+ },
+ {
+  "code": "MP3399",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Büzgülü El Çantası",
+  "color": "Sarı",
+  "price": 699.99,
+  "oldPrice": 999.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/3399.jpg",
+  "url": "/#/urun/MP3399"
+ },
+ {
+  "code": "MP42841",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Yapılı El Çantası",
+  "color": "Bej",
+  "price": 1099.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/42841.jpg",
+  "url": "/#/urun/MP42841"
+ },
+ {
+  "code": "MP21949",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Tokalı Tote Çanta",
+  "color": "Mor",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21949.jpg",
+  "url": "/#/urun/MP21949"
+ },
+ {
+  "code": "MP18035",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Zımbalı El Çantası",
+  "color": "Kırmızı",
+  "price": 949.99,
+  "oldPrice": 1149.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18035.jpg",
+  "url": "/#/urun/MP18035"
+ },
+ {
+  "code": "MP43334",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Çift Cepli Rugan Omuz Çantası",
+  "color": "Bordo",
+  "price": 999.99,
+  "oldPrice": 1199.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43334.jpg",
+  "url": "/#/urun/MP43334"
+ },
+ {
+  "code": "MP34892",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Katlanabilir Alışveriş Çantası",
+  "color": "Çok Renkli",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34892.jpg",
+  "url": "/#/urun/MP34892"
+ },
+ {
+  "code": "MP58178",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Kroko Desenli Tote Çanta",
+  "color": "Antrasit",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/58178.jpg",
+  "url": "/#/urun/MP58178"
+ },
+ {
+  "code": "MP38451",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Püsküllü Postacı Çantası",
+  "color": "Petrol",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38451.jpg",
+  "url": "/#/urun/MP38451"
+ },
+ {
+  "code": "MP25116",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Taşlı Abiye Clutch Çanta",
+  "color": "Gümüş",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/25116.jpg",
+  "url": "/#/urun/MP25116"
+ },
+ {
+  "code": "MP52335",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Örgü Detaylı Zarf Çanta",
+  "color": "Altın",
+  "price": 599.99,
+  "oldPrice": 749.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/52335.jpg",
+  "url": "/#/urun/MP52335"
+ },
+ {
+  "code": "MP58255",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Pileli Bileklikli El Çantası",
+  "color": "Bordo",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/58255.jpg",
+  "url": "/#/urun/MP58255"
+ },
+ {
+  "code": "MP42876",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Zincir Askılı Abiye Çanta",
+  "color": "Siyah",
+  "price": 899.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/42876.jpg",
+  "url": "/#/urun/MP42876"
+ },
+ {
+  "code": "MP1918",
+  "category": "aksesuar",
+  "type": "Çanta",
+  "name": "Hafif Spor Çanta",
+  "color": "Turkuaz",
+  "price": 449.99,
+  "oldPrice": 549.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/1918.jpg",
+  "url": "/#/urun/MP1918"
+ },
+ {
+  "code": "MP18432",
+  "category": "aksesuar",
+  "type": "Sırt Çantası",
+  "name": "Unisex Ekose Sırt Çantası",
+  "color": "Fuşya",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18432.jpg",
+  "url": "/#/urun/MP18432"
+ },
+ {
+  "code": "MP21260",
+  "category": "aksesuar",
+  "type": "Sırt Çantası",
+  "name": "Unisex Günlük Sırt Çantası",
+  "color": "Kahverengi",
+  "price": 899.99,
+  "oldPrice": 1249.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21260.jpg",
+  "url": "/#/urun/MP21260"
+ },
+ {
+  "code": "MP22968",
+  "category": "aksesuar",
+  "type": "Sırt Çantası",
+  "name": "Unisex Laptop Bölmeli Sırt Çantası",
+  "color": "Haki",
+  "price": 1099.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/22968.jpg",
+  "url": "/#/urun/MP22968"
+ },
+ {
+  "code": "MP21258",
+  "category": "aksesuar",
+  "type": "Sırt Çantası",
+  "name": "Unisex Desenli Sırt Çantası",
+  "color": "Gri",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21258.jpg",
+  "url": "/#/urun/MP21258"
+ },
+ {
+  "code": "MP17107",
+  "category": "aksesuar",
+  "type": "Cüzdan",
+  "name": "Fermuarlı Kartlık Cüzdan",
+  "color": "Siyah",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17107.jpg",
+  "url": "/#/urun/MP17107"
+ },
+ {
+  "code": "MP18058",
+  "category": "aksesuar",
+  "type": "Cüzdan",
+  "name": "Çiçek Kabartmalı Uzun Cüzdan",
+  "color": "Mor",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18058.jpg",
+  "url": "/#/urun/MP18058"
+ },
+ {
+  "code": "MP20510",
+  "category": "aksesuar",
+  "type": "Cüzdan",
+  "name": "Şerit Detaylı Uzun Cüzdan",
+  "color": "Kırmızı",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/20510.jpg",
+  "url": "/#/urun/MP20510"
+ },
+ {
+  "code": "MP52793",
+  "category": "aksesuar",
+  "type": "Cüzdan",
+  "name": "Erkek Çıtçıtlı Deri Cüzdan",
+  "color": "Kahverengi",
+  "price": 599.99,
+  "oldPrice": 699.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/52793.jpg",
+  "url": "/#/urun/MP52793"
+ },
+ {
+  "code": "MP31188",
+  "category": "aksesuar",
+  "type": "Cüzdan",
+  "name": "Erkek Klasik Deri Cüzdan",
+  "color": "Siyah",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/31188.jpg",
+  "url": "/#/urun/MP31188"
+ },
+ {
+  "code": "MP18787",
+  "category": "aksesuar",
+  "type": "Cüzdan",
+  "name": "Erkek Kontrast İçli Cüzdan",
+  "color": "Bej",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18787.jpg",
+  "url": "/#/urun/MP18787"
+ },
+ {
+  "code": "MP50145",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Fular Detaylı Arkası Açık Babet",
+  "color": "Siyah",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [
+   "40"
+  ],
+  "image": "/urunler/50145.jpg",
+  "url": "/#/urun/MP50145"
+ },
+ {
+  "code": "MP56877",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Taşlı Topuklu Abiye Terlik",
+  "color": "Altın",
+  "price": 849.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/56877.jpg",
+  "url": "/#/urun/MP56877"
+ },
+ {
+  "code": "MP10292",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Burnu Açık Metalik Topuklu Ayakkabı",
+  "color": "Kahverengi",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/10292.jpg",
+  "url": "/#/urun/MP10292"
+ },
+ {
+  "code": "MP13019",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Çiçekli Bantlı Topuklu Terlik",
+  "color": "Mor",
+  "price": 799.99,
+  "oldPrice": 1099.99,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13019.jpg",
+  "url": "/#/urun/MP13019"
+ },
+ {
+  "code": "MP33086",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Renkli Bantlı Düz Terlik",
+  "color": "Çok Renkli",
+  "price": 499.99,
+  "oldPrice": 699.99,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [
+   "40"
+  ],
+  "image": "/urunler/33086.jpg",
+  "url": "/#/urun/MP33086"
+ },
+ {
+  "code": "MP46613",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Bantlı Dolgu Topuklu Terlik",
+  "color": "Gri",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/46613.jpg",
+  "url": "/#/urun/MP46613"
+ },
+ {
+  "code": "MP47590",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "İnce Bantlı Alçak Topuklu Sandalet",
+  "color": "Yeşil",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/47590.jpg",
+  "url": "/#/urun/MP47590"
+ },
+ {
+  "code": "MP22305",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Mantar Topuklu Bantlı Terlik",
+  "color": "Beyaz",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/22305.jpg",
+  "url": "/#/urun/MP22305"
+ },
+ {
+  "code": "MP17677",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Örgü Bantlı Boncuklu Sandalet",
+  "color": "Bej",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17677.jpg",
+  "url": "/#/urun/MP17677"
+ },
+ {
+  "code": "MP13641",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Bilekten Bağlı Örgülü Sandalet",
+  "color": "Lacivert",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13641.jpg",
+  "url": "/#/urun/MP13641"
+ },
+ {
+  "code": "MP17489",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Geniş Bantlı Rahat Terlik",
+  "color": "Bej",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17489.jpg",
+  "url": "/#/urun/MP17489"
+ },
+ {
+  "code": "MP45383",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Parmak Arası Deri Sandalet",
+  "color": "Altın",
+  "price": 649.99,
+  "oldPrice": 799.99,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/45383.jpg",
+  "url": "/#/urun/MP45383"
+ },
+ {
+  "code": "MP32836",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Parmak Arası Yazlık Terlik",
+  "color": "Pembe",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [
+   "37"
+  ],
+  "image": "/urunler/32836.jpg",
+  "url": "/#/urun/MP32836"
+ },
+ {
+  "code": "MP10309",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Parmak Arası Deri Terlik",
+  "color": "Beyaz",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/10309.jpg",
+  "url": "/#/urun/MP10309"
+ },
+ {
+  "code": "MP45399",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Metalik Bantlı Topuklu Terlik",
+  "color": "Sarı",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [
+   "38"
+  ],
+  "image": "/urunler/45399.jpg",
+  "url": "/#/urun/MP45399"
+ },
+ {
+  "code": "MP10307",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Metalik Deri Babet",
+  "color": "Gümüş",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [
+   "39"
+  ],
+  "image": "/urunler/10307.jpg",
+  "url": "/#/urun/MP10307"
+ },
+ {
+  "code": "MP27086",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Taş Detaylı Parmak Arası Sandalet",
+  "color": "Siyah",
+  "price": 649.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/27086.jpg",
+  "url": "/#/urun/MP27086"
+ },
+ {
+  "code": "MP50173",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Renkli Çizgili Babet",
+  "color": "Çok Renkli",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/50173.jpg",
+  "url": "/#/urun/MP50173"
+ },
+ {
+  "code": "MP4742",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Bağcıklı Kanvas Sneaker",
+  "color": "Gri",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/4742.jpg",
+  "url": "/#/urun/MP4742"
+ },
+ {
+  "code": "MP22501",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Fiyonklu Süet Loafer",
+  "color": "Vizon",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/22501.jpg",
+  "url": "/#/urun/MP22501"
+ },
+ {
+  "code": "MP17683",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Cırt Cırtlı Spor Babet",
+  "color": "Siyah",
+  "price": 799.99,
+  "oldPrice": 1049.99,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17683.jpg",
+  "url": "/#/urun/MP17683"
+ },
+ {
+  "code": "MP21715",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Fiyonklu Loafer",
+  "color": "Turkuaz",
+  "price": 849.99,
+  "oldPrice": null,
+  "sizes": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "soldOut": [
+   "37"
+  ],
+  "image": "/urunler/21715.jpg",
+  "url": "/#/urun/MP21715"
+ },
+ {
+  "code": "MP13075",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Kontrast Astarlı Sneaker",
+  "color": "Siyah",
+  "price": 1099.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/13075.jpg",
+  "url": "/#/urun/MP13075"
+ },
+ {
+  "code": "MP49469",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Kanvas Sneaker",
+  "color": "Bordo",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/49469.jpg",
+  "url": "/#/urun/MP49469"
+ },
+ {
+  "code": "MP30258",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Günlük Deri Ayakkabı",
+  "color": "Kahverengi",
+  "price": 1299.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/30258.jpg",
+  "url": "/#/urun/MP30258"
+ },
+ {
+  "code": "MP34861",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Ekose Detaylı Kanvas Ayakkabı",
+  "color": "Gri",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34861.jpg",
+  "url": "/#/urun/MP34861"
+ },
+ {
+  "code": "MP24257",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Retro Koşu Ayakkabısı",
+  "color": "Lacivert",
+  "price": 1199.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/24257.jpg",
+  "url": "/#/urun/MP24257"
+ },
+ {
+  "code": "MP26553",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Çizgi Detaylı Deri Sneaker",
+  "color": "Petrol",
+  "price": 1199.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/26553.jpg",
+  "url": "/#/urun/MP26553"
+ },
+ {
+  "code": "MP26531",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Bilekli Kanvas Ayakkabı",
+  "color": "Haki",
+  "price": 1099.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/26531.jpg",
+  "url": "/#/urun/MP26531"
+ },
+ {
+  "code": "MP6811",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Süet Retro Sneaker",
+  "color": "Kırmızı",
+  "price": 1299.99,
+  "oldPrice": 1549.99,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/6811.jpg",
+  "url": "/#/urun/MP6811"
+ },
+ {
+  "code": "MP24250",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Beyaz Sneaker",
+  "color": "Beyaz",
+  "price": 1099.99,
+  "oldPrice": 1549.99,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [
+   "40"
+  ],
+  "image": "/urunler/24250.jpg",
+  "url": "/#/urun/MP24250"
+ },
+ {
+  "code": "MP10294",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Bağcıklı Klasik Ayakkabı",
+  "color": "Taba",
+  "price": 1799.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/10294.jpg",
+  "url": "/#/urun/MP10294"
+ },
+ {
+  "code": "MP22138",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Bağcıksız Klasik Ayakkabı",
+  "color": "Siyah",
+  "price": 1699.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/22138.jpg",
+  "url": "/#/urun/MP22138"
+ },
+ {
+  "code": "MP7874",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Sivri Burun Klasik Ayakkabı",
+  "color": "Taba",
+  "price": 1699.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7874.jpg",
+  "url": "/#/urun/MP7874"
+ },
+ {
+  "code": "MP7391",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Rahat Taban Loafer",
+  "color": "Siyah",
+  "price": 1499.99,
+  "oldPrice": 1949.99,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [
+   "42"
+  ],
+  "image": "/urunler/7391.jpg",
+  "url": "/#/urun/MP7391"
+ },
+ {
+  "code": "MP30261",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Deri Chukka Bot",
+  "color": "Kahverengi",
+  "price": 1999.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/30261.jpg",
+  "url": "/#/urun/MP30261"
+ },
+ {
+  "code": "MP45592",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Deri Desert Bot",
+  "color": "Taba",
+  "price": 1899.99,
+  "oldPrice": 2449.99,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [
+   "42"
+  ],
+  "image": "/urunler/45592.jpg",
+  "url": "/#/urun/MP45592"
+ },
+ {
+  "code": "MP35409",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Tokalı Loafer",
+  "color": "Siyah",
+  "price": 1799.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/35409.jpg",
+  "url": "/#/urun/MP35409"
+ },
+ {
+  "code": "MP7228",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Klasik Deri Loafer",
+  "color": "Siyah",
+  "price": 1699.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [
+   "42"
+  ],
+  "image": "/urunler/7228.jpg",
+  "url": "/#/urun/MP7228"
+ },
+ {
+  "code": "MP32508",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Deri Terlik",
+  "color": "Kahverengi",
+  "price": 799.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/32508.jpg",
+  "url": "/#/urun/MP32508"
+ },
+ {
+  "code": "MP22248",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Parmak Arası Terlik",
+  "color": "Haki",
+  "price": 499.99,
+  "oldPrice": 649.99,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/22248.jpg",
+  "url": "/#/urun/MP22248"
+ },
+ {
+  "code": "MP7330",
+  "category": "aksesuar",
+  "type": "Ayakkabı",
+  "name": "Erkek Bantlı Deri Sandalet",
+  "color": "Siyah",
+  "price": 999.99,
+  "oldPrice": null,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "soldOut": [],
+  "image": "/urunler/7330.jpg",
+  "url": "/#/urun/MP7330"
+ },
+ {
+  "code": "MP39375",
+  "category": "aksesuar",
+  "type": "Saat",
+  "name": "Çift Sarımlı Deri Kordonlu Saat",
+  "color": "Beyaz",
+  "price": 1299.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/39375.jpg",
+  "url": "/#/urun/MP39375"
+ },
+ {
+  "code": "MP38004",
+  "category": "aksesuar",
+  "type": "Saat",
+  "name": "Silikon Kordonlu Spor Saat",
+  "color": "Turkuaz",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38004.jpg",
+  "url": "/#/urun/MP38004"
+ },
+ {
+  "code": "MP47994",
+  "category": "aksesuar",
+  "type": "Saat",
+  "name": "Erkek Renkli Kordonlu Saat",
+  "color": "Yeşil",
+  "price": 1199.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/47994.jpg",
+  "url": "/#/urun/MP47994"
+ },
+ {
+  "code": "MP38035",
+  "category": "aksesuar",
+  "type": "Saat",
+  "name": "Erkek Silikon Kordonlu Saat",
+  "color": "Beyaz",
+  "price": 999.99,
+  "oldPrice": 1199.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38035.jpg",
+  "url": "/#/urun/MP38035"
+ },
+ {
+  "code": "MP45006",
+  "category": "aksesuar",
+  "type": "Saat",
+  "name": "Erkek Dijital Spor Saat",
+  "color": "Siyah",
+  "price": 899.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/45006.jpg",
+  "url": "/#/urun/MP45006"
+ },
+ {
+  "code": "MP23282",
+  "category": "aksesuar",
+  "type": "Saat",
+  "name": "Erkek Çelik Kordonlu Klasik Saat",
+  "color": "Gümüş",
+  "price": 1799.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/23282.jpg",
+  "url": "/#/urun/MP23282"
+ },
+ {
+  "code": "MP45895",
+  "category": "aksesuar",
+  "type": "Saat",
+  "name": "Erkek Sekizgen Kasalı Çelik Saat",
+  "color": "Lacivert",
+  "price": 1999.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/45895.jpg",
+  "url": "/#/urun/MP45895"
+ },
+ {
+  "code": "MP17213",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Şeffaf Çerçeveli Güneş Gözlüğü",
+  "color": "Mor",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17213.jpg",
+  "url": "/#/urun/MP17213"
+ },
+ {
+  "code": "MP16870",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Oval Büyük Çerçeveli Güneş Gözlüğü",
+  "color": "Kahverengi",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16870.jpg",
+  "url": "/#/urun/MP16870"
+ },
+ {
+  "code": "MP58547",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Yuvarlak Hatlı Güneş Gözlüğü",
+  "color": "Siyah",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/58547.jpg",
+  "url": "/#/urun/MP58547"
+ },
+ {
+  "code": "MP16848",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Metal Çerçeveli Güneş Gözlüğü",
+  "color": "Altın",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16848.jpg",
+  "url": "/#/urun/MP16848"
+ },
+ {
+  "code": "MP16100",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Kare Çerçeveli Güneş Gözlüğü",
+  "color": "Bordo",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16100.jpg",
+  "url": "/#/urun/MP16100"
+ },
+ {
+  "code": "MP38237",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Unisex Sportif Güneş Gözlüğü",
+  "color": "Kahverengi",
+  "price": 649.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38237.jpg",
+  "url": "/#/urun/MP38237"
+ },
+ {
+  "code": "MP38236",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Unisex Dikdörtgen Güneş Gözlüğü",
+  "color": "Siyah",
+  "price": 649.99,
+  "oldPrice": 899.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38236.jpg",
+  "url": "/#/urun/MP38236"
+ },
+ {
+  "code": "MP16877",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Unisex Damla Güneş Gözlüğü",
+  "color": "Altın",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/16877.jpg",
+  "url": "/#/urun/MP16877"
+ },
+ {
+  "code": "MP51714",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Unisex Beyaz Çerçeveli Güneş Gözlüğü",
+  "color": "Beyaz",
+  "price": 549.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/51714.jpg",
+  "url": "/#/urun/MP51714"
+ },
+ {
+  "code": "MP40006",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Erkek Aynalı Damla Güneş Gözlüğü",
+  "color": "Lacivert",
+  "price": 749.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/40006.jpg",
+  "url": "/#/urun/MP40006"
+ },
+ {
+  "code": "MP21348",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Erkek Metal Dikdörtgen Güneş Gözlüğü",
+  "color": "Kahverengi",
+  "price": 699.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/21348.jpg",
+  "url": "/#/urun/MP21348"
+ },
+ {
+  "code": "MP17212",
+  "category": "aksesuar",
+  "type": "Güneş Gözlüğü",
+  "name": "Erkek Damla Güneş Gözlüğü",
+  "color": "Antrasit",
+  "price": 699.99,
+  "oldPrice": 849.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/17212.jpg",
+  "url": "/#/urun/MP17212"
+ },
+ {
+  "code": "MP17073",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "Örgü Detaylı Deri Kemer",
+  "color": "Taba",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [
+   "85"
+  ],
+  "image": "/urunler/17073.jpg",
+  "url": "/#/urun/MP17073"
+ },
+ {
+  "code": "MP25111",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "Esnek Metal Tokalı Kemer",
+  "color": "Bej",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [],
+  "image": "/urunler/25111.jpg",
+  "url": "/#/urun/MP25111"
+ },
+ {
+  "code": "MP38402",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "İnce Tokalı Kemer",
+  "color": "Siyah",
+  "price": 349.99,
+  "oldPrice": 449.99,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [],
+  "image": "/urunler/38402.jpg",
+  "url": "/#/urun/MP38402"
+ },
+ {
+  "code": "MP34128",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "Erkek Çift Taraflı Deri Kemer",
+  "color": "Siyah",
+  "price": 599.99,
+  "oldPrice": null,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [],
+  "image": "/urunler/34128.jpg",
+  "url": "/#/urun/MP34128"
+ },
+ {
+  "code": "MP18808",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "Erkek Kanvas Kemer",
+  "color": "Lacivert",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18808.jpg",
+  "url": "/#/urun/MP18808"
+ },
+ {
+  "code": "MP18831",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "Erkek Klasik Deri Kemer",
+  "color": "Kahverengi",
+  "price": 549.99,
+  "oldPrice": 649.99,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18831.jpg",
+  "url": "/#/urun/MP18831"
+ },
+ {
+  "code": "MP18806",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "Erkek Günlük Deri Kemer",
+  "color": "Taba",
+  "price": 499.99,
+  "oldPrice": null,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18806.jpg",
+  "url": "/#/urun/MP18806"
+ },
+ {
+  "code": "MP18807",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "Erkek Kalın Kanvas Kemer",
+  "color": "Bej",
+  "price": 399.99,
+  "oldPrice": 499.99,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [],
+  "image": "/urunler/18807.jpg",
+  "url": "/#/urun/MP18807"
+ },
+ {
+  "code": "MP42951",
+  "category": "aksesuar",
+  "type": "Kemer",
+  "name": "Erkek Desenli Kemer",
+  "color": "Çok Renkli",
+  "price": 499.99,
+  "oldPrice": 649.99,
+  "sizes": [
+   "85",
+   "95",
+   "105"
+  ],
+  "soldOut": [],
+  "image": "/urunler/42951.jpg",
+  "url": "/#/urun/MP42951"
+ },
+ {
+  "code": "MP47652",
+  "category": "aksesuar",
+  "type": "Şal & Fular",
+  "name": "Püsküllü İki Renkli Şal",
+  "color": "Pembe",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/47652.jpg",
+  "url": "/#/urun/MP47652"
+ },
+ {
+  "code": "MP35090",
+  "category": "aksesuar",
+  "type": "Şal & Fular",
+  "name": "Ekose Saçaklı Fular",
+  "color": "Yeşil",
+  "price": 329.99,
+  "oldPrice": 399.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/35090.jpg",
+  "url": "/#/urun/MP35090"
+ },
+ {
+  "code": "MP47665",
+  "category": "aksesuar",
+  "type": "Şal & Fular",
+  "name": "Puantiyeli Geçişli Şal",
+  "color": "Lacivert",
+  "price": 349.99,
+  "oldPrice": 449.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/47665.jpg",
+  "url": "/#/urun/MP47665"
+ },
+ {
+  "code": "MP25949",
+  "category": "aksesuar",
+  "type": "Şal & Fular",
+  "name": "Etnik Desenli Püsküllü Şal",
+  "color": "Haki",
+  "price": 379.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/25949.jpg",
+  "url": "/#/urun/MP25949"
+ },
+ {
+  "code": "MP33987",
+  "category": "aksesuar",
+  "type": "Şal & Fular",
+  "name": "Kareli Pamuklu Fular",
+  "color": "Mor",
+  "price": 329.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/33987.jpg",
+  "url": "/#/urun/MP33987"
+ },
+ {
+  "code": "MP47664",
+  "category": "aksesuar",
+  "type": "Şal & Fular",
+  "name": "Kelebek Desenli Şal",
+  "color": "Gri",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/47664.jpg",
+  "url": "/#/urun/MP47664"
+ },
+ {
+  "code": "MP43806",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "İnci Detaylı Sallantılı Küpe",
+  "color": "Altın",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43806.jpg",
+  "url": "/#/urun/MP43806"
+ },
+ {
+  "code": "MP43768",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Telkari Halka Küpe",
+  "color": "Altın",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43768.jpg",
+  "url": "/#/urun/MP43768"
+ },
+ {
+  "code": "MP52847",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Mineli Sallantılı Küpe",
+  "color": "Bordo",
+  "price": 249.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/52847.jpg",
+  "url": "/#/urun/MP52847"
+ },
+ {
+  "code": "MP48612",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Damla Küpe",
+  "color": "Mor",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48612.jpg",
+  "url": "/#/urun/MP48612"
+ },
+ {
+  "code": "MP43830",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Çiçek Formlu Uzun Küpe",
+  "color": "Altın",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/43830.jpg",
+  "url": "/#/urun/MP43830"
+ },
+ {
+  "code": "MP54867",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Boncuklu Katmanlı Kolye",
+  "color": "Mavi",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54867.jpg",
+  "url": "/#/urun/MP54867"
+ },
+ {
+  "code": "MP48344",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Kalın Örgü Zincir Kolye",
+  "color": "Gümüş",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48344.jpg",
+  "url": "/#/urun/MP48344"
+ },
+ {
+  "code": "MP54880",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Doğal Taş Görünümlü Kolye",
+  "color": "Turkuaz",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54880.jpg",
+  "url": "/#/urun/MP54880"
+ },
+ {
+  "code": "MP54881",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Katmanlı Mercan Renkli Kolye",
+  "color": "Kırmızı",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/54881.jpg",
+  "url": "/#/urun/MP54881"
+ },
+ {
+  "code": "MP46176",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Düğümlü Boncuk Kolye",
+  "color": "Mor",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/46176.jpg",
+  "url": "/#/urun/MP46176"
+ },
+ {
+  "code": "MP59781",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Düğüm Detaylı Kelepçe Bileklik",
+  "color": "Altın",
+  "price": 349.99,
+  "oldPrice": 449.99,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/59781.jpg",
+  "url": "/#/urun/MP59781"
+ },
+ {
+  "code": "MP48570",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Taşlı Örgü Bileklik",
+  "color": "Siyah",
+  "price": 199.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48570.jpg",
+  "url": "/#/urun/MP48570"
+ },
+ {
+  "code": "MP35128",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Puantiyeli Kalın Bilezik",
+  "color": "Mor",
+  "price": 179.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/35128.jpg",
+  "url": "/#/urun/MP35128"
+ },
+ {
+  "code": "MP48318",
+  "category": "aksesuar",
+  "type": "Takı",
+  "name": "Taşlı Geniş Bileklik",
+  "color": "Gümüş",
+  "price": 399.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/48318.jpg",
+  "url": "/#/urun/MP48318"
+ },
+ {
+  "code": "MP36087",
+  "category": "aksesuar",
+  "type": "Şapka",
+  "name": "Unisex Pamuklu Şapka",
+  "color": "Pembe",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/36087.jpg",
+  "url": "/#/urun/MP36087"
+ },
+ {
+  "code": "MP36086",
+  "category": "aksesuar",
+  "type": "Şapka",
+  "name": "Unisex Günlük Şapka",
+  "color": "Bej",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/36086.jpg",
+  "url": "/#/urun/MP36086"
+ },
+ {
+  "code": "MP36088",
+  "category": "aksesuar",
+  "type": "Şapka",
+  "name": "Unisex Basic Şapka",
+  "color": "Lacivert",
+  "price": 299.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/36088.jpg",
+  "url": "/#/urun/MP36088"
+ },
+ {
+  "code": "MP19206",
+  "category": "aksesuar",
+  "type": "Şapka",
+  "name": "Erkek Yünlü Kasket",
+  "color": "Antrasit",
+  "price": 449.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/19206.jpg",
+  "url": "/#/urun/MP19206"
+ },
+ {
+  "code": "MP49807",
+  "category": "aksesuar",
+  "type": "Şapka",
+  "name": "Erkek Nakışlı Beyzbol Şapkası",
+  "color": "Kırmızı",
+  "price": 349.99,
+  "oldPrice": null,
+  "sizes": [
+   "Standart"
+  ],
+  "soldOut": [],
+  "image": "/urunler/49807.jpg",
+  "url": "/#/urun/MP49807"
+ }
+]

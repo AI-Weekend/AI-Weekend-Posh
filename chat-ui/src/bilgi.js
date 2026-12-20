@@ -17,7 +17,7 @@ export const INFO = {
   gizlilik: ["Gizlilik", [
     ["Hangi bilgiler tutulur", "Hesap, sepet ve favoriler yalnızca bu tarayıcıda saklanır. Sipariş verdiğinizde ürünler, adınız, e-postanız ve telefonunuzun son 4 hanesi; stok bildirimi istediğinizde e-postanız mağaza sunucusunda 30 gün tutulur, sonra silinir. Adresiniz sunucuya gönderilmez."],
     ["Bilgilerimi nasıl silerim", "Hesabım sayfasındaki “Verilerimi sil” düğmesi bu tarayıcıdaki mağaza bilgilerinizi siler. Sunucudaki kayıtlar 30 gün sonra kendiliğinden silinir."],
-    ["Asistan", "Asistana yazdığınız mesajlar, cevap üretmek için mağazanın bağladığı asistan sunucusuna gönderilir. Mesajlarda gereksiz kişisel bilgi paylaşmayın."],
+    ["Asistan", "Asistana yazdığınız mesajlar; bulunduğunuz sayfa, baktığınız ürün ve sepetinizle birlikte, cevap üretmek için mağazanın bağladığı asistan sunucusuna gönderilir. Adınız, e-postanız ve telefonunuz eklenmez. Mesajlarda gereksiz kişisel bilgi paylaşmayın."],
     ["Demo notu", "Bu metin demo içindir; KVKK aydınlatma metni yerine geçmez."]]],
   iletisim: ["İletişim", [
     ["Müşteri hizmetleri", "Temsilciler hafta içi 09.00-18.00 arasında çalışır. Bu saatler dışında açılan taleplere bir sonraki iş günü dönüş yapılır."],

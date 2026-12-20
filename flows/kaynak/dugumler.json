@@ -1088,7 +1088,7 @@
      "list": false,
      "show": true,
      "multiline": true,
-     "value": "import json\nimport re\nfrom datetime import date, timedelta\n\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import IntInput, MessageTextInput, MultilineInput, Output\nfrom lfx.schema.data import Data\n\n\nclass SiparisTakibi(Component):\n    display_name = \"Sipariş Takibi\"\n    description = (\n        \"Siparişin durumunu, içeriğini, kargo bilgisini ve iade edilip edilemeyeceğini döner. Sipariş, kargo ya da iade \"\n        \"sorusunda çağrılır. Hem sipariş numarası hem de siparişteki telefonun son 4 hanesi gerekir; ikisini de müşteriden iste.\"\n    )\n    icon = \"truck\"\n    name = \"SiparisTakibi\"\n\n    inputs = [\n        MessageTextInput(name=\"siparis_no\", display_name=\"Sipariş no\", value=\"\", tool_mode=True, info=\"Ör. MP-100245.\"),\n        MessageTextInput(name=\"telefon_son4\", display_name=\"Telefonun son 4 hanesi\", value=\"\", tool_mode=True,\n                         info=\"Müşterinin yazdığı 4 rakam. Müşteri yazmadıysa boş bırak, uydurma.\"),\n        IntInput(name=\"iade_gun\", display_name=\"İade süresi (gün)\", value=30, advanced=True,\n                 info=\"Teslimden sonra kaç gün içinde iade edilebilir.\"),\n        MultilineInput(name=\"siparisler\", display_name=\"Siparişler (JSON)\", value=\"[]\", advanced=True,\n                       info=\"Demo siparişler. Gerçek kullanımda burası sipariş sisteminin API'sine bağlanır.\"),\n    ]\n    outputs = [Output(name=\"sonuc\", display_name=\"Sonuç\", method=\"siparis_sorgula\")]\n\n    def siparis_sorgula(self) -> Data:\n        no = re.sub(r\"\\D\", \"\", str(self.siparis_no or \"\"))\n        son4 = re.sub(r\"\\D\", \"\", str(self.telefon_son4 or \"\"))\n        eksik = [ad for ad, tamam in ((\"sipariş numarası\", no), (\"telefonun son 4 hanesi\", len(son4) == 4)) if not tamam]\n        if eksik:\n            return Data(data={\"eksik_bilgi\": eksik})\n\n        siparis = next((s for s in json.loads(self.siparisler or \"[]\") if re.sub(r\"\\D\", \"\", s[\"no\"]) == no), None)\n        # Numara var ama telefon yanlışsa da aynı cevap: başkasının siparişi hakkında ipucu verilmez.\n        if not siparis or siparis[\"telefon_son4\"] != son4:\n            return Data(data={\"bulunamadi\": \"Bu sipariş numarası ve telefon bilgisiyle eşleşen kayıt yok.\"})\n\n        def tarih(gun_once):\n            return (date.today() - timedelta(days=gun_once)).strftime(\"%d.%m.%Y\")\n\n        veri = {\"siparis_no\": siparis[\"no\"], \"durum\": siparis[\"durum\"], \"siparis_tarihi\": tarih(siparis[\"siparis_gun_once\"]),\n                \"urunler\": siparis[\"urunler\"], \"toplam_tl\": siparis[\"toplam\"]}\n        if siparis.get(\"kargo\"):\n            veri[\"kargo\"] = siparis[\"kargo\"]\n        if siparis.get(\"tahmini_teslim_gun\") is not None:\n            veri[\"tahmini_teslim\"] = tarih(-siparis[\"tahmini_teslim_gun\"])\n\n        teslim = siparis.get(\"teslim_gun_once\")\n        if teslim is None:\n            veri[\"iade\"] = \"Sipariş teslim edilmediği için iade henüz başlatılamaz.\"\n            if siparis[\"durum\"] == \"Hazırlanıyor\":\n                veri[\"iade\"] = \"Henüz kargoya verilmedi; iptal için canlı destek talebi açılabilir.\"\n        else:\n            veri[\"teslim_tarihi\"] = tarih(teslim)\n            kalan = int(self.iade_gun or 30) - teslim\n            veri[\"iade\"] = (f\"İade edilebilir, son gün {tarih(-kalan)}.\" if kalan >= 0\n                            else f\"İade süresi {tarih(-kalan)} tarihinde doldu.\")\n        self.status = veri[\"durum\"]\n        return Data(data=veri)\n",
+     "value": "import json\nimport re\nfrom datetime import date, datetime, timedelta\n\nimport httpx\n\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import IntInput, MessageTextInput, MultilineInput, Output\nfrom lfx.schema.data import Data\n\n\nclass SiparisTakibi(Component):\n    display_name = \"Sipariş Takibi\"\n    description = (\n        \"Siparişin durumunu, içeriğini, kargo bilgisini ve iade edilip edilemeyeceğini döner. Sipariş, kargo ya da iade \"\n        \"sorusunda çağrılır. Hem sipariş numarası hem de siparişteki telefonun son 4 hanesi gerekir; ikisini de müşteriden iste.\"\n    )\n    icon = \"truck\"\n    name = \"SiparisTakibi\"\n\n    inputs = [\n        MessageTextInput(name=\"siparis_no\", display_name=\"Sipariş no\", value=\"\", tool_mode=True, info=\"Ör. MP-100245.\"),\n        MessageTextInput(name=\"telefon_son4\", display_name=\"Telefonun son 4 hanesi\", value=\"\", tool_mode=True,\n                         info=\"Müşterinin yazdığı 4 rakam. Müşteri yazmadıysa boş bırak, uydurma.\"),\n        IntInput(name=\"iade_gun\", display_name=\"İade süresi (gün)\", value=30, advanced=True,\n                 info=\"Teslimden sonra kaç gün içinde iade edilebilir.\"),\n        MultilineInput(name=\"siparisler\", display_name=\"Siparişler (JSON)\", value=\"[]\", advanced=True,\n                       info=\"Hazır demo siparişler. Listede olmayan numaralar mağaza API'sine sorulur.\"),\n        MessageTextInput(name=\"magaza_api\", display_name=\"Mağaza adresi\", value=\"https://shop.aiweekend.net\", advanced=True,\n                         info=\"Sitede verilen siparişler buradan sorgulanır. Boşsa yalnızca demo siparişlere bakılır.\"),\n    ]\n    outputs = [Output(name=\"sonuc\", display_name=\"Sonuç\", method=\"siparis_sorgula\")]\n\n    def _magazadan(self, no: str, son4: str) -> dict | None:\n        \"\"\"Sitede verilen siparişi mağaza API'sinden getirir; eşleşme yoksa None döner.\"\"\"\n        cevap = httpx.post(f\"{str(self.magaza_api).strip().rstrip('/')}/api/orders/lookup\", json={\"id\": no, \"phone4\": son4}, timeout=8)\n        if cevap.status_code == 404:\n            return None\n        cevap.raise_for_status()\n        s = cevap.json()\n        veri = {\"siparis_no\": s[\"id\"], \"durum\": s[\"status\"],\n                \"siparis_tarihi\": datetime.fromtimestamp(s[\"createdAt\"] / 1000).strftime(\"%d.%m.%Y\"),\n                \"urunler\": [{\"kod\": u[\"code\"], \"ad\": u[\"name\"], \"beden\": u[\"size\"], \"adet\": u[\"qty\"], \"fiyat_tl\": u[\"price\"]} for u in s[\"lines\"]],\n                \"toplam_tl\": s[\"total\"], \"not\": \"Deneme siparişi: ödeme alınmadı, ürün gönderilmeyecek.\"}\n        if s.get(\"coupon\"):\n            veri[\"kupon\"] = s[\"coupon\"]\n        return veri\n\n    def siparis_sorgula(self) -> Data:\n        no = re.sub(r\"\\D\", \"\", str(self.siparis_no or \"\"))\n        son4 = re.sub(r\"\\D\", \"\", str(self.telefon_son4 or \"\"))\n        eksik = [ad for ad, tamam in ((\"sipariş numarası\", no), (\"telefonun son 4 hanesi\", len(son4) == 4)) if not tamam]\n        if eksik:\n            return Data(data={\"eksik_bilgi\": eksik})\n\n        siparis = next((s for s in json.loads(self.siparisler or \"[]\") if re.sub(r\"\\D\", \"\", s[\"no\"]) == no), None)\n        if not siparis and str(self.magaza_api or \"\").strip():\n            try:\n                veri = self._magazadan(no, son4)\n            except (httpx.HTTPError, KeyError, ValueError) as e:\n                self.log(str(e))\n                return Data(data={\"hata\": \"Sipariş sistemine şu an ulaşılamıyor. Mağaza hafta sonları açıktır; daha sonra yeniden denenebilir.\"})\n            if veri:\n                self.status = veri[\"durum\"]\n                return Data(data=veri)\n        # Numara var ama telefon yanlışsa da aynı cevap: başkasının siparişi hakkında ipucu verilmez.\n        if not siparis or siparis[\"telefon_son4\"] != son4:\n            return Data(data={\"bulunamadi\": \"Bu sipariş numarası ve telefon bilgisiyle eşleşen kayıt yok.\"})\n\n        def tarih(gun_once):\n            return (date.today() - timedelta(days=gun_once)).strftime(\"%d.%m.%Y\")\n\n        veri = {\"siparis_no\": siparis[\"no\"], \"durum\": siparis[\"durum\"], \"siparis_tarihi\": tarih(siparis[\"siparis_gun_once\"]),\n                \"urunler\": siparis[\"urunler\"], \"toplam_tl\": siparis[\"toplam\"]}\n        if siparis.get(\"kargo\"):\n            veri[\"kargo\"] = siparis[\"kargo\"]\n        if siparis.get(\"tahmini_teslim_gun\") is not None:\n            veri[\"tahmini_teslim\"] = tarih(-siparis[\"tahmini_teslim_gun\"])\n\n        teslim = siparis.get(\"teslim_gun_once\")\n        if teslim is None:\n            veri[\"iade\"] = \"Sipariş teslim edilmediği için iade henüz başlatılamaz.\"\n            if siparis[\"durum\"] == \"Hazırlanıyor\":\n                veri[\"iade\"] = \"Henüz kargoya verilmedi; iptal için canlı destek talebi açılabilir.\"\n        else:\n            veri[\"teslim_tarihi\"] = tarih(teslim)\n            kalan = int(self.iade_gun or 30) - teslim\n            veri[\"iade\"] = (f\"İade edilebilir, son gün {tarih(-kalan)}.\" if kalan >= 0\n                            else f\"İade süresi {tarih(-kalan)} tarihinde doldu.\")\n        self.status = veri[\"durum\"]\n        return Data(data=veri)\n",
      "fileTypes": [],
      "file_path": "",
      "password": false,
@@ -1169,7 +1169,7 @@
       "Message"
      ],
      "dynamic": false,
-     "info": "Demo siparişler. Gerçek kullanımda burası sipariş sisteminin API'sine bağlanır.",
+     "info": "Hazır demo siparişler. Listede olmayan numaralar mağaza API'sine sorulur.",
      "title_case": false,
      "track_in_telemetry": false,
      "copy_field": false,
@@ -1251,6 +1251,32 @@
      "track_in_telemetry": false,
      "type": "tools",
      "_input_type": "ToolsInput"
+    },
+    "magaza_api": {
+     "tool_mode": false,
+     "trace_as_input": true,
+     "trace_as_metadata": true,
+     "load_from_db": false,
+     "list": false,
+     "list_add_label": "Add More",
+     "override_skip": false,
+     "required": false,
+     "placeholder": "",
+     "show": true,
+     "name": "magaza_api",
+     "value": "https://shop.aiweekend.net",
+     "display_name": "Mağaza adresi",
+     "advanced": true,
+     "api_editable": false,
+     "input_types": [
+      "Message"
+     ],
+     "dynamic": false,
+     "info": "Sitede verilen siparişler buradan sorgulanır. Boşsa yalnızca demo siparişlere bakılır.",
+     "title_case": false,
+     "track_in_telemetry": false,
+     "type": "str",
+     "_input_type": "MessageTextInput"
     }
    },
    "description": "Siparişin durumunu, içeriğini, kargo bilgisini ve iade edilip edilemeyeceğini döner. Sipariş, kargo ya da iade sorusunda çağrılır. Hem sipariş numarası hem de siparişteki telefonun son 4 hanesi gerekir; ikisini de müşteriden iste.",
@@ -1290,7 +1316,8 @@
     "siparis_no",
     "telefon_son4",
     "iade_gun",
-    "siparisler"
+    "siparisler",
+    "magaza_api"
    ],
    "beta": false,
    "legacy": false,

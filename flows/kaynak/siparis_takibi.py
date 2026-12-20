@@ -1,6 +1,8 @@
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+
+import httpx
 
 from lfx.custom.custom_component.component import Component
 from lfx.io import IntInput, MessageTextInput, MultilineInput, Output
@@ -23,9 +25,26 @@ class SiparisTakibi(Component):
         IntInput(name="iade_gun", display_name="İade süresi (gün)", value=30, advanced=True,
                  info="Teslimden sonra kaç gün içinde iade edilebilir."),
         MultilineInput(name="siparisler", display_name="Siparişler (JSON)", value="[]", advanced=True,
-                       info="Demo siparişler. Gerçek kullanımda burası sipariş sisteminin API'sine bağlanır."),
+                       info="Hazır demo siparişler. Listede olmayan numaralar mağaza API'sine sorulur."),
+        MessageTextInput(name="magaza_api", display_name="Mağaza adresi", value="https://shop.aiweekend.net", advanced=True,
+                         info="Sitede verilen siparişler buradan sorgulanır. Boşsa yalnızca demo siparişlere bakılır."),
     ]
     outputs = [Output(name="sonuc", display_name="Sonuç", method="siparis_sorgula")]
+
+    def _magazadan(self, no: str, son4: str) -> dict | None:
+        """Sitede verilen siparişi mağaza API'sinden getirir; eşleşme yoksa None döner."""
+        cevap = httpx.post(f"{str(self.magaza_api).strip().rstrip('/')}/api/orders/lookup", json={"id": no, "phone4": son4}, timeout=8)
+        if cevap.status_code == 404:
+            return None
+        cevap.raise_for_status()
+        s = cevap.json()
+        veri = {"siparis_no": s["id"], "durum": s["status"],
+                "siparis_tarihi": datetime.fromtimestamp(s["createdAt"] / 1000).strftime("%d.%m.%Y"),
+                "urunler": [{"kod": u["code"], "ad": u["name"], "beden": u["size"], "adet": u["qty"], "fiyat_tl": u["price"]} for u in s["lines"]],
+                "toplam_tl": s["total"], "not": "Deneme siparişi: ödeme alınmadı, ürün gönderilmeyecek."}
+        if s.get("coupon"):
+            veri["kupon"] = s["coupon"]
+        return veri
 
     def siparis_sorgula(self) -> Data:
         no = re.sub(r"\D", "", str(self.siparis_no or ""))
@@ -35,6 +54,15 @@ class SiparisTakibi(Component):
             return Data(data={"eksik_bilgi": eksik})
 
         siparis = next((s for s in json.loads(self.siparisler or "[]") if re.sub(r"\D", "", s["no"]) == no), None)
+        if not siparis and str(self.magaza_api or "").strip():
+            try:
+                veri = self._magazadan(no, son4)
+            except (httpx.HTTPError, KeyError, ValueError) as e:
+                self.log(str(e))
+                return Data(data={"hata": "Sipariş sistemine şu an ulaşılamıyor. Mağaza hafta sonları açıktır; daha sonra yeniden denenebilir."})
+            if veri:
+                self.status = veri["durum"]
+                return Data(data=veri)
         # Numara var ama telefon yanlışsa da aynı cevap: başkasının siparişi hakkında ipucu verilmez.
         if not siparis or siparis["telefon_son4"] != son4:
             return Data(data={"bulunamadi": "Bu sipariş numarası ve telefon bilgisiyle eşleşen kayıt yok."})

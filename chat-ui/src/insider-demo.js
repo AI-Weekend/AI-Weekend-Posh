@@ -12,7 +12,7 @@ export function createInsider(bodies, win = window) {
   const changeCart = (p, sign) => {
     const basket = (io.basket ??= {});
     const items = (basket.line_items ??= []);
-    const line = items.find((i) => i.id === p.id);
+    const line = items.find((i) => i.id === p.id && i.size === p.size);
     if (!line && sign < 0) return;
     if (line) line.quantity += sign * p.quantity;
     else items.push(decorate(p));

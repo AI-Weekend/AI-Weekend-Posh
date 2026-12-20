@@ -384,14 +384,14 @@ async function placeOrder(form) {
 const trackOrderPage = () => `
     <div class="list-head"><h1>Sipariş takibi</h1></div>
     <form class="checkout narrow" id="track">
-      <label>Sipariş numarası<input name="id" required placeholder="MP-12345678" autocomplete="off"></label>
+      <label>Sipariş numarası<input name="orderId" required placeholder="MP-12345678" autocomplete="off"></label>
       <label>Telefonun son 4 hanesi<input name="phone4" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="4 rakam" autocomplete="off"></label>
       <button class="btn wide">Siparişi göster</button>
     </form>`;
 
 async function trackOrder(form, data) {
   try {
-    const o = fromServer(await (await shopApi("orders/lookup", data)).json());
+    const o = fromServer(await (await shopApi("orders/lookup", { id: data.orderId, phone4: data.phone4 })).json());
     $("view").innerHTML = orderPage(o);
     scrollTo(0, 0);
   } catch (err) { formError(form, err.message); }

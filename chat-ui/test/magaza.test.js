@@ -31,6 +31,10 @@ test("beden tablosu yalnızca uygun ürünlerde", () => {
   }
   assert.equal(sizeTable(products.find((p) => p.type === "Jean" && p.category === "erkek")).olcu, "Bel (cm)");
 });
+test("form alanı adı formun kendi özelliklerini gölgelemez", () => {
+  const src = readFileSync(new URL("../src/store.js", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /<(?:input|select|textarea)[^>]* name="(?:id|action|method|submit|elements|dataset|target)"/);
+});
 test("demo sipariş durumu", () => {
   const day = 864e5;
   assert.deepEqual([0.5, 2, 5].map((d) => orderStep(0, d * day)), [0, 1, 2]);

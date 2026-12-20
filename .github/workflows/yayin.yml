@@ -14,9 +14,9 @@ jobs:
       contents: read
       id-token: write # AWS'ye saklı anahtar olmadan bağlanmak için
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 26 }
       - run: npm ci && npm test && npm run build
         working-directory: chat-ui
@@ -30,7 +30,7 @@ jobs:
           cp -r chat-ui/src chat-ui/package.json paket/chat-ui/
           echo "$GITHUB_SHA" > paket/surum.txt
           tar czf site.tgz -C paket .
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
           aws-region: eu-north-1

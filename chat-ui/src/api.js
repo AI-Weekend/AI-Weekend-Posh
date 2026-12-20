@@ -107,7 +107,7 @@ export async function shopApi(path, body) {
   throw new Error((await res.json().catch(() => null))?.error ?? "Sunucu şu an yanıt vermiyor, biraz sonra yeniden deneyin.");
 }
 
-export async function send(bot, key, text, sessionId, onText) {
-  if (bot.mode === "shop") return readStream(await shopApi("chat", { text, sessionId }), onText);
+export async function send(bot, key, text, sessionId, onText, context) {
+  if (bot.mode === "shop") return readStream(await shopApi("chat", { text, sessionId, context }), onText);
   return bot.mode === "a2a" ? sendA2A(bot, key, text, sessionId) : sendRun(bot, key, text, sessionId, onText);
 }

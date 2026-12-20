@@ -1,11 +1,13 @@
 // Sohbet penceresi. Yanıtta ürün kodu (MP12345) ya da ürün adı geçerse altına ürün kartı ekler.
 import { parseBotUrl, detectMode, send, shopApi } from "./api.js";
+import { collectContext, contextLine, parseReply } from "./asistan.js";
 import { loadConfig } from "./config.js";
-import { money } from "./store.js";
+import { couponCode, money } from "./store.js";
 
 const $ = (id) => document.getElementById(id);
 
 export function startChat(products) {
+  const byCode = new Map(products.map((p) => [p.code, p]));
   let cfg = loadConfig(), bot = null, sessionId = crypto.randomUUID(), busy = false, connecting = null;
   const setStatus = (t) => ($("chat-status").textContent = t);
   const toEnd = () => ($("log").scrollTop = $("log").scrollHeight);
@@ -37,6 +39,22 @@ export function startChat(products) {
       const price = Object.assign(document.createElement("b"), { textContent: money(p.price) });
       a.append(img, name, price);
       return a;
+    }));
+    $("log").append(box);
+    toEnd();
+  }
+
+  function addActions(actions) {
+    if (!actions.length) return;
+    const box = document.createElement("div");
+    box.className = "chat-actions";
+    box.append(...actions.map((a) => {
+      const b = Object.assign(document.createElement("button"), { type: "button", textContent: a.label });
+      b.onclick = () => {
+        dispatchEvent(new CustomEvent("shop-action", { detail: a }));
+        if (a.type === "sepet") { b.disabled = true; b.textContent = `${a.label} ✓`; }
+      };
+      return b;
     }));
     $("log").append(box);
     toEnd();
@@ -91,13 +109,18 @@ export function startChat(products) {
     addMessage("me", text);
     const reply = addMessage("bot typing", "");
     try {
-      const answer = await send(bot, cfg.apiKey, text, sessionId, (t) => {
+      const context = collectContext(window.Insider, couponCode());
+      // Mağaza API'si bilgiyi kendisi doğrulayıp ekler; doğrudan Langflow bağlantısında burada eklenir.
+      const message = bot.mode === "shop" ? text : text + contextLine(context, byCode, 500 - text.length);
+      const answer = await send(bot, cfg.apiKey, message, sessionId, (t) => {
         reply.classList.remove("typing");
-        reply.textContent = t;
+        reply.textContent = parseReply(t, byCode).text;
         toEnd();
-      });
-      reply.textContent = answer || "(boş yanıt)";
+      }, context);
+      const { text: shown, actions } = parseReply(answer, byCode);
+      reply.textContent = shown || (actions.length ? "İsterseniz aşağıdan devam edebilirsiniz." : "(boş yanıt)");
       addCards(answer);
+      addActions(actions);
     } catch (err) {
       reply.classList.add("error");
       reply.textContent = err.message;

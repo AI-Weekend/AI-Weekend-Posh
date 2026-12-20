@@ -240,6 +240,7 @@ const couponState = () => {
   const sub = cartLines().reduce((n, l) => n + l.p.price * l.qty, 0);
   return kuponHesapla(code, sub, { ilkSiparis: !orders.length });
 };
+export const couponCode = () => (couponState().indirim ? couponState().kod : "");
 const currentCart = () => toCart(cartLines(), ctx, couponState().indirim);
 
 const couponBox = (c, error = c.hata) => c.indirim
@@ -564,6 +565,15 @@ export function startStore(list) {
     if (e.target.id === "track") trackOrder(e.target, data);
     else if (e.target.id === "coupon") setCoupon(e.target.elements.code.value.trim());
     else placeOrder(e.target);
+  });
+  // Asistanın önerdiği ve müşterinin bastığı işlemler (asistan.js içinde doğrulanır).
+  addEventListener("shop-action", ({ detail: a }) => {
+    if (a.type === "sepet") { addToCart(a.code, a.size); if (["sepet", "odeme"].includes(parseHash().parts[0])) render(); }
+    else if (a.type === "sayfa") location.hash = `#/${a.page}`;
+    else if (a.type === "kupon") {
+      if (cart.length && ["sepet", "odeme"].includes(parseHash().parts[0])) setCoupon(a.code);
+      else { write("shop-coupon", { code: a.code }); location.hash = "#/sepet"; }
+    }
   });
   addEventListener("hashchange", () => render());
   updateCounts();

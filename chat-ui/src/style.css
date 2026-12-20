@@ -231,6 +231,10 @@ details[open] > summary::after { content: "−"; }
 .chat-cards a { width: 124px; flex: none; font-size: 12px; line-height: 1.35; }
 .chat-cards img { height: 165px; background: var(--tile); margin-bottom: 6px; }
 .chat-cards span { display: block; }
+.chat-actions { display: flex; flex-direction: column; align-items: start; gap: 6px; }
+.chat-actions button { border: 1px solid var(--ink); padding: 8px 12px; font-size: 13px; font-weight: 700; text-align: left; }
+.chat-actions button:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.chat-actions button:disabled { border-color: var(--line); color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
 .chips button { border: 1px solid var(--line); padding: 6px 11px; font-size: 13px; }
 .chips button:hover { border-color: var(--ink); }

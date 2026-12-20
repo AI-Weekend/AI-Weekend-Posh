@@ -4,6 +4,7 @@ import { randomInt } from "node:crypto";
 import { kuponHesapla } from "../chat-ui/src/kupon.js";
 import { shippingFor } from "../chat-ui/src/insider.js";
 import { STEPS, orderStep } from "../chat-ui/src/bilgi.js";
+import { contextLine } from "../chat-ui/src/asistan.js";
 
 const DAY = 864e5, KEEP_DAYS = 30;
 const round = (n) => Math.round(n * 100) / 100;
@@ -48,7 +49,11 @@ export function createApi({ products, dbPath = ":memory:", langflow = null, vers
     hits.set(`${name} ${ip}`, n);
     need(n <= max, "Çok fazla istek gönderildi, birkaç dakika sonra yeniden deneyin.", 429);
   };
-  const publicOrder = (row) => ({ ...JSON.parse(row.data), id: row.id, createdAt: row.created, status: STEPS[orderStep(row.created, now())] });
+  const publicOrder = (row) => {
+    const data = JSON.parse(row.data);
+    const lines = data.lines.map((l) => ({ ...l, name: byCode.get(l.code)?.name ?? l.code }));
+    return { ...data, lines, id: row.id, createdAt: row.created, status: STEPS[orderStep(row.created, now())] };
+  };
 
   const routes = {
     "GET /api/health": () => ({ ok: true, version }),
@@ -90,7 +95,7 @@ export function createApi({ products, dbPath = ":memory:", langflow = null, vers
     },
 
     "POST /api/orders/lookup": async (req) => {
-      limit(req, "lookup", 15);
+      limit(req, "lookup", 40); // asistanın sorguları da tek adresten gelir
       const b = await readJson(req);
       const row = db.prepare("SELECT * FROM orders WHERE id = ?").get(`MP-${String(b.id ?? "").replace(/\D/g, "")}`);
       // Numara doğru, telefon yanlışsa da aynı cevap: başkasının siparişi hakkında ipucu verilmez.
@@ -110,7 +115,7 @@ export function createApi({ products, dbPath = ":memory:", langflow = null, vers
     "POST /api/chat": async (req, res) => {
       need(langflow, "Asistan henüz bağlı değil.", 503);
       limit(req, "chat", 20);
-      const b = await readJson(req), message = text(b.text, 1000), session = text(b.sessionId, 64);
+      const b = await readJson(req), message = text(b.text, 500), session = text(b.sessionId, 64);
       need(message && /^[\w-]{8,64}$/.test(session), "Geçersiz mesaj.");
       const day = new Date(now()).toISOString().slice(0, 10);
       if (day !== chatDay) { chatDay = day; chatCount = 0; }
@@ -118,7 +123,7 @@ export function createApi({ products, dbPath = ":memory:", langflow = null, vers
       const u = new URL(langflow.url), flow = u.pathname.match(/\/(?:flow|playground|run)\/([^/]+)/)?.[1];
       const up = await fetch(`${u.origin}/api/v1/run/${flow}?stream=true`, {
         method: "POST", headers: { "x-api-key": langflow.key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(120_000),
-        body: JSON.stringify({ input_value: message, input_type: "chat", output_type: "chat", session_id: `web-${session}` }),
+        body: JSON.stringify({ input_value: message + contextLine(b.context, byCode, 500 - message.length), input_type: "chat", output_type: "chat", session_id: `web-${session}` }),
       });
       if (!up.ok) { console.error("langflow", up.status); throw new HttpError(502, "Asistana şu an ulaşılamıyor."); }
       res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" });
